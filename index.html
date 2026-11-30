@@ -713,7 +713,7 @@ const CAREERS=[
   kv:[['TEAM','Samsung.com Analytics UX'],['PERIOD','2024.07.15 — 재직 중'],['TOOLS','Adobe Target · Adobe Analytics · Contentsquare · JIRA · Confluence · Tableau']],
   impact:[['2명×2일 → 1명×1일↓','E2E 운영 플랫폼 · 테스트 1건 분석·리포트'],['Top 10 / 93','Cheil AX Champion'],['100%','A/B 테스트 거버넌스 준수율']],
   blocks:[['주요 업무',{list:['<b>A/B 테스트·개인화 기획</b> — Samsung.com의 UX/UI Pain Point와 사용자 그룹을 파악해 가설을 세우고, 테스트 시나리오와 KPI·Guardrail 지표 설계','<b>A/B 테스트 운영</b> — Adobe Target 기반 A/B 테스트·개인화(PZN) 운영과 QA','<b>성과 분석·리포팅</b> — Adobe Analytics로 주요 KPI·Guardrail 지표 성과 분석과 결과 리포트, Contentsquare 행동·히트맵 분석','<b>A/B 테스트 거버넌스</b> — 네이밍 규칙 준수율 100% 모니터링, 본부 Tableau 공유회 발표 (2025.05)','<b>글로벌 협업</b> — JIRA·Confluence 기반 클라이언트·본사·해외 법인 커뮤니케이션, Adobe Target 거버넌스 영어 온보딩 세션 진행']}],
-   ['프로젝트',{projects:[['ab-ops','요청부터 리포트까지 8단계를 하나로 묶고, 반복 분석을 자동화','2025—2026'],['ab-governance','JIRA × Adobe Target 연동으로 해외 법인 테스트 현황 리뷰·모니터링 자동화','2026'],['qa-toolkit','클릭만으로 끝나는 QA 크롬 확장 프로그램, Cheil AX Champion Top 10','2026'],['ax-infra','사내망 서버·로컬 LLM·자동 배포로 AX 도구를 보안 환경 안에서 운영','2026'],['governance-dashboard','JIRA × Adobe Target 데이터를 연동한 거버넌스 Tableau 대시보드','2025']]}],
+   ['프로젝트',{projects:[['ab-ops','요청부터 리포트까지 8단계를 하나로 묶고, 반복 분석을 자동화','2025—2026'],['ab-governance','JIRA × Adobe Target 연동으로 해외 법인 테스트 현황 리뷰·모니터링 자동화','2026'],['ax-infra','사내망 서버·로컬 LLM·자동 배포로 AX 도구를 보안 환경 안에서 운영','2026'],['governance-dashboard','JIRA × Adobe Target 데이터를 연동한 거버넌스 Tableau 대시보드','2025']]}],
    ['LIFECYCLE',{steps:['Test Idea','Hypothesis · KPI','Target 운영','Analytics 분석','Report']}]
    ]},
  {id:'linkareer',f:1,date:'2024.01 — 2024.06',title:'링커리어',role:'기획팀 · 인턴 → 팀원',tag:'PLATFORM',start:24,len:6,color:'var(--yellow)',
@@ -842,7 +842,7 @@ const BRIEF={
  q:['학생 관리 웹 서비스 기획','IA·화면설계서 작성, 외주 커뮤니케이션'],
  sling:['ORZO 프리미엄 학습 콘텐츠 기획','개발팀 커뮤니케이션 리드'],
  dreambase:['메타버스 진로 교육 콘텐츠 기획','진로 멘토링 운영 보조']};
-const SUBP={cheil:['ab-ops','ab-governance','qa-toolkit','ax-infra','governance-dashboard'],linkareer:['linkareer-recruit-home','linkareer-mentor'],q:['학생 관리·업무지원 플랫폼 기획'],sling:['‘가벼운 모의고사’ 시리즈','‘ORZO가 알려주는 공부 노하우’'],likelion12:['동아리 홈페이지 기획·디자인'],likelion11:['치타 서비스 기획']};
+const SUBP={cheil:['ab-ops','ab-governance','ax-infra','governance-dashboard'],linkareer:['linkareer-recruit-home','linkareer-mentor'],q:['학생 관리·업무지원 플랫폼 기획'],sling:['‘가벼운 모의고사’ 시리즈','‘ORZO가 알려주는 공부 노하우’'],likelion12:['동아리 홈페이지 기획·디자인'],likelion11:['치타 서비스 기획']};
 const subp=(id,k='career')=>{const a=SUBP[id];if(!a)return'';return '<div class="sp"><b>Projects</b><ul>'+a.map(x=>{const p=pr(x);return `<li class="go" data-open="${p?'project:'+x:k+':'+id}" role="button" tabindex="0"><span class="t">${p?p.title:x}</span><i>→</i></li>`}).join('')+'</ul></div>'};
 {const EH=CAREERS.map(c=>[c.id,(c=>{const b=BRIEF[c.id]||[];
   const dd=c.date.split(/\s*—\s*/);const h=it('career',c.id,dd.length>1?`${dd[0]}<br><small>~ ${dd[1]}</small>`:c.date,`<div class="tt">${c.title}${c.tag==='NOW'?'<em>Now</em>':''}</div><div class="rl">${c.role}</div><ul>${b.map(x=>`<li>${x.replace(/\s*<i>.*?<\/i>/,'')}</li>`).join('')}</ul>${subp(c.id)}`);return c.tag==='NOW'?h.replace('class="it"','class="it now"'):h})(c)]);
