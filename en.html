@@ -305,7 +305,7 @@ footer a:hover{color:var(--ink)}
 .ib h3 span{font-size:12px;color:var(--muted);font-weight:500}
 .ib ul{margin:0;padding:0;list-style:none}
 .ib li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:13.5px;line-height:1.45;cursor:pointer}
-.ib li b{font-weight:500;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ib li b{font-weight:500;color:var(--ink);min-width:0}
 .ib li span{flex:none;font-size:12px;color:var(--muted);font-feature-settings:"tnum"}
 .ib li:hover b{color:var(--p)}
 .mbr{display:none}@media(max-width:560px){.dbr{display:none}}@media(max-width:560px){.mbr{display:inline}}
@@ -504,7 +504,7 @@ const V = {
 
 const PROJECTS = [
   { cat:'ai', vis:'v-black', visual:V.optix, tag:'01 · A/B TEST PLATFORM', meta:['AI · INTERNAL PLATFORM','2025 — 2026'],
-    title:'HQ A/B Test Planning & Analysis Platform Build', desc:'An in-house platform that brings scattered A/B test operations—from request to report—into one lifecycle and automates repetitive analysis.',
+    title:'A/B Testing Workflow & Analytics Automation Platform', desc:'An in-house platform that brings scattered A/B test operations—from request to report—into one lifecycle and automates repetitive analysis.',
     kpi:[['2 people × 2 days → 1 person × <1 day','Analysis & report per test'],['8 stages','End-to-end workflow']], chips:['React · TS','Python','Gemini AI'],
     m:{ eyebrow:'01 · AI · INTERNAL PLATFORM', sub:'Optimize + Experience — an end-to-end platform for A/B tests, from request to report',
       kv:[['ROLE','Process analysis · problem definition · feature planning · analysis logic · MVP development · QA'],['PERIOD','Core features built in 1 month → refined over 4–5 months'],['STACK','React · TypeScript · Node/Express · Python · Supabase · Gemini AI']],
@@ -532,7 +532,7 @@ const PROJECTS = [
         ['NEXT','Next steps: auto-generate QA scenarios with a local LLM, and expand it into a general QA tool beyond Samsung.com.']
       ]}},
   { cat:'ai', vis:'v-pink', visual:V.navio, tag:'03 · GOVERNANCE PLATFORM', meta:['AI · GOVERNANCE','2026'],
-    title:'Global A/B Test Governance Platform Build', desc:'A platform that links Jira tickets and Adobe Target activities via API to automate daily reviews and weekly monitoring for A/B test governance.',
+    title:'Global A/B Testing Governance Optimization System', desc:'A platform that links Jira tickets and Adobe Target activities via API to automate daily reviews and weekly monitoring for A/B test governance.',
     kpi:[['×1.5','Governance tickets over 2 years'],['Daily 09:00','Auto-sync of Jira and Target']], chips:['Jira × Target API','Local LLM','RAG'],
     m:{ eyebrow:'03 · AI · GOVERNANCE', sub:'A platform that streamlines Jira × Adobe Target governance (formerly JIRA AI Assistant)',
       kv:[['ROLE','Planning · design · development · deployment & operation'],['DATA','JIRA REST · Adobe Target · Adobe Analytics API'],['STACK','Python · FastAPI · PostgreSQL · Ollama · hybrid search']],
@@ -565,7 +565,7 @@ const PROJECTS = [
         ['CONTEXT','A/B tests and personalization scenarios are managed as Jira tickets and run as Adobe Target activities. Each ticket had to be checked continuously against naming and approval rules.'],
         ['WHAT I DID',{list:['Ran governance monitoring with a Tableau dashboard linking Jira and Target data','Upgraded the 2024 manually updated version to an automated Target dashboard in 2025','Combined Weekly Governance, AT Activity Status, AT & JIRA and Raw Data views into one story']}],
         ['SHARING','Led a two-day Tableau session for the division on why data visualization matters, key Tableau features, AUX use cases and a live demo.'],
-        ['NEXT','Running into the dashboard’s rigidity first-hand became the starting point for the <b>global A/B test governance platform</b>.']
+        ['NEXT','Running into the dashboard’s rigidity first-hand became the starting point for the <b>global A/B testing governance optimization system</b>.']
       ]}},
   { cat:'plan', vis:'v-pink', visual:V.home, tag:'06 · LINKAREER', meta:['SERVICE PLANNING','2024.04 — 06'],
     title:'New Grad & Intern Home', desc:'A new home page planned end to end—from research to PC, mobile and CMS storyboards—starting from the problem that users aged 25+ weren’t coming in.',
@@ -627,7 +627,7 @@ const CAREERS=[
   sub:'Running UX A/B tests and personalization for Samsung.com worldwide, and building AI tools for work efficiency',
   kv:[['TEAM','Samsung.com Analytics UX'],['PERIOD','2024.07.15 — present'],['TOOLS','Adobe Target · Adobe Analytics · Contentsquare · Jira · Confluence · Tableau']],
   impact:[['2×2 days → 1×<1 day','Planning & analysis platform · analysis & report per test'],['Top 10 / 93','Internal AX contest finalist'],['100%','A/B test governance compliance']],
-  blocks:[['WHAT I DO',{list:['<b>A/B test & personalization planning</b> — identify UX/UI pain points and user groups on Samsung.com, form hypotheses, and design test scenarios, KPIs and guardrail metrics','<b>A/B test operation</b> — run A/B tests and personalization (PZN) in Adobe Target, including QA','<b>Analysis & reporting</b> — analyze key KPIs and guardrail metrics in Adobe Analytics and report results; behavior and heatmap analysis in Contentsquare',['<b>A/B test governance</b> — monitored 100% compliance with naming rules using a Tableau dashboard linking JIRA × Adobe Target data; presented at the division Tableau session (2025.05)',['governance-dashboard']],'<b>Global collaboration</b> — communicate with the client, HQ and global subsidiaries in JIRA and Confluence; ran Adobe Target governance onboarding sessions in English',['<b>AI work efficiency</b> — planned and built an HQ A/B test planning & analysis platform, a global governance platform and S.COM QA Toolkit, run on in-house servers with a local LLM PoC for security',['ab-ops','ab-governance','qa-toolkit']]]}],
+  blocks:[['WHAT I DO',{list:['<b>A/B test & personalization planning</b> — identify UX/UI pain points and user groups on Samsung.com, form hypotheses, and design test scenarios, KPIs and guardrail metrics','<b>A/B test operation</b> — run A/B tests and personalization (PZN) in Adobe Target, including QA','<b>Analysis & reporting</b> — analyze key KPIs and guardrail metrics in Adobe Analytics and report results; behavior and heatmap analysis in Contentsquare',['<b>A/B test governance</b> — monitored 100% compliance with naming rules using a Tableau dashboard linking JIRA × Adobe Target data; presented at the division Tableau session (2025.05)',['governance-dashboard']],'<b>Global collaboration</b> — communicate with the client, HQ and global subsidiaries in JIRA and Confluence; ran Adobe Target governance onboarding sessions in English',['<b>AI work efficiency</b> — planned and built an A/B testing workflow & analytics automation platform, a global governance optimization system and S.COM QA Toolkit, run on in-house servers with a local LLM PoC for security',['ab-ops','ab-governance','qa-toolkit']]]}],
    ['LIFECYCLE',{steps:['Test Idea','Hypothesis · KPI','Target Operation','Analytics','Report']}]
    ]},
  {id:'linkareer',f:1,date:'2024.01 — 2024.06',title:'Linkareer',role:'Planning Team · Intern → Team Member',tag:'PLATFORM',start:24,len:6,color:'var(--yellow)',
@@ -658,7 +658,7 @@ const EDU=[
 ];
 
 const CERTS=[
- {id:'adobe-aa',f:1,wide:1,ic:'adobe',icl:'Aa',title:'Adobe Certified Expert',date:'2025.10',by:'Adobe Analytics Business Practitioner · Adobe',sub:'Adobe Analytics Business Practitioner',kv:[['LEVEL','Expert (incl. Professional)'],['ISSUER','Adobe'],['EARNED','2025.10.09'],['VALID','2 years (renewal planned)']],blocks:[['IN USE','Used for Samsung.com A/B test analysis and reporting, and for designing the HQ A/B test planning & analysis platform’s automated analysis on the Analytics API.']]},
+ {id:'adobe-aa',f:1,wide:1,ic:'adobe',icl:'Aa',title:'Adobe Certified Expert',date:'2025.10',by:'Adobe Analytics Business Practitioner · Adobe',sub:'Adobe Analytics Business Practitioner',kv:[['LEVEL','Expert (incl. Professional)'],['ISSUER','Adobe'],['EARNED','2025.10.09'],['VALID','2 years (renewal planned)']],blocks:[['IN USE','Used for Samsung.com A/B test analysis and reporting, and for designing the A/B testing analytics automation platform’s automated analysis on the Analytics API.']]},
  {id:'adsp',f:1,ic:'data',icl:'AD',title:'ADsP Data Analytics Semi-Professional',date:'2026.08',by:'Korea Data Agency',sub:'Data analysis planning · statistics basics',kv:[['ISSUER','Korea Data Agency'],['EARNED','2026.08.28'],['FIELD','Data']],blocks:[]},
  {id:'sqld',f:1,ic:'data',icl:'SQL',title:'SQLD SQL Developer',date:'2024.04',by:'Korea Data Agency',sub:'SQL and data modeling',kv:[['ISSUER','Korea Data Agency'],['EARNED','2024.04.05'],['REFRESHER','Completed 2026.06']],blocks:[]},
  {id:'toeic-s',f:1,s2:1,ic:'lang',icl:'EN',title:'TOEIC Speaking IH (150)',date:'2023.11',by:'ETS',sub:'Intermediate High',kv:[['ISSUER','ETS'],['EARNED','2023.11.26'],['LEVEL','Intermediate High · 150']],blocks:[]},
