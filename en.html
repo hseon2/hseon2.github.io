@@ -249,6 +249,10 @@ footer a:hover{color:var(--ink)}
 .hhead .ava{margin-bottom:0;flex:none;width:184px;height:184px}
 @media(max-width:640px){.hhead{flex-direction:column-reverse;align-items:flex-start;gap:22px}.hhead .ava{width:136px;height:136px}}
 .glance-h{margin:8px 0 10px;font-size:13px;font-weight:600;color:var(--muted)}
+.glance-h.hl{display:flex;align-items:center;gap:8px}
+.glance-h.hl:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--y);box-shadow:0 0 0 1px #c9d92a inset;flex:none;animation:gdot 2.4s ease-out infinite}
+@keyframes gdot{0%{box-shadow:0 0 0 1px #c9d92a inset,0 0 0 0 #e8ff3ccc}70%{box-shadow:0 0 0 1px #c9d92a inset,0 0 0 7px #e8ff3c00}100%{box-shadow:0 0 0 1px #c9d92a inset,0 0 0 0 #e8ff3c00}}
+@media(prefers-reduced-motion:reduce){.glance-h.hl:before{animation:none}}
 .glance div{cursor:pointer;transition:background .15s}
 .glance div:hover{background:var(--soft)}
 .roles{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
@@ -397,7 +401,7 @@ a.cpy.done{border-color:var(--ink);color:var(--ink)}
     <div class="links" id="links"></div>
   </section>
 
-  <div class="glance-h rv">Recent highlights · 2025 — 2026</div>
+  <div class="glance-h hl rv">Recent highlights · 2025 — 2026</div>
   <div class="glance rv" id="glance">
     <div data-open="career:cheil" role="button" tabindex="0"><b>Samsung.com</b><span><em class="hlm">91 global sites</em><br>UX experiments: plan · run · analyze</span></div>
     <div data-open="project:optix" role="button" tabindex="0"><b>AX Products</b><span><em class="hlm">OptiX · Navio</em><br>Experiment ops & governance</span></div>
@@ -794,13 +798,13 @@ function closeModal(){keepAnchor(document.querySelector('main [data-open].cur'))
 function bind(root=document){root.querySelectorAll('[data-open]').forEach(el=>{if(el._b)return;el._b=1;const go=()=>{const[k,i]=el.dataset.open.split(':');openItem(k,i)};el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})})}
 $('#mClose').onclick=closeModal;modal.onclick=e=>{if(e.target===modal)closeModal()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeModal()});
-$('#mCopy').onclick=()=>{const u=location.href,done=t=>{$('#mCopy').textContent=t;setTimeout(()=>$('#mCopy').textContent='Copy link',1400)};try{navigator.clipboard.writeText(u).then(()=>done('Copied'),()=>done("Couldn't copy"))}catch(e){done("Couldn't copy")}};
+$('#mCopy').onclick=()=>{const u='https://hseon2.github.io/'+(/en\.html$/.test(location.pathname)?'en.html':'')+location.hash,done=t=>{$('#mCopy').textContent=t;setTimeout(()=>$('#mCopy').textContent='Copy link',1400)};try{navigator.clipboard.writeText(u).then(()=>done('Copied'),()=>done("Couldn't copy"))}catch(e){done("Couldn't copy")}};
 /* bottom sheet swipe-to-close (mobile) */
 {const sh=modal.querySelector('.sheet'),hd=modal.querySelector('.sheet-top');let y0=null,dy=0;
  hd.addEventListener('touchstart',e=>{if(SPLIT.matches)return;y0=e.touches[0].clientY;dy=0;sh.classList.add('drag')},{passive:true});
  hd.addEventListener('touchmove',e=>{if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);sh.style.transform=`translateY(${dy}px)`},{passive:true});
  hd.addEventListener('touchend',()=>{if(y0==null)return;sh.classList.remove('drag');sh.style.transform='';if(dy>90)closeModal();y0=null});}
-function fromHash(){const m=location.hash.match(/^#(project|career|edu|cert|award|act|about)[-\/]([\w-]+)$/);if(m)openItem(m[1],m[2],true)}
+function fromHash(){const m=location.hash.match(/^#(project|career|edu|cert|award|act|about)[-\/]([\w-]+)$/);if(m){openItem(m[1],m[2],true);if(SPLIT.matches&&!fromHash.done)setFull(true)}fromHash.done=1}
 addEventListener('hashchange',fromHash);
 
 /* language toggle: keep the current hash */
