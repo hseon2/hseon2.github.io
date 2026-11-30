@@ -493,7 +493,7 @@ const V = {
 
 const PROJECTS = [
   { cat:'ai', vis:'v-black', visual:V.optix, tag:'01 · A/B TEST PLATFORM', meta:['AI · INTERNAL PLATFORM','2025 — 2026'],
-    title:'A/B 테스트 운영 자동화 플랫폼', desc:'흩어진 A/B 테스트 운영을 요청부터 리포트까지 하나의 Lifecycle로 통합하고, 반복 분석을 자동화한 사내 플랫폼.',
+    title:'A/B 테스트 Lifecycle 통합 플랫폼', desc:'흩어진 A/B 테스트 운영을 요청부터 리포트까지 하나의 Lifecycle로 통합하고, 반복 분석을 자동화한 사내 플랫폼.',
     kpi:[['2명×2일 → 1명×1일↓','테스트 1건 분석·리포트'],['8단계','E2E 워크플로 통합']], chips:['React · TS','Python','Gemini AI'],
     m:{ eyebrow:'01 · AI · INTERNAL PLATFORM', sub:'Optimize + Experience — A/B 테스트 요청부터 리포트까지, E2E 운영 플랫폼',
       kv:[['ROLE','프로세스 분석 · 문제 정의 · 기능 기획 · 분석 로직 정의 · MVP 개발 · QA'],['PERIOD','핵심 기능 1개월 구축 → 4~5개월 고도화'],['STACK','React · TypeScript · Node/Express · Python · Supabase · Gemini AI']],
@@ -615,8 +615,8 @@ const CAREERS=[
  {id:'cheil',f:1,date:'2024.07 — 현재',title:'제일기획 Cheil Worldwide',role:'Samsung.com Analytics UX (AUX)',tag:'NOW',tagc:'now',start:30,len:29,color:'var(--pink)',fg:'#fff',
   sub:'글로벌 Samsung.com UX A/B 테스트·개인화 운영과 AI 기반 업무 효율화',
   kv:[['TEAM','Samsung.com Analytics UX'],['PERIOD','2024.07.15 — 재직 중'],['TOOLS','Adobe Target · Adobe Analytics · Contentsquare · Jira · Confluence · Tableau']],
-  impact:[['2명×2일 → 1명×1일↓','운영 자동화 플랫폼 · 테스트 1건 분석·리포트'],['Top 10 / 93','사내 AX 공모전 본선'],['100%','A/B 테스트 거버넌스 준수율']],
-  blocks:[['주요 업무',{list:['<b>A/B 테스트·개인화 기획</b> — Samsung.com의 UX/UI Pain Point와 사용자 그룹을 파악해 가설을 세우고, 테스트 시나리오와 KPI·Guardrail 지표 설계','<b>A/B 테스트 운영</b> — Adobe Target 기반 A/B 테스트·개인화(PZN) 운영과 QA','<b>성과 분석·리포팅</b> — Adobe Analytics로 주요 KPI·Guardrail 지표 성과 분석과 결과 리포트, Contentsquare 행동·히트맵 분석','<b>A/B 테스트 거버넌스</b> — JIRA × Adobe Target 데이터를 연동한 Tableau 대시보드로 네이밍 규칙 준수율 100% 모니터링, 본부 Tableau 공유회 발표 (2025.05)','<b>글로벌 협업</b> — JIRA·Confluence 기반 클라이언트·본사·해외 법인 커뮤니케이션, Adobe Target 거버넌스 영어 온보딩 세션 진행','<b>AI 업무 효율화</b> — A/B 테스트 운영·거버넌스 자동화 플랫폼, S.COM QA Toolkit 기획·개발, 사내망 서버·로컬 LLM PoC 등 보안 환경에서 운영']}],
+  impact:[['2명×2일 → 1명×1일↓','Lifecycle 통합 플랫폼 · 테스트 1건 분석·리포트'],['Top 10 / 93','사내 AX 공모전 본선'],['100%','A/B 테스트 거버넌스 준수율']],
+  blocks:[['주요 업무',{list:['<b>A/B 테스트·개인화 기획</b> — Samsung.com의 UX/UI Pain Point와 사용자 그룹을 파악해 가설을 세우고, 테스트 시나리오와 KPI·Guardrail 지표 설계','<b>A/B 테스트 운영</b> — Adobe Target 기반 A/B 테스트·개인화(PZN) 운영과 QA','<b>성과 분석·리포팅</b> — Adobe Analytics로 주요 KPI·Guardrail 지표 성과 분석과 결과 리포트, Contentsquare 행동·히트맵 분석','<b>A/B 테스트 거버넌스</b> — JIRA × Adobe Target 데이터를 연동한 Tableau 대시보드로 네이밍 규칙 준수율 100% 모니터링, 본부 Tableau 공유회 발표 (2025.05)','<b>글로벌 협업</b> — JIRA·Confluence 기반 클라이언트·본사·해외 법인 커뮤니케이션, Adobe Target 거버넌스 영어 온보딩 세션 진행','<b>AI 업무 효율화</b> — A/B 테스트 Lifecycle 통합·거버넌스 자동화 플랫폼, S.COM QA Toolkit 기획·개발, 사내망 서버·로컬 LLM PoC 등 보안 환경에서 운영']}],
    ['LIFECYCLE',{steps:['Test Idea','Hypothesis · KPI','Target 운영','Analytics 분석','Report']}],
    ['RELATED',{links:['ab-governance','ab-ops']}]]},
  {id:'linkareer',f:1,date:'2024.01 — 2024.06',title:'링커리어',role:'기획팀 · 인턴 → 팀원',tag:'PLATFORM',start:24,len:6,color:'var(--yellow)',
@@ -647,7 +647,7 @@ const EDU=[
 ];
 
 const CERTS=[
- {id:'adobe-aa',f:1,wide:1,ic:'adobe',icl:'Aa',title:'Adobe Certified Expert',date:'2025.10',by:'Adobe Analytics Business Practitioner · Adobe',sub:'Adobe Analytics Business Practitioner',kv:[['등급','Expert (Professional 포함)'],['발급','Adobe'],['취득','2025.10.09'],['유효','2년 (갱신 예정)']],blocks:[['활용','Samsung.com A/B 테스트 성과 분석·리포팅과 A/B 테스트 운영 자동화 플랫폼의 Analytics API 기반 자동 분석 로직 설계에 활용하고 있습니다.']]},
+ {id:'adobe-aa',f:1,wide:1,ic:'adobe',icl:'Aa',title:'Adobe Certified Expert',date:'2025.10',by:'Adobe Analytics Business Practitioner · Adobe',sub:'Adobe Analytics Business Practitioner',kv:[['등급','Expert (Professional 포함)'],['발급','Adobe'],['취득','2025.10.09'],['유효','2년 (갱신 예정)']],blocks:[['활용','Samsung.com A/B 테스트 성과 분석·리포팅과 A/B 테스트 Lifecycle 통합 플랫폼의 Analytics API 기반 자동 분석 로직 설계에 활용하고 있습니다.']]},
  {id:'adsp',f:1,ic:'data',icl:'AD',title:'ADsP 데이터분석 준전문가',date:'2026.08',by:'한국데이터산업진흥원',sub:'데이터 분석 기획 · 통계 분석 기초',kv:[['발급','한국데이터산업진흥원'],['취득','2026.08.28'],['분야','Data']],blocks:[]},
  {id:'sqld',f:1,ic:'data',icl:'SQL',title:'SQLD SQL 개발자',date:'2024.04',by:'한국데이터산업진흥원',sub:'SQL 활용 및 데이터 모델링',kv:[['발급','한국데이터산업진흥원'],['취득','2024.04.05'],['보수교육','2026.06 수료']],blocks:[]},
  {id:'toeic-s',f:1,s2:1,ic:'lang',icl:'EN',title:'TOEIC Speaking IH (150)',date:'2023.11',by:'ETS',sub:'Intermediate High',kv:[['발급','ETS'],['취득','2023.11.26'],['등급','Intermediate High · 150']],blocks:[]},
