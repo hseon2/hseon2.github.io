@@ -407,6 +407,8 @@ a.cpy.done{border-color:var(--ink);color:var(--ink)}
 .xlink{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:6px 12px 6px 10px;border:1px solid var(--line);border-radius:10px;font-size:13px;font-weight:600;color:var(--ink);line-height:1.3;background:#fff}
 .xlink small{font-size:11.5px;font-weight:500;color:var(--muted)}
 .xlink:before{content:"";flex:none;width:18px;height:18px;background:var(--ink2);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.xlink[href^="http"]:not([href*="youtu"]){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z'/%3E%3C/svg%3E")}
+.xlink[href^="http"]:not([href*="youtu"]):before{background:#2f6fe4}
 .xlink[href$=".pdf"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5'/%3E%3Cpath d='M9 13h6M9 17h4'/%3E%3C/svg%3E")}
 .xlink[href$=".pdf"]:before{background:#d93a3a}
 .xlink[href$=".html"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='12' rx='2'/%3E%3Cpath d='M12 16v4M8 20h8M10 8.5v4l3.5-2z'/%3E%3C/svg%3E")}
@@ -661,7 +663,7 @@ const AWARDS=[
 ];
 
 const ACTS=[
- {id:'likelion12',date:'2023.12 — 2024.11',title:'멋쟁이사자처럼 12기 운영진',type:'Leadership',sub:'서울대학교 웹프로그래밍 동아리',blocks:[['활동','동아리 홍보 웹사이트 기획 및 UX/UI 디자인, 기획/디자인 세미나 제작 및 진행']]},
+ {id:'likelion12',date:'2023.12 — 2024.11',title:'멋쟁이사자처럼 12기 운영진',type:'Leadership',sub:'서울대학교 웹프로그래밍 동아리',blocks:[['활동','동아리 홍보 웹사이트 기획 및 UX/UI 디자인, 기획/디자인 세미나 제작 및 진행'],['홈페이지 디자인','<div class="sgrid"><a href="img/snulion/home-top.jpg" target="_blank" rel="noopener"><img src="img/snulion/home-top.jpg" alt="메인 · About" loading="lazy"><span>메인 · About</span></a><a href="img/snulion/home-projects.jpg" target="_blank" rel="noopener"><img src="img/snulion/home-projects.jpg" alt="프로젝트 · 리뷰" loading="lazy"><span>프로젝트 · 리뷰</span></a><a href="img/snulion/home-recruit.jpg" target="_blank" rel="noopener"><img src="img/snulion/home-recruit.jpg" alt="리크루팅 일정 · 지원 CTA" loading="lazy"><span>리크루팅 일정 · 지원 CTA</span></a></div>'],['링크','<a class="xlink" href="https://snulion.com" target="_blank" rel="noopener">snulion.com<small>실제 운영 중인 홈페이지</small></a>']]},
  {id:'likelion11',date:'2023.03 — 2023.12',title:'멋쟁이사자처럼 11기',type:'Build',sub:'서울대학교 웹프로그래밍 동아리',blocks:[['활동','React.js·Django 세미나 수료, 대학생 일정관리 웹앱 ‘치타’ 기획 및 프론트엔드 개발 참여'],['치타 기획','<div class="sgrid"><a href="img/cheetah/problem.jpg" target="_blank" rel="noopener"><img src="img/cheetah/problem.jpg" alt="문제 정의 · 서비스 방향성" loading="lazy"><span>문제 정의 · 서비스 방향성</span></a><a href="img/cheetah/today.jpg" target="_blank" rel="noopener"><img src="img/cheetah/today.jpg" alt="투데이 · 목표 탭" loading="lazy"><span>투데이 · 목표 탭</span></a><a href="img/cheetah/calendar.jpg" target="_blank" rel="noopener"><img src="img/cheetah/calendar.jpg" alt="캘린더 탭 · 자동 분배" loading="lazy"><span>캘린더 탭 · 자동 분배</span></a></div>']]},
  {id:'codeit',date:'2021.03 — 2021.09',title:'코드잇 × BruteForce 서포터즈 2기',type:'Content',sub:'코딩 교육 서포터즈',blocks:[['활동','Python 스터디 참여, 코딩 학습 콘텐츠 기획 및 제작']]},
  {id:'wecand',date:'2021.05 — 2021.12',title:'WECAND 멘토 1기',type:'Mentoring',sub:'상담 멘토 · 라이브 멘토',blocks:[['활동','청소년 대상 온라인 진로·진학 상담 멘토링(2021.05~09), 라이브 멘토링 기획 및 방송 진행(2021.08~12)']]},
@@ -797,7 +799,7 @@ function block([k,v]){let h='<h4>'+k+'</h4>';
   return h}
 const ORDER={project:['navio','optix','linkareer-recruit-home','linkareer-mentor','ringle'],career:CAREERS.map(c=>c.id)};
 function keepAnchor(el){if(!el||!SPLIT.matches)return;const y0=el.getBoundingClientRect().top,t0=performance.now();const f=()=>{const d=el.getBoundingClientRect().top-y0;if(Math.abs(d)>.5)scrollBy(0,d);if(performance.now()-t0<520)requestAnimationFrame(f)};requestAnimationFrame(f)}
-const MEDIA=new Set(['DEMO','ONE PAGE','SLIDES','SCREENS','CHARACTER','WIREFRAME','AS-IS · TO-BE','출시 화면','LIVE','MyPath 기획','MyPath','치타 기획','CHEETAH','홈페이지 디자인','WEBSITE']),FILEB=new Set(['자료','FILES']);
+const MEDIA=new Set(['DEMO','ONE PAGE','SLIDES','SCREENS','CHARACTER','WIREFRAME','AS-IS · TO-BE','출시 화면','LIVE','MyPath 기획','MyPath','치타 기획','CHEETAH','홈페이지 디자인','WEBSITE']),FILEB=new Set(['자료','FILES','링크','LINK']);
 function ordered(bl){const r=b=>{const l=b[0],v=b[1];if(l==='RELATED')return 3;if(FILEB.has(l)||(typeof v==='string'&&v.indexOf('class="xlink')>-1))return 2;if(MEDIA.has(l))return 1;return 0};return bl.map((b,i)=>[r(b),i,b]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).map(x=>x[2])}
 function openItem(k,id,fromHash){const o=find(k,id);if(!o)return;
   if(!modal.classList.contains('open'))lastFocus=document.activeElement;
