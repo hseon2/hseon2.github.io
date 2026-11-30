@@ -507,6 +507,7 @@ body.split .tg li{flex:none}
 .hexfx.on i{opacity:1}
 @media(hover:hover) and (pointer:fine) and (min-width:900px){.hero .bio,.hero .roles span{background:radial-gradient(200px circle at var(--lx,-999px) var(--ly,-999px),#fff 0,#fff 30%,#fff0 100%),var(--soft)!important}}
 #elist .sp,#aclist .sp{display:none}
+.ds{text-wrap:pretty}
 </style>
 </head>
 <body>
@@ -685,7 +686,7 @@ const PROJECTS = [
         ['자료','<div class="xlinks"><a class="xlink" href="files/Ringle_proposal.pdf" target="_blank" rel="noopener">기획서<small>PDF · 58p</small></a><a class="xlink" href="files/Ringle_presentation.pdf" target="_blank" rel="noopener">본선 발표 자료<small>PDF · 75p</small></a></div>']
       ]}},
   { cat:'ai', vis:'v-black', visual:V.navio, tag:'04 · SECURE AI INFRA', meta:['AI · INFRA','2026'],
-    title:'사내 보안 AI 인프라 구축', desc:'외부 SaaS·클라우드 AI를 쓸 수 없는 보안 제약을 사내망 서버와 로컬 LLM 환경으로 풀어낸 AX 프로덕트 공통 인프라',
+    title:'사내 보안 AI 인프라 구축', desc:'외부 AI를 쓸 수 없는 보안 제약을 사내망 서버와 로컬 LLM으로 풀어낸 공통 인프라',
     chips:['사내망 서버','Gitea 자동 배포','Ollama','PostgreSQL'],
     m:{ eyebrow:'04 · AI · INFRA', sub:'AX 프로덕트를 사내망 안에서 설계·배포·운영하기 위한 공통 환경',
       kv:[['ROLE','인프라 구성 · 배포 자동화 · 보안 설계'],['PERIOD','2026'],['STACK','FastAPI · PostgreSQL + pgvector · Ollama · Gitea']],
@@ -834,7 +835,7 @@ if(PHOTO)$('#ava').innerHTML=`<img src="${PHOTO}" alt="이희선 프로필 사�
 /* projects by group */
 const KIND_LB={};
 const G={pAx:['ab-ops','ab-governance','ax-infra']};
-const pItem=id=>{const p=pr(id);return it('project',id,p.meta[1].replace(/\s/g,''),`${KIND_LB[id]?`<div class="klb">${KIND_LB[id]}</div>`:''}<div class="tt">${p.title}${p.pill?`<em>${p.pill.replace(/^[^A-Za-z0-9가-힣]+/,'')}</em>`:''}</div><div class="ds">${p.desc}</div>${fm(id)?`<div class="res">${fm(id)}</div>`:''}<div class="meta"><b>${ROLE[id]}</b> · ${p.chips.join(' · ')}</div>`)};
+const pItem=id=>{const p=pr(id);return it('project',id,p.meta[1].replace(/\s/g,''),`${KIND_LB[id]?`<div class="klb">${KIND_LB[id]}</div>`:''}<div class="tt">${p.title}${p.pill?`<em>${p.pill.replace(/^[^A-Za-z0-9가-힣]+/,'')}</em>`:''}</div><div class="ds">${p.desc}</div><div class="meta"><b>${ROLE[id]}</b> · ${p.chips.join(' · ')}</div>`)};
 Object.entries(G).forEach(([el,ids])=>$('#'+el).innerHTML=ids.map(pItem).join(''));
 /* experience */
 const BRIEF={

@@ -507,6 +507,7 @@ body.split .tg li{flex:none}
 .hexfx.on i{opacity:1}
 @media(hover:hover) and (pointer:fine) and (min-width:900px){.hero .bio,.hero .roles span{background:radial-gradient(200px circle at var(--lx,-999px) var(--ly,-999px),#fff 0,#fff 30%,#fff0 100%),var(--soft)!important}}
 #elist .sp,#aclist .sp{display:none}
+.ds{text-wrap:pretty}
 </style>
 </head>
 <body>
@@ -685,7 +686,7 @@ const PROJECTS = [
         ['FILES','<div class="xlinks"><a class="xlink" href="files/Ringle_proposal.pdf" target="_blank" rel="noopener">Proposal<small>PDF · EN summary + 58p</small></a><a class="xlink" href="files/Ringle_presentation.pdf" target="_blank" rel="noopener">Final presentation<small>PDF · EN summary + 75p</small></a></div>']
       ]}},
   { cat:'ai', vis:'v-black', visual:V.navio, tag:'04 · SECURE AI INFRA', meta:['AI · INFRA','2026'],
-    title:'Secure In-house AI Infrastructure', desc:'Shared infrastructure for our AX products that works around a ban on external SaaS and cloud AI, using in-house servers and a local LLM',
+    title:'Secure In-house AI Infrastructure', desc:'Shared infrastructure that replaces off-limits external AI with in-house servers and a local LLM',
     chips:['In-house server','Gitea auto-deploy','Ollama','PostgreSQL'],
     m:{ eyebrow:'04 · AI · INFRA', sub:'A shared environment to build, deploy and run AX products inside the company network',
       kv:[['ROLE','Infra setup · deploy automation · security design'],['PERIOD','2026'],['STACK','FastAPI · PostgreSQL + pgvector · Ollama · Gitea']],
@@ -834,7 +835,7 @@ if(PHOTO)$('#ava').innerHTML=`<img src="${PHOTO}" alt="Profile photo of Heeseon 
 /* projects by group */
 const KIND_LB={};
 const G={pAx:['ab-ops','ab-governance','ax-infra']};
-const pItem=id=>{const p=pr(id);return it('project',id,p.meta[1].replace(/\s/g,''),`${KIND_LB[id]?`<div class="klb">${KIND_LB[id]}</div>`:''}<div class="tt">${p.title}${p.pill?`<em>${p.pill.replace(/^[^A-Za-z0-9가-힣]+/,'')}</em>`:''}</div><div class="ds">${p.desc}</div>${fm(id)?`<div class="res">${fm(id)}</div>`:''}<div class="meta"><b>${ROLE[id]}</b> · ${p.chips.join(' · ')}</div>`)};
+const pItem=id=>{const p=pr(id);return it('project',id,p.meta[1].replace(/\s/g,''),`${KIND_LB[id]?`<div class="klb">${KIND_LB[id]}</div>`:''}<div class="tt">${p.title}${p.pill?`<em>${p.pill.replace(/^[^A-Za-z0-9가-힣]+/,'')}</em>`:''}</div><div class="ds">${p.desc}</div><div class="meta"><b>${ROLE[id]}</b> · ${p.chips.join(' · ')}</div>`)};
 Object.entries(G).forEach(([el,ids])=>$('#'+el).innerHTML=ids.map(pItem).join(''));
 /* experience */
 const BRIEF={
