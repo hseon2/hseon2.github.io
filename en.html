@@ -505,8 +505,8 @@ body.split .tg li{flex:none}
 .hexfx.on i{opacity:1}
 @media(hover:hover) and (pointer:fine) and (min-width:900px){.hero .bio,.hero .roles span{background:radial-gradient(200px circle at var(--lx,-999px) var(--ly,-999px),#fff 0,#fff 30%,#fff0 100%),var(--soft)!important}}
 #elist .sp,#aclist .sp{display:none}
-.ds{text-wrap:pretty}
 .prj-i .pth{flex:none;width:44px;height:44px;border-radius:10px;overflow:hidden;background:var(--soft);display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line)}.prj-i .pth img{width:100%;height:100%;object-fit:cover;object-position:top}.prj-i .pth svg{width:20px;height:20px;fill:none;stroke:var(--ink2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.vtab .dev-t{flex-wrap:wrap}.vtab figure{margin:0}.vtab video{display:block;width:100%;aspect-ratio:16/10;border-radius:10px;border:1px solid var(--line);background:var(--soft)}.vtab figcaption{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -754,7 +754,6 @@ const CERTS=[
  {id:'adobe-aa',f:1,wide:1,ic:'adobe',icl:'Aa',title:'Adobe Analytics BP Expert',date:'2025.10',by:'Adobe Analytics Business Practitioner · Adobe',sub:'Adobe Analytics Business Practitioner',kv:[['LEVEL','Expert (incl. Professional)'],['ISSUER','Adobe'],['EARNED','2025.10.09'],['VALID','2 years (renewal planned)']],blocks:[['IN USE','Used for Samsung.com A/B test analysis and reporting, and for designing the A/B test E2E operations platform’s automated analysis on the Analytics API.']]},
  {id:'adsp',f:1,ic:'data',icl:'AD',title:'ADsP (Data Analytics Semi-Professional)',date:'2026.08',by:'Korea Data Agency',sub:'Data analysis planning · statistics basics',kv:[['ISSUER','Korea Data Agency'],['EARNED','2026.08.28'],['FIELD','Data']],blocks:[]},
  {id:'sqld',f:1,ic:'data',icl:'SQL',title:'SQLD (SQL Developer)',date:'2024.04',by:'Korea Data Agency',sub:'SQL and data modeling',kv:[['ISSUER','Korea Data Agency'],['EARNED','2024.04.05'],['REFRESHER','Completed 2026.06']],blocks:[]},
- {id:'toeic-s',f:1,s2:1,ic:'lang',icl:'EN',title:'TOEIC Speaking IH (150)',date:'2023.11',by:'ETS',sub:'Intermediate High',kv:[['ISSUER','ETS'],['EARNED','2023.11.26'],['LEVEL','Intermediate High · 150']],blocks:[]},
  {id:'cos1',f:0,ic:'office',icl:'L1',title:'Computer Proficiency Level 1',date:'2022.08',by:'Korea Chamber of Commerce and Industry',sub:'',kv:[['ISSUER','Korea Chamber of Commerce and Industry'],['EARNED','2022.08.12'],['FIELD','Office']],blocks:[]},
 ];
 
@@ -818,7 +817,7 @@ const pr=id=>PROJECTS.find(p=>p.id===id);
   if(q.m.impact)ax.impact=q.m.impact;
   ax.sub='Entry · S.COM QA Toolkit — '+(q.m.sub||q.desc||'');
   const DEMO=[['intro','Overview','The side panel in use next to Samsung.com',1],['demo1','Tagging check','Auto-logs calls on click · copy as table'],['demo2','Design review','CSS values of the clicked element'],['demo3','Activity monitoring','Detects live activities · AI summary'],['demo5','Checklist translation','AI turns QA notes into English for developers']];
-  const demo='<div class="vgrid">'+DEMO.map(([f,t,d,w])=>`<figure${w?' class="wide"':''}><video src="ax/videos/${f}.mp4" poster="ax/videos/${f}.jpg" controls muted playsinline preload="none"></video><figcaption><b>${t}</b>${d}</figcaption></figure>`).join('')+'</div><p class="vnote">Feature demos use sample data; activity details in the overview are blurred.</p>';
+  const demo='<div class="vtab"><div class="dev-t" role="tablist">'+DEMO.map(([f,t,d],i)=>`<button type="button"${i?'':' class="on"'} data-v="${f}" data-c="${d}">${t}</button>`).join('')+`</div><figure><video src="ax/videos/${DEMO[0][0]}.mp4" poster="ax/videos/${DEMO[0][0]}.jpg" controls muted playsinline preload="none"></video><figcaption>${DEMO[0][2]}</figcaption></figure></div>`+'<p class="vnote">Feature demos use sample data; activity details in the overview are blurred.</p>';
   ax.blocks=[['DEMO',demo],['FILES','<div class="xlinks"><a class="xlink" href="ax/index.html" target="_blank" rel="noopener">Final presentation<small>HTML slides · KO</small></a><a class="xlink" href="files/QAToolkit_plan.pdf" target="_blank" rel="noopener">Planning & design doc<small>PDF · EN summary + 27p</small></a><a class="xlink" href="files/QAToolkit_manual.pdf" target="_blank" rel="noopener">User guide & manual<small>PDF · KO · 36p</small></a></div>'],...(q.m.blocks||[]).filter(([k,v])=>!(v&&v.links))];}}
 const ROLE={'ab-ops':'Planning · Build','qa-toolkit':'Planning · Build','ab-governance':'Planning · Build','samsung-experimentation':'Planning · Ops · Analysis','governance-dashboard':'Ops · Talk','linkareer-recruit-home':'Service planning','linkareer-mentor':'Service planning','ringle':'Team · Research · Planning','ax-infra':'Setup · Ops'};
 
@@ -870,7 +869,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button.more');if
 /* certs */
 {const cs=[...CERTS].sort((a,b)=>TD.cert[b.id].localeCompare(TD.cert[a.id])),ci=c=>it('cert',c.id,c.date,`<div class="tt">${c.title}${c.lvl?' — '+c.lvl.join(' · '):''}</div><div class="rl">${c.by}</div>`);$('#clist').innerHTML=FOLD(cs.slice(0,3).map(ci),cs.slice(3).map(ci))}
 /* education */
-$('#edlist').innerHTML=`<div class="it plain"><span class="d num">2019.03 — 2024.08</span><div><div class="tt">Seoul National University</div><div class="rl">B.A. in Education · Interdisciplinary major in Information Science & Culture</div><div class="res">GPA <b>4.12 / 4.3</b> · Major 4.21 · Second major 4.11</div></div><span></span></div>`;
+$('#edlist').innerHTML=`<div class="it plain"><span class="d num">2019.03 — 2024.08</span><div><div class="tt">Seoul National University</div><div class="rl">B.A. in Education · Interdisciplinary major in Information Science & Culture</div><div class="res">GPA <b>4.12 / 4.3</b> (4.31 / 4.5 converted)</div></div><span></span></div>`;
 /* activities */
 $('#aclist').innerHTML=[...ACTS.map(a=>({k:'act',o:a,d:TD.act[a.id],date:a.date,rl:a.blocks[0]?a.blocks[0][1]:a.sub,tag:a.type})),...EDU.map(e=>({k:'edu',o:e,d:TD.edu[e.id]||'2023.03',date:e.date.split('·')[0].trim(),rl:e.sub,tag:'Course'}))].filter(x=>!(x.k==='edu'&&x.o.id==='likelion-edu')).sort((a,b)=>b.d.localeCompare(a.d)).map(x=>[x.d,it(x.k,x.o.id,x.date,`<div class="tt">${x.o.title}${x.k==='edu'?'<span class="tg2">Course</span>':''}</div><div class="rl">${x.rl}</div>${x.k==='act'?subp(x.o.id,'act'):''}`)]).reduce((o,[d,h],i)=>(o[i<3?0:1].push(h),o),[[],[]]).reduce((r,v,i,arr)=>i?FOLD(arr[0],arr[1]):r,'');
 
@@ -1002,6 +1001,7 @@ document.querySelectorAll('#glance [data-go]').forEach(el=>{const go=()=>{const 
  addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()}}
 
 
+document.addEventListener('click',e=>{const b=e.target.closest('.vtab .dev-t button');if(!b)return;const w=b.closest('.vtab'),v=w.querySelector('video');w.querySelectorAll('.dev-t button').forEach(x=>x.classList.toggle('on',x===b));v.pause();v.poster='ax/videos/'+b.dataset.v+'.jpg';v.src='ax/videos/'+b.dataset.v+'.mp4';w.querySelector('figcaption').textContent=b.dataset.c});
 /* hero glow */
 {const C=document.getElementById('hexfx');if(C&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
  const H=C.parentElement,B=C.firstElementChild,BX=()=>H.querySelectorAll('.bio,.roles span');let mx=0,my=0,x=-1,y=0,hov=0,vis=1,raf=0;

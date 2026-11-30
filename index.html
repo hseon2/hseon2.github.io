@@ -505,8 +505,8 @@ body.split .tg li{flex:none}
 .hexfx.on i{opacity:1}
 @media(hover:hover) and (pointer:fine) and (min-width:900px){.hero .bio,.hero .roles span{background:radial-gradient(200px circle at var(--lx,-999px) var(--ly,-999px),#fff 0,#fff 30%,#fff0 100%),var(--soft)!important}}
 #elist .sp,#aclist .sp{display:none}
-.ds{text-wrap:pretty}
 .prj-i .pth{flex:none;width:44px;height:44px;border-radius:10px;overflow:hidden;background:var(--soft);display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line)}.prj-i .pth img{width:100%;height:100%;object-fit:cover;object-position:top}.prj-i .pth svg{width:20px;height:20px;fill:none;stroke:var(--ink2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.vtab .dev-t{flex-wrap:wrap}.vtab figure{margin:0}.vtab video{display:block;width:100%;aspect-ratio:16/10;border-radius:10px;border:1px solid var(--line);background:var(--soft)}.vtab figcaption{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -547,7 +547,7 @@ body.split .tg li{flex:none}
   </section>
 
   <section class="s rv" id="contests"><h2>Contests &amp; Awards<small>공모전 · 수상</small></h2><div id="alist"></div></section>
-  <section class="s rv" id="certs"><h2>Certifications<small>자격 · 어학</small></h2><div id="clist"></div></section>
+  <section class="s rv" id="certs"><h2>Certifications<small>자격증</small></h2><div id="clist"></div></section>
   <section class="s rv" id="education"><h2>Education<small>학력</small></h2><div id="edlist"></div></section>
   <section class="s rv" id="activities"><h2>Activities<small>대외활동 · 교육</small></h2><div id="aclist"></div></section>
 </main>
@@ -754,7 +754,6 @@ const CERTS=[
  {id:'adobe-aa',f:1,wide:1,ic:'adobe',icl:'Aa',title:'Adobe Analytics BP Expert',date:'2025.10',by:'Adobe Analytics Business Practitioner · Adobe',sub:'Adobe Analytics Business Practitioner',kv:[['등급','Expert (Professional 포함)'],['발급','Adobe'],['취득','2025.10.09'],['유효','2년 (갱신 예정)']],blocks:[['활용','Samsung.com A/B 테스트 성과 분석·리포팅과 A/B 테스트 E2E 운영 플랫폼의 Analytics API 기반 자동 분석 로직 설계에 활용하고 있습니다.']]},
  {id:'adsp',f:1,ic:'data',icl:'AD',title:'ADsP (데이터분석 준전문가)',date:'2026.08',by:'한국데이터산업진흥원',sub:'데이터 분석 기획 · 통계 분석 기초',kv:[['발급','한국데이터산업진흥원'],['취득','2026.08.28'],['분야','Data']],blocks:[]},
  {id:'sqld',f:1,ic:'data',icl:'SQL',title:'SQLD (SQL 개발자)',date:'2024.04',by:'한국데이터산업진흥원',sub:'SQL 활용 및 데이터 모델링',kv:[['발급','한국데이터산업진흥원'],['취득','2024.04.05'],['보수교육','2026.06 수료']],blocks:[]},
- {id:'toeic-s',f:1,s2:1,ic:'lang',icl:'EN',title:'TOEIC Speaking IH (150)',date:'2023.11',by:'ETS',sub:'Intermediate High',kv:[['발급','ETS'],['취득','2023.11.26'],['등급','Intermediate High · 150']],blocks:[]},
  {id:'cos1',f:0,ic:'office',icl:'1급',title:'컴퓨터활용능력 1급',date:'2022.08',by:'대한상공회의소',sub:'',kv:[['발급','대한상공회의소'],['취득','2022.08.12'],['분야','Office']],blocks:[]},
 ];
 
@@ -818,7 +817,7 @@ const pr=id=>PROJECTS.find(p=>p.id===id);
   if(q.m.impact)ax.impact=q.m.impact;
   ax.sub='출품작 · S.COM QA Toolkit — '+(q.m.sub||q.desc||'');
   const DEMO=[['intro','솔루션 소개','삼성닷컴 옆에 사이드 패널을 열어 쓰는 모습',1],['demo1','태깅 확인','클릭 시 콜 자동 기록 · 표 복사'],['demo2','디자인 검수','클릭한 요소의 CSS 값 확인'],['demo3','액티비티 모니터링','적용 액티비티 자동 검출 · AI 요약'],['demo5','체크리스트 영문 변환','AI로 개발팀 전달용 영문 정리']];
-  const demo='<div class="vgrid">'+DEMO.map(([f,t,d,w])=>`<figure${w?' class="wide"':''}><video src="ax/videos/${f}.mp4" poster="ax/videos/${f}.jpg" controls muted playsinline preload="none"></video><figcaption><b>${t}</b>${d}</figcaption></figure>`).join('')+'</div><p class="vnote">기능 시연 영상은 예시 데이터를 사용했고, 소개 영상의 액티비티 정보는 가렸어요.</p>';
+  const demo='<div class="vtab"><div class="dev-t" role="tablist">'+DEMO.map(([f,t,d],i)=>`<button type="button"${i?'':' class="on"'} data-v="${f}" data-c="${d}">${t}</button>`).join('')+`</div><figure><video src="ax/videos/${DEMO[0][0]}.mp4" poster="ax/videos/${DEMO[0][0]}.jpg" controls muted playsinline preload="none"></video><figcaption>${DEMO[0][2]}</figcaption></figure></div>`+'<p class="vnote">기능 시연 영상은 예시 데이터를 사용했고, 소개 영상의 액티비티 정보는 가렸어요.</p>';
   ax.blocks=[['DEMO',demo],['자료','<div class="xlinks"><a class="xlink" href="ax/index.html" target="_blank" rel="noopener">본선 발표 자료<small>HTML 슬라이드</small></a><a class="xlink" href="files/QAToolkit_plan.pdf" target="_blank" rel="noopener">기획 및 설계서<small>PDF · 27p</small></a><a class="xlink" href="files/QAToolkit_manual.pdf" target="_blank" rel="noopener">설명서 및 매뉴얼<small>PDF · 36p</small></a></div>'],...(q.m.blocks||[]).filter(([k,v])=>!(v&&v.links))];}}
 const ROLE={'ab-ops':'기획 · 개발','qa-toolkit':'기획 · 개발','ab-governance':'기획 · 개발','samsung-experimentation':'기획 · 운영 · 분석','governance-dashboard':'운영 · 발표','linkareer-recruit-home':'서비스 기획','linkareer-mentor':'서비스 기획','ringle':'팀 · 리서치 · 기획','ax-infra':'구성 · 운영'};
 
@@ -870,7 +869,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button.more');if
 /* certs */
 {const cs=[...CERTS].sort((a,b)=>TD.cert[b.id].localeCompare(TD.cert[a.id])),ci=c=>it('cert',c.id,c.date,`<div class="tt">${c.title}${c.lvl?' — '+c.lvl.join(' · '):''}</div><div class="rl">${c.by}</div>`);$('#clist').innerHTML=FOLD(cs.slice(0,3).map(ci),cs.slice(3).map(ci))}
 /* education */
-$('#edlist').innerHTML=`<div class="it plain"><span class="d num">2019.03 — 2024.08</span><div><div class="tt">서울대학교</div><div class="rl">사범대학 교육학 · 연합전공 정보문화학</div><div class="res">전체 평점 <b>4.12 / 4.3</b> · 전공 4.21 · 연합전공 4.11</div></div><span></span></div>`;
+$('#edlist').innerHTML=`<div class="it plain"><span class="d num">2019.03 — 2024.08</span><div><div class="tt">서울대학교</div><div class="rl">사범대학 교육학 · 연합전공 정보문화학</div><div class="res">전체 평점 <b>4.12 / 4.3</b> (4.31 / 4.5 환산)</div></div><span></span></div>`;
 /* activities */
 $('#aclist').innerHTML=[...ACTS.map(a=>({k:'act',o:a,d:TD.act[a.id],date:a.date,rl:a.blocks[0]?a.blocks[0][1]:a.sub,tag:a.type})),...EDU.map(e=>({k:'edu',o:e,d:TD.edu[e.id]||'2023.03',date:e.date.split('·')[0].trim(),rl:e.sub,tag:'교육 수료'}))].filter(x=>!(x.k==='edu'&&x.o.id==='likelion-edu')).sort((a,b)=>b.d.localeCompare(a.d)).map(x=>[x.d,it(x.k,x.o.id,x.date,`<div class="tt">${x.o.title}${x.k==='edu'?'<span class="tg2">교육</span>':''}</div><div class="rl">${x.rl}</div>${x.k==='act'?subp(x.o.id,'act'):''}`)]).reduce((o,[d,h],i)=>(o[i<3?0:1].push(h),o),[[],[]]).reduce((r,v,i,arr)=>i?FOLD(arr[0],arr[1]):r,'');
 
@@ -1002,6 +1001,7 @@ document.querySelectorAll('#glance [data-go]').forEach(el=>{const go=()=>{const 
  addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()}}
 
 
+document.addEventListener('click',e=>{const b=e.target.closest('.vtab .dev-t button');if(!b)return;const w=b.closest('.vtab'),v=w.querySelector('video');w.querySelectorAll('.dev-t button').forEach(x=>x.classList.toggle('on',x===b));v.pause();v.poster='ax/videos/'+b.dataset.v+'.jpg';v.src='ax/videos/'+b.dataset.v+'.mp4';w.querySelector('figcaption').textContent=b.dataset.c});
 /* hero glow */
 {const C=document.getElementById('hexfx');if(C&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
  const H=C.parentElement,B=C.firstElementChild,BX=()=>H.querySelectorAll('.bio,.roles span');let mx=0,my=0,x=-1,y=0,hov=0,vis=1,raf=0;
