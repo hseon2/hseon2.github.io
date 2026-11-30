@@ -478,9 +478,10 @@ body.split .ib h3 a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;mi
 @keyframes idxIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 
 @media(min-width:1220px){
-  .fidx-all{margin-top:10px;padding:7px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:12px;font-weight:600;color:var(--ink);cursor:pointer;text-align:left;white-space:nowrap;transition:border-color .2s,background .2s}
-  .fidx-all i{font-style:normal;color:var(--muted);margin-left:2px}
-  .fidx-all:hover{border-color:var(--ink);background:var(--soft)}
+  .fidx-all{position:relative;margin-top:8px;padding:10px 0 4px 14px;border:0;border-top:1px solid var(--line);background:none;font:inherit;font-size:12.5px;font-weight:600;color:var(--ink2);cursor:pointer;text-align:left;white-space:nowrap;transition:color .2s}
+  .fidx-all i{font-style:normal;color:var(--muted);margin-left:4px;transition:transform .2s;display:inline-block}
+  .fidx-all:hover{color:var(--ink)}.fidx-all:hover i{transform:translateY(1px)}
+  .fidx:before{content:"";position:absolute;left:2.5px;top:16px;height:166px;width:1px;background:var(--line)}
   body.idx-open .fidx{opacity:0;pointer-events:none}
 }
 </style>
@@ -489,7 +490,7 @@ body.split .ib h3 a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;mi
 <header class="top" id="top"><div class="col"><a class="logo" href="#home">HEESEON<i>.</i></a>
   <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="gnb" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav aria-label="Sections" id="gnb"><a href="#index">Index</a><a href="#experience">Experience</a><a href="#ax">AX Products</a><a href="#contests">Contests</a></nav><div class="lang" role="group" aria-label="Language"><a href="index.html">KO</a><a class="on" aria-current="true">EN</a></div></div></header>
 
-<nav class="fidx" id="fidx" aria-label="Jump to section"><a href="#experience">Experience</a><a href="#ax">AX Products</a><a href="#contests">Contests</a><a href="#certs">Certifications</a><a href="#education">Education</a><a href="#activities">Activities</a><button type="button" class="fidx-all" id="fidxAll">View full index <i>↗</i></button></nav>
+<nav class="fidx" id="fidx" aria-label="Jump to section"><a href="#experience">Experience</a><a href="#ax">AX Products</a><a href="#contests">Contests</a><a href="#certs">Certifications</a><a href="#education">Education</a><a href="#activities">Activities</a><button type="button" class="fidx-all" id="fidxAll">View full index <i>⌄</i></button></nav>
 <main class="col" id="home">
   <section class="hero">
     <div class="ava" id="ava">HS</div>
