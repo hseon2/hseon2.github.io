@@ -165,11 +165,9 @@ footer a:hover{color:var(--ink)}
 /* split view: wide screens push content left */
 @media(min-width:1100px){
   :root{--sw:clamp(520px,50vw,860px)}
-  body{transition:padding-right .45s cubic-bezier(.2,.8,.2,1)}
-  .col{transition:width .45s cubic-bezier(.2,.8,.2,1)}
   body.split{padding-right:var(--sw)}
   body.split .col{width:min(600px,calc(100% - 96px));margin:0 auto}
-  body.split .glance{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.split .glance>div{padding-left:14px;padding-right:8px}body.split .glance b{font-size:14.5px!important;line-height:23.125px;letter-spacing:-.03em}body.split .glance span{font-size:12px;line-height:17.5px}
   body.split:not(.full) .sheet-hero,body.split:not(.full) .sheet-body{max-width:680px;margin-left:auto;margin-right:auto}
   .modal{left:auto;width:var(--sw);background:none;pointer-events:none}
   .modal.open{pointer-events:auto}
@@ -912,7 +910,7 @@ function block([k,v]){let h='<h4>'+k+'</h4>';
   else if(v.links)h+='<div class="steps">'+v.links.map(id=>{const p=pr(id);return p?`<span class="link" data-open="project:${id}">${p.title} →</span>`:''}).join('')+'</div>';
   return h}
 const ORDER={project:['ab-ops','ab-governance','ax-infra','linkareer-recruit-home','linkareer-mentor','ringle'],career:CAREERS.map(c=>c.id)};
-function keepAnchor(el){if(!el||!SPLIT.matches)return;const y0=el.getBoundingClientRect().top,t0=performance.now();const f=()=>{const d=el.getBoundingClientRect().top-y0;if(Math.abs(d)>.5)scrollBy(0,d);if(performance.now()-t0<520)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function keepAnchor(el){if(!el||!SPLIT.matches)return;const y0=el.getBoundingClientRect().top,t0=performance.now();const fix=()=>{const d=el.getBoundingClientRect().top-y0;if(Math.abs(d)>.5)window.scrollBy({top:d,behavior:'instant'})};const f=()=>{fix();if(performance.now()-t0<400)requestAnimationFrame(f)};queueMicrotask(fix);requestAnimationFrame(f)}
 const MEDIA=new Set(['DEMO','ONE PAGE','SLIDES','SCREENS','CHARACTER','WIREFRAME','AS-IS · TO-BE','출시 화면','LIVE','주요 화면','KEY SCREENS','MyPath 기획','MyPath','학생 관리·업무지원 플랫폼 (NOWZ)','STUDENT MANAGEMENT PLATFORM (NOWZ)','홈 화면 개편','HOME REDESIGN','치타 기획','CHEETAH','홈페이지 디자인','WEBSITE']),FILEB=new Set(['자료','FILES','링크','LINK']);
 function ordered(bl){const r=b=>{const l=b[0],v=b[1];if(l==='RELATED')return 3;if(FILEB.has(l)||(typeof v==='string'&&v.indexOf('class="xlink')>-1))return 2;if(MEDIA.has(l))return 1;return 0};let o=bl.map((b,i)=>[r(b),i,b]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).map(x=>x[2]);const mv=(lab,after)=>{const i=o.findIndex(b=>b[0]===lab);if(i<0)return;const [b]=o.splice(i,1);let j=after();o.splice(j,0,b)};const lastText=()=>{let j=0;o.forEach((b,k)=>{if(r(b)===0)j=k+1});return j};mv('FLOW',()=>{const k=o.findIndex(b=>/^(SOLUTION|APPROACH)/.test(b[0]));return k<0?0:k+1});mv('프로젝트',lastText);mv('PROJECTS',lastText);mv('RESULT',lastText);return o}
 function openItem(k,id,fromHash){const o=find(k,id);if(!o)return;
