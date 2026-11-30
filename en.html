@@ -100,6 +100,7 @@ section.s{padding:56px 0 0}
 /* experience timeline: rail between date and text (desktop), left rail (mobile) */
 #elist .it{position:relative;border:0;padding:14px 0 24px;column-gap:44px;grid-template-columns:76px minmax(0,1fr) 16px}
 #elist .d small{font-size:inherit;color:#a3a5ab}
+#elist .d{text-align:right}
 #elist .it:after{content:"";position:absolute;left:92px;top:20px;width:11px;height:11px;box-sizing:border-box;border-radius:50%;background:#fff;border:2px solid #c4c5ca;z-index:1}
 #elist .it:before{content:"";position:absolute;left:97px;top:26px;bottom:-26px;width:1px;background:var(--line)}
 #elist .it:last-child:before{display:none}
@@ -109,6 +110,7 @@ section.s{padding:56px 0 0}
   #elist{padding-left:28px}
   #elist .it{column-gap:12px;grid-template-columns:minmax(0,1fr) 14px}
   #elist .d br{display:none}
+  #elist .d{text-align:left}
   #elist .d small{margin-left:4px}
   #elist .it:after{left:-28px}
   #elist .it:before{left:-23px}
