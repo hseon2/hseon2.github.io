@@ -603,7 +603,7 @@ const PROJECTS = [
     chips:['Chrome Extension','Local LLM','Claude Code'],
     m:{ eyebrow:'02 · AI · QA ENABLEMENT', sub:'Selected as one of 10 finalists (AX Champion) out of 93 teams in the internal AX contest · final presentation Nov 2026',
       kv:[['ROLE','Pain point definition · feature/UX design · prototyping · build'],['FORM','Installable Chrome Extension (side panel)'],['STACK','Claude Code · Local LLM']],
-      impact:[['Top 10 / 93','Internal AX contest finalist']],
+
       blocks:[
         ['PROBLEM','A/B test QA meant repeatedly opening developer tools to find elements and check values—for design review, tag checks and questions about test activities. Without development knowledge, QA itself was hard.'],
         ['SOLUTION','I combined the repeated searching and manual checks into three side-panel tabs—<b>QA mode · tag check · tag dictionary</b>—so anyone can verify with a few clicks.'],
@@ -615,7 +615,7 @@ const PROJECTS = [
     kpi:[['×1.5','Governance tickets over 2 years'],['Daily 09:00','Auto-sync of JIRA and Target']], chips:['JIRA × Target API','Local LLM','RAG'],
     m:{ eyebrow:'03 · AI · GOVERNANCE', sub:'A platform that streamlines JIRA × Adobe Target governance (formerly JIRA AI Assistant)',
       kv:[['ROLE','Planning · design · development · deployment & operation'],['DATA','JIRA REST · Adobe Target · Adobe Analytics API'],['STACK','Python · FastAPI · PostgreSQL · Ollama · hybrid search']],
-      impact:[['~1.5×','More governance tickets over 2 years (same or fewer people)'],['~26K','JIRA tickets ↔ Target activities auto-mapped']],
+      impact:[['~26K','JIRA tickets ↔ Target activities auto-mapped']],
       blocks:[
         ['FLOW','<div class="nx"><div class="nc"><em>Data</em><ul><li>JIRA tickets · comments</li><li>Adobe Target activities</li><li>Adobe Analytics (A4T)</li></ul></div><span class="ar">→</span><div class="nc core"><em>Platform · On-premise server</em><ul><li>Auto-sync daily at 09:00</li><li>Maps tickets ↔ activities without a shared key</li><li>Masks personal data before storage</li></ul></div><span class="ar">→</span><div class="nc"><em>Outputs</em><ul class="o"><li><b>Daily Review</b>AI summary of latest comment · status mismatch check</li><li><b>AT Activities</b>Activities, linked tickets and results in one view</li><li><b>Weekly Monitoring</b>Replaces Tableau · drafts report & email</li><li><b>AI Q&A</b>RAG answers with source tickets</li></ul></div></div>'],
         ['BACKGROUND','Governance tickets grew every year while the team stayed the same size, and manual operation was reaching its limit.'],
@@ -639,7 +639,7 @@ const PROJECTS = [
     kpi:[['100%','Governance compliance'],['2 days','Division Tableau session']], chips:['Tableau','JIRA','Adobe Target'],
     m:{ eyebrow:'05 · DATA · MONITORING', sub:'Governance monitoring based on JIRA × Adobe Target data',
       kv:[['ROLE','Dashboard operation · improvement · internal presentation'],['PERIOD','Manual updates in 2024 → automated in 2025'],['TOOLS','Tableau · JIRA · Adobe Target']],
-      impact:[['100%','Compliance with JIRA naming and approval rules'],['2 days × 2 hours','Tableau session for the division']],
+
       blocks:[
         ['CONTEXT','A/B tests and personalization scenarios are managed as JIRA tickets and run as Adobe Target activities. Each ticket had to be checked continuously against naming and approval rules.'],
         ['WHAT I DID',{list:['Ran governance monitoring with a Tableau dashboard linking JIRA and Target data','Upgraded the 2024 manually updated version to an automated Target dashboard in 2025','Combined Weekly Governance, AT Activity Status, AT & JIRA and Raw Data views into one story']}],
@@ -651,7 +651,7 @@ const PROJECTS = [
     kpi:[['3 sets','PC · MO · CMS storyboards'],['10+','Wireframe iterations']], chips:['Desk Research','User Interview','Storyboard'],
     m:{ eyebrow:'06 · SERVICE PLANNING', sub:'A hiring home for job seekers preparing for entry-level and intern roles at large companies',
       kv:[['ROLE','Problem definition · research · screen planning · storyboards'],['PERIOD','2024.04 — 2024.06'],['OUTPUT','Storyboards: PC v1.1.1 · MO v1.1.0 · CMS v0.2']],
-      impact:[['6','Target user interviews'],['3 sets','PC · MO · CMS storyboards']],
+
       blocks:[
         ['RESULT','Built on the core need found in research and interviews—<b>“not missing anything”</b>—I planned a new-grad & intern home that puts success content up front. I wrote the <b>PC · MO · CMS storyboards</b> end to end, and the home launched as shown below.'],['KEY SCREENS','<div class="sgrid top"><a href="img/linkareer/sec-usp.jpg" target="_blank" rel="noopener"><img src="img/linkareer/sec-usp.jpg" alt="USP copy · trending job curation" loading="lazy"><span>USP copy · trending job curation</span></a><a href="img/linkareer/sec-content.jpg" target="_blank" rel="noopener"><img src="img/linkareer/sec-content.jpg" alt="Success content · essays, tests, interviews" loading="lazy"><span>Success content · essays, tests, interviews</span></a><a href="img/linkareer/sec-guide.jpg" target="_blank" rel="noopener"><img src="img/linkareer/sec-guide.jpg" alt="Company success guides" loading="lazy"><span>Company success guides</span></a><a href="img/linkareer/sec-qa.jpg" target="_blank" rel="noopener"><img src="img/linkareer/sec-qa.jpg" alt="Insider Q&A · mentor answers" loading="lazy"><span>Insider Q&A · mentor answers</span></a><a href="img/linkareer/sec-jobs.jpg" target="_blank" rel="noopener"><img src="img/linkareer/sec-jobs.jpg" alt="Jobs for you · by role & company type" loading="lazy"><span>Jobs for you · by role & company type</span></a></div>'],['LIVE','<div class="dev"><div class="dev-t" role="tablist"><button type="button" class="on" data-d="pc">PC</button><button type="button" data-d="mo">MO</button></div><div class="dev-f pc" data-d="pc"><a href="img/linkareer/live-pc.jpg" target="_blank" rel="noopener"><img src="img/linkareer/live-pc.jpg" alt="Entry-level home · PC" loading="lazy"></a></div><div class="dev-f mo" data-d="mo" hidden><a href="img/linkareer/live-mo.jpg" target="_blank" rel="noopener"><img src="img/linkareer/live-mo.jpg" alt="Entry-level home · MO" loading="lazy"></a></div></div><p class="note">The launched New Grad & Intern home. Account details are blurred. Scroll to see the full page.</p>'],
         ['PROBLEM','Job posts didn’t rank for “hiring” searches, and <b>users aged 25 and over weren’t coming in</b>. To grow from a student career service into a career platform for job seekers, bringing 25+ users back came first.'],
@@ -674,7 +674,7 @@ const PROJECTS = [
     kpi:[['14 of 181 teams','Finalist'],['105 · 11','Survey · in-depth interviews']], chips:['Desk Research','Survey','User Interview'],
     m:{ eyebrow:'08 · CONTEST · AI EDTECH', sub:'5th Ringle Service Planning & Marketing Strategy Contest — finalist, 14 of 181 teams',
       kv:[['ROLE','Two-person team (TF1) · desk research · survey & interviews · problem definition · service planning'],['PERIOD','2025.12 — 2026.03'],['METHOD','Competitor review analysis · survey (105) · in-depth interviews (11)']],
-      impact:[['Top 14 / 181','Finalist'],['105','Survey across 3 learner groups'],['11','In-depth interviews with goal-driven learners']],
+
       blocks:[
         ['BACKGROUND','Korea’s AI tutor market is projected to grow about 34% a year through 2030, yet the major AI speaking apps focus on casual, everyday conversation. The brief was to <b>redefine Ringle AI’s core target</b> and propose a strategy toward a 20% share of the AI speaking market.'],
         ['RESEARCH',{list:['<b>Competitor analysis</b> — compared 6 AI speaking apps and coded 300 app reviews → speech recognition, content variety and review features were common gaps','<b>Survey</b> — 105 adult learners split into goal-driven, mixed and casual groups → goal-driven learners were least satisfied with visible progress','<b>Target decision</b> — chose <b>goal-driven learners</b> (business, exams, job hunting), a natural fit with Ringle’s business-learning strength','<b>In-depth interviews</b> — 11 goal-driven learners (7 professionals, 4 students/job seekers), ~50 min each, after free use of Ringle AI','<b>Market sizing</b> — estimated a domestic goal-driven English speaking market (SOM) of about KRW 120B']}],
@@ -733,7 +733,7 @@ const CAREERS=[
  {id:'sling',f:1,date:'2022.12 — 2023.02',title:'Sling',role:'ORZO Squad · Learning Content Manager Intern',tag:'EDTECH',start:11,len:3,color:'var(--pink)',fg:'#fff',
   sub:'Planned premium content and new features for ORZO, a tablet study app',
   kv:[['TEAM','ORZO Squad'],['PERIOD','2022.12.26 — 2023.02.28'],['PRODUCT','ORZO (App)']],
-  impact:[['32 books','“Light Mock Exam” series launched'],['2','New content & feature launches']],
+  impact:[['32 books','“Light Mock Exam” series launched']],
   blocks:[['HOME REDESIGN','<div class="sgrid tall"><a href="img/orzo/before.jpg" target="_blank" rel="noopener"><img src="img/orzo/before.jpg" alt="AS-IS · Home before" loading="lazy"><span>AS-IS · Home before</span></a><a href="img/orzo/after.jpg" target="_blank" rel="noopener"><img src="img/orzo/after.jpg" alt="TO-BE · Study tips & Light Mock Exams added" loading="lazy"><span>TO-BE · Study tips & Light Mock Exams added</span></a></div><p class="note">ORZO tablet app home, before and after the redesign.</p>'],['WHAT I DID',{list:['Planned premium content for the app’s home screen','Led communication with the development team']}],
    ['PROJECTS',{projects:[['','Learning content built from past exam data; 22 books for grade 12 Korean, English & math and 10 for grade 11','','“Light Mock Exam” series']]}],['RESULT','Launched the “Light Mock Exam” series (22 books for 12th-grade Korean, English and math; 10 for 11th-grade Korean and English), set up an automated content update process, and launched “Study Tips from ORZO”']]},
  {id:'dreambase',f:0,date:'2022.01 — 2022.03',title:'Dreambase',role:'PM Assistant',tag:'EDU',start:0,len:3,color:'var(--yellow)',

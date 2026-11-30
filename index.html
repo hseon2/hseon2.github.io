@@ -603,7 +603,7 @@ const PROJECTS = [
     chips:['Chrome Extension','Local LLM','Claude Code'],
     m:{ eyebrow:'02 · AI · QA ENABLEMENT', sub:'사내 AX 공모전 93개 팀 중 본선 10팀(AX Champion) 선정 · 2026.11 본선 발표',
       kv:[['ROLE','Pain Point 정의 · 기능/UX 설계 · 프로토타이핑 · 구현'],['FORM','설치형 Chrome Extension (사이드 패널)'],['STACK','Claude Code · Local LLM']],
-      impact:[['Top 10 / 93','Cheil AX Champion']],
+
       blocks:[
         ['PROBLEM','A/B 테스트 QA에서 디자인 검수, 태깅 확인, 테스트 액티비티 문의 대응을 위해 개발자 도구를 오가며 요소를 찾고 값을 확인하는 수작업이 반복되었습니다. 개발 지식이 없으면 QA 자체가 어려운 구조였습니다.'],
         ['SOLUTION','반복 탐색과 수작업을 브라우저 사이드 패널의 <b>QA 모드 · 태깅 확인 · 태깅 사전</b> 3개 탭으로 통합해, 누구나 클릭만으로 확인할 수 있게 설계했습니다.'],
@@ -615,7 +615,7 @@ const PROJECTS = [
     kpi:[['×1.5','2년간 거버넌스 티켓 증가'],['Daily 09:00','JIRA·Target 자동 동기화']], chips:['JIRA × Target API','Local LLM','RAG'],
     m:{ eyebrow:'03 · AI · GOVERNANCE', sub:'JIRA × Adobe Target 거버넌스 운영 효율화 플랫폼 (구 JIRA AI Assistant)',
       kv:[['ROLE','기획 · 설계 · 개발 · 배포 운영'],['DATA','JIRA REST · Adobe Target · Adobe Analytics API'],['STACK','Python · FastAPI · PostgreSQL · Ollama · 하이브리드 검색']],
-      impact:[['약 1.5배','2년간 거버넌스 티켓 증가 (인력은 유지·축소)'],['약 2.6만 개','JIRA 티켓 ↔ Target 액티비티 자동 매핑']],
+      impact:[['약 2.6만 개','JIRA 티켓 ↔ Target 액티비티 자동 매핑']],
       blocks:[
         ['FLOW','<div class="nx"><div class="nc"><em>데이터</em><ul><li>JIRA 티켓 · 코멘트</li><li>Adobe Target 액티비티</li><li>Adobe Analytics (A4T)</li></ul></div><span class="ar">→</span><div class="nc core"><em>플랫폼 · 사내망 서버</em><ul><li>매일 09:00 자동 동기화</li><li>공통 키 없이 티켓 ↔ 액티비티 자동 매핑</li><li>개인정보 마스킹 후 저장</li></ul></div><span class="ar">→</span><div class="nc"><em>결과</em><ul class="o"><li><b>Daily Review</b>최신 코멘트 AI 요약 · 상태 불일치 확인</li><li><b>AT Activities</b>액티비티 · 연결 티켓 · 결과를 한 화면에</li><li><b>Weekly Monitoring</b>Tableau 대체 · 보고 엑셀·메일 초안</li><li><b>AI Q&A</b>RAG로 티켓 근거와 함께 답변</li></ul></div></div>'],
         ['BACKGROUND','거버넌스 티켓은 매년 늘어나는데 인력은 그대로인 상황에서, 수작업 중심 운영으로는 대응에 한계가 있었습니다.'],
@@ -639,7 +639,7 @@ const PROJECTS = [
     kpi:[['100%','거버넌스 준수율 달성'],['2일','본부 Tableau 공유회']], chips:['Tableau','JIRA','Adobe Target'],
     m:{ eyebrow:'05 · DATA · MONITORING', sub:'JIRA × Adobe Target 데이터 기반 거버넌스 모니터링',
       kv:[['ROLE','대시보드 운영 · 개선 · 사내 발표'],['PERIOD','2024 수동 업데이트 → 2025 자동화'],['TOOLS','Tableau · JIRA · Adobe Target']],
-      impact:[['100%','JIRA 티켓 네이밍·승인 규칙 준수율'],['2일 × 2시간','본부 대상 Tableau 공유회']],
+
       blocks:[
         ['CONTEXT','A/B 테스트와 개인화 시나리오는 JIRA 티켓으로 관리되고, 실제 실행은 Adobe Target 액티비티로 생성됩니다. 각 티켓의 네이밍·승인 규칙 준수 여부를 지속적으로 확인해야 했습니다.'],
         ['WHAT I DID',{list:['Jira와 Target 데이터를 연동한 Tableau 대시보드로 거버넌스 모니터링 운영','2024년 수동 업데이트 버전에서 2025년 Target 자동화 대시보드로 개선','Weekly Governance · AT Activity Status · AT & JIRA · Raw Data 등 여러 대시보드를 하나의 Story로 구성']}],
@@ -651,7 +651,7 @@ const PROJECTS = [
     kpi:[['3종','PC · MO · CMS 화면설계서'],['10+','와이어프레임 이터레이션']], chips:['Desk Research','User Interview','Storyboard'],
     m:{ eyebrow:'06 · SERVICE PLANNING', sub:'대기업 신입 공채·인턴을 준비하는 취준생을 위한 채용홈 기획',
       kv:[['ROLE','문제 정의 · 리서치 · 화면 기획 · 화면설계서 작성'],['PERIOD','2024.04 — 2024.06'],['OUTPUT','PC v1.1.1 · MO v1.1.0 · CMS v0.2 화면설계서']],
-      impact:[['6명','타깃 사용자 인터뷰'],['3종','PC · MO · CMS 설계서 완성']],
+
       blocks:[
         ['RESULT','리서치와 인터뷰에서 찾은 핵심 니즈 <b>“놓치지 않는 것”</b>을 바탕으로, 합격 콘텐츠를 전면에 둔 신입/인턴 홈을 기획했습니다. <b>PC·MO·CMS 화면설계서</b>를 전담 작성했고, 아래 화면으로 실제 출시되었습니다.'],['주요 화면','<div class="sgrid top"><a href="img/linkareer/sec-usp.jpg" target="_blank" rel="noopener"><img src="img/linkareer/sec-usp.jpg" alt="USP 문구 · 실시간 인기 공고 큐레이션" loading="lazy"><span>USP 문구 · 실시간 인기 공고 큐레이션</span></a><a href="img/linkareer/sec-content.jpg" target="_blank" rel="noopener"><img src="img/linkareer/sec-content.jpg" alt="합격 콘텐츠 · 자소서·인적성·면접 후기" loading="lazy"><span>합격 콘텐츠 · 자소서·인적성·면접 후기</span></a><a href="img/linkareer/sec-guide.jpg" target="_blank" rel="noopener"><img src="img/linkareer/sec-guide.jpg" alt="기업별 합격 가이드" loading="lazy"><span>기업별 합격 가이드</span></a><a href="img/linkareer/sec-qa.jpg" target="_blank" rel="noopener"><img src="img/linkareer/sec-qa.jpg" alt="현직자 Q&A · 멘토 답변" loading="lazy"><span>현직자 Q&A · 멘토 답변</span></a><a href="img/linkareer/sec-jobs.jpg" target="_blank" rel="noopener"><img src="img/linkareer/sec-jobs.jpg" alt="나에게 딱! 맞는 공고 · 직무·기업 형태별" loading="lazy"><span>나에게 딱! 맞는 공고 · 직무·기업 형태별</span></a></div>'],['출시 화면','<div class="dev"><div class="dev-t" role="tablist"><button type="button" class="on" data-d="pc">PC</button><button type="button" data-d="mo">MO</button></div><div class="dev-f pc" data-d="pc"><a href="img/linkareer/live-pc.jpg" target="_blank" rel="noopener"><img src="img/linkareer/live-pc.jpg" alt="신입/인턴 홈 · PC" loading="lazy"></a></div><div class="dev-f mo" data-d="mo" hidden><a href="img/linkareer/live-mo.jpg" target="_blank" rel="noopener"><img src="img/linkareer/live-mo.jpg" alt="신입/인턴 홈 · MO" loading="lazy"></a></div></div><p class="note">실제 출시된 신입/인턴 홈 화면이에요. 계정 정보는 흐리게 처리했어요. 스크롤해서 볼 수 있어요.</p>'],
         ['PROBLEM','‘채용’ 키워드 검색 시 공고가 상위 노출되지 않고, <b>25세 이상 사용자가 유입되지 않는</b> 문제가 있었습니다. 대학생 커리어 관리에서 구직자 커리어 플랫폼으로 확장하려면 25세 이상 유저의 재방문을 만드는 것이 우선이라고 판단했습니다.'],
@@ -674,7 +674,7 @@ const PROJECTS = [
     kpi:[['181팀 중 14팀','본선 진출'],['105명 · 11명','서베이 · 심층 인터뷰']], chips:['Desk Research','Survey','User Interview'],
     m:{ eyebrow:'08 · CONTEST · AI EDTECH', sub:'제5회 Ringle 서비스 기획 공모전 — 181팀 중 본선 14팀',
       kv:[['ROLE','2인 팀(티에프원) · 데스크 리서치 · 서베이·인터뷰 · 문제 정의 · 서비스 기획'],['PERIOD','2025.12 — 2026.03'],['METHOD','경쟁사 리뷰 분석 · 서베이 105명 · 심층 인터뷰 11명']],
-      impact:[['Top 14 / 181','본선 진출'],['105명','학습 목적별 3그룹 서베이'],['11명','실전 목적 학습자 심층 인터뷰']],
+
       blocks:[
         ['BACKGROUND','국내 AI 튜터 시장은 2030년까지 연평균 약 34% 성장이 전망되지만, 주요 AI 스피킹 서비스는 일상 대화·가벼운 학습에 집중되어 있습니다. 링글 AI의 <b>핵심 타겟을 다시 정의하고</b>, AI 스피킹 시장 점유율 20%를 위한 개선 전략을 제안하는 것이 과제였습니다.'],
         ['RESEARCH',{list:['<b>경쟁사 분석</b> — AI 스피킹 서비스 6곳 비교, 주요 앱 리뷰 300건 키워드 분석 → 음성 인식·콘텐츠 다양성·복습 경험이 공통 한계','<b>서베이</b> — 스피킹 학습 경험이 있는 성인 105명을 실전형·혼합형·일상형으로 나눠 분석 → 실전형일수록 실력 향상 체감과 성과 확인에 불만이 큼','<b>타겟 결정</b> — 링글의 비즈니스 학습 강점과 맞닿은 <b>실전 목적 학습자</b>(비즈니스·시험·취업)를 핵심 타겟으로 결정','<b>심층 인터뷰</b> — 실전 목적 학습자 11명(직장인 7 · 대학생/취준생 4), 1인 약 50분 · 링글 AI 자유 사용 후 인터뷰','<b>시장 추정</b> — 국내 실전 목적 영어 스피킹 시장(SOM) 약 1,200억 원 추정']}],
@@ -733,7 +733,7 @@ const CAREERS=[
  {id:'sling',f:1,date:'2022.12 — 2023.02',title:'슬링',role:'ORZO Squad · 학습콘텐츠 매니저 인턴',tag:'EDTECH',start:11,len:3,color:'var(--pink)',fg:'#fff',
   sub:'태블릿 학습 앱 ‘ORZO’ 프리미엄 콘텐츠 및 신규 기능 기획',
   kv:[['TEAM','ORZO Squad'],['PERIOD','2022.12.26 — 2023.02.28'],['PRODUCT','ORZO (App)']],
-  impact:[['32권','‘가벼운 모의고사’ 시리즈 출시'],['2종','신규 콘텐츠·기능 출시']],
+  impact:[['32권','‘가벼운 모의고사’ 시리즈 출시']],
   blocks:[['홈 화면 개편','<div class="sgrid tall"><a href="img/orzo/before.jpg" target="_blank" rel="noopener"><img src="img/orzo/before.jpg" alt="AS-IS · 개편 전 홈" loading="lazy"><span>AS-IS · 개편 전 홈</span></a><a href="img/orzo/after.jpg" target="_blank" rel="noopener"><img src="img/orzo/after.jpg" alt="TO-BE · 공부 노하우·가벼운 모의고사 추가" loading="lazy"><span>TO-BE · 공부 노하우·가벼운 모의고사 추가</span></a></div><p class="note">ORZO 태블릿 앱 홈 화면 개편 전후예요.</p>'],['주요 업무',{list:['서비스 홈 화면 내 프리미엄 콘텐츠 기획','개발팀 커뮤니케이션 리드']}],
    ['프로젝트',{projects:[['','기출 문제 데이터 기반 학습 콘텐츠, 고3 국어·영어·수학 22권 · 고2 국어·영어 10권 출시','','‘가벼운 모의고사’ 시리즈']]}],['RESULT','‘가벼운 모의고사’ 고3 국·영·수 22권, 고2 국·영 10권 출시 및 콘텐츠 업데이트 자동화 방안 구축, ‘ORZO가 알려주는 공부 노하우’ 출시']]},
  {id:'dreambase',f:0,date:'2022.01 — 2022.03',title:'드림베이스',role:'PM 어시스턴트',tag:'EDU',start:0,len:3,color:'var(--yellow)',
