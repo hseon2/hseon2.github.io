@@ -491,6 +491,14 @@ body.split .ib h3 a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;mi
 html{scrollbar-gutter:stable}
 
 @media(min-width:900px){.glance div{padding:16px}.glance b{font-size:18.5px;white-space:nowrap;letter-spacing:-.04em}}
+
+.hexfx{display:none}
+@media(hover:hover) and (pointer:fine) and (min-width:900px){
+  .hero{position:relative}
+  .hero>*:not(.hexfx){position:relative;z-index:1}
+  .hexfx{display:block;position:absolute;top:-70px;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+}
+@media (prefers-reduced-motion:reduce){.hexfx{display:none!important}}
 </style>
 </head>
 <body>
@@ -499,7 +507,7 @@ html{scrollbar-gutter:stable}
 
 <nav class="fidx" id="fidx" aria-label="섹션 바로가기"><a href="#experience">Experience</a><a href="#ax">AX Projects</a><a href="#contests">Contests</a><a href="#certs">Certifications</a><a href="#education">Education</a><a href="#activities">Activities</a></nav>
 <main class="col" id="home">
-  <section class="hero">
+  <section class="hero"><canvas class="hexfx" id="hexfx" aria-hidden="true"></canvas>
     <div class="ava" id="ava">HS</div>
     <h1>이희선<span>Heeseon Lee</span></h1>
     <div class="roles"><span>A/B 테스트 분석</span><span>AI 기반 효율화</span><span>서비스 기획</span></div>
@@ -979,6 +987,24 @@ document.querySelectorAll('#glance [data-go]').forEach(el=>{const go=()=>{const 
  const up=()=>{const ix=document.getElementById('index');F.classList.toggle('on',scrollY>innerHeight*.5);let k=-1;S.forEach((el,i)=>{if(el&&el.getBoundingClientRect().top<innerHeight*.4)k=i});L.forEach((a,i)=>a.classList.toggle('cur',i===k))};
  addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()}}
 
+
+/* hero honeycomb */
+{const C=document.getElementById('hexfx');if(C&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const H=C.parentElement,X=C.getContext('2d'),R=17,W3=Math.sqrt(3)*R,RAD=210;let w=0,h=0,dpr=1,mx=-999,my=-999,cx=-999,cy=-999,a=0,ta=0,raf=0;
+ const size=()=>{const r=C.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);w=r.width;h=r.height;C.width=w*dpr;C.height=h*dpr;X.setTransform(dpr,0,0,dpr,0,0)};
+ const hex=(x,y,r)=>{X.beginPath();for(let i=0;i<6;i++){const t=Math.PI/3*i+Math.PI/6;X.lineTo(x+r*Math.cos(t),y+r*Math.sin(t))}X.closePath()};
+ const draw=()=>{cx+=(mx-cx)*.45;cy+=(my-cy)*.45;a+=(ta-a)*.2;X.clearRect(0,0,w,h);
+  if(a>.01){const rows=Math.ceil(h/(R*1.5))+1,cols=Math.ceil(w/W3)+1,t=performance.now()/1000;
+   for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const x=i*W3+(j%2?W3/2:0),y=j*R*1.5,d=Math.hypot(x-cx,y-cy);if(d>RAD)continue;
+    const k=1-d/RAD,f=k*k*a,mix=Math.min(1,d/RAD*1.6);
+    const col=`rgba(${Math.round(255-(255-232)*mix)},${Math.round(45+(255-45)*mix)},${Math.round(142-(142-58)*mix)},`;
+    hex(x,y,R-1.5);X.strokeStyle=col+(f*.85)+')';X.lineWidth=1;X.stroke();
+    if(k>.72&&Math.sin(t*3+i*1.7+j*2.3)>.55){X.fillStyle=col+(f*.16)+')';X.fill()}}}
+  if(a>.01||ta>0)raf=requestAnimationFrame(draw);else raf=0};
+ const kick=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+ size();addEventListener('resize',size);
+ H.addEventListener('pointermove',e=>{const r=C.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;if(cx<-900){cx=mx;cy=my}ta=1;kick()});
+ H.addEventListener('pointerleave',()=>{ta=0;kick()});}}
 /* mobile menu */
 {const t=$('#top'),b=$('#mbtn'),IM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',IX='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';const set=o=>{if(o)t.classList.remove('hide');t.classList.toggle('menu',o);document.body.classList.toggle('idx-open',o);document.documentElement.style.setProperty('--th',t.offsetHeight+'px');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');b.innerHTML=o?IX:IM};
  window.setMenu=set;b.onclick=()=>set(!t.classList.contains('menu'));t.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>set(false)));
