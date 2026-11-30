@@ -150,10 +150,15 @@ footer a:hover{color:var(--ink)}
   :root{--sw:clamp(460px,44vw,640px)}
   body{transition:padding-right .4s cubic-bezier(.2,.8,.2,1)}
   body.split{padding-right:var(--sw)}
-  body.split .col{width:min(680px,calc(100% - 112px))}
+  body.split .col{width:min(620px,calc(100% - 120px));margin:0 32px 0 auto}
   .modal{left:auto;width:var(--sw);background:none;pointer-events:none}
   .modal.open{pointer-events:auto}
-  .sheet{width:100%;box-shadow:none;border-left:1px solid var(--line);transform:translateX(100%)}
+  .sheet{width:100%;box-shadow:-18px 0 44px -26px #00000038;border-left:1px solid var(--line);transform:translateX(100%)}
+  #mFull{display:grid}
+  body.split.full{padding-right:0}
+  body.split.full .modal{width:100vw}
+  body.split.full .sheet{border-left:0}
+  body.split.full .sheet-hero,body.split.full .sheet-body{max-width:920px;margin-left:auto;margin-right:auto}
   [data-open].cur{background:var(--soft);box-shadow:-14px 0 0 var(--soft),14px 0 0 var(--soft)}
 }
 .sheet-top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;height:60px;padding:0 32px;background:#ffffffee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
@@ -163,6 +168,8 @@ footer a:hover{color:var(--ink)}
 .sheet-top .btns .xbtn{width:36px;padding:0;border:0;display:grid;place-items:center;color:var(--ink)}
 .sheet-top .btns .xbtn:hover{background:var(--soft)}
 .sheet-top .btns .xbtn:focus:not(:focus-visible){outline:none}
+@media(max-width:1099px){#mFull{display:none}}
+#mFull svg{width:18px;height:18px}
 .xbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 .sheet-hero{padding:32px 32px 24px;border-bottom:1px solid var(--line)}
 .sheet-hero .crumb{font-size:13px;color:var(--p);font-weight:600}
@@ -425,7 +432,7 @@ a.cpy.done{border-color:var(--ink);color:var(--ink)}
 
 <div class="modal" id="modal" aria-hidden="true">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-    <div class="sheet-top"><span id="mCat"></span><div class="btns"><button id="mCopy">Copy link</button><button id="mClose" class="xbtn" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+    <div class="sheet-top"><span id="mCat"></span><div class="btns"><button id="mCopy">Copy link</button><button id="mFull" class="xbtn" aria-label="Full view" title="Full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ex" d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/><path class="co" d="M20 10h-6V4M4 14h6v6M14 10l7-7M10 14l-7 7" style="display:none"/></svg></button><button id="mClose" class="xbtn" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
     <div class="sheet-hero"><div class="crumb" id="mCrumb"></div><h3 id="mTitle"></h3><div class="sub" id="mSub"></div></div>
     <div class="sheet-body" id="mBody"></div>
   </div>
@@ -771,7 +778,9 @@ function openItem(k,id,fromHash){const o=find(k,id);if(!o)return;
   document.querySelectorAll('[data-open].cur').forEach(e=>e.classList.remove('cur'));document.querySelectorAll(`main [data-open="${k}:${id}"]`).forEach(e=>e.classList.add('cur'));modal.querySelector('.sheet').scrollTop=0;
   if(!fromHash)setURL(location.pathname+location.search+'#'+k+'-'+id);
   bind(modal);$('#mClose').focus()}
-function closeModal(){modal.classList.remove('open');document.body.classList.remove('split');document.querySelectorAll('[data-open].cur').forEach(e=>e.classList.remove('cur'));modal.setAttribute('aria-hidden','true');document.body.style.overflow='';setURL(location.pathname+location.search);lastFocus&&lastFocus.focus()}
+function setFull(on){document.body.classList.toggle('full',on);const v=$('#mFull');v.querySelector('.ex').style.display=on?'none':'';v.querySelector('.co').style.display=on?'':'none';v.setAttribute('aria-pressed',on)}
+$('#mFull').onclick=()=>setFull(!document.body.classList.contains('full'));
+function closeModal(){setFull(false);modal.classList.remove('open');document.body.classList.remove('split');document.querySelectorAll('[data-open].cur').forEach(e=>e.classList.remove('cur'));modal.setAttribute('aria-hidden','true');document.body.style.overflow='';setURL(location.pathname+location.search);lastFocus&&lastFocus.focus()}
 function bind(root=document){root.querySelectorAll('[data-open]').forEach(el=>{if(el._b)return;el._b=1;const go=()=>{const[k,i]=el.dataset.open.split(':');openItem(k,i)};el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})})}
 $('#mClose').onclick=closeModal;modal.onclick=e=>{if(e.target===modal)closeModal()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeModal()});
