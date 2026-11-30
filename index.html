@@ -504,8 +504,8 @@ body.split .tg ul{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-
 body.split .tg ul::-webkit-scrollbar{display:none}
 body.split .tg li{flex:none}
 .hexfx i{position:absolute;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:radial-gradient(circle at 38% 40%,#ff2d8e2e 0,#ff2d8e00 55%),radial-gradient(circle at 64% 62%,#e8ff3a3d 0,#e8ff3a00 58%);filter:blur(36px);opacity:0;transition:opacity .5s ease;will-change:transform}
-.hexfx.on i{opacity:1}
-@media(hover:hover) and (pointer:fine) and (min-width:900px){.hero .bio,.hero .roles span{background:radial-gradient(200px circle at var(--lx,-999px) var(--ly,-999px),#fff 0,#fff 30%,#fff0 100%),var(--soft)!important}}
+.hexfx.on i{opacity:.55}.hexfx.hv i{opacity:1}
+@media(hover:hover) and (pointer:fine) and (min-width:900px){.hero .bio{background:radial-gradient(200px circle at var(--lx,-999px) var(--ly,-999px),#fff 0,#fff 30%,#fff0 100%),var(--soft)!important}}
 </style>
 </head>
 <body>
@@ -996,10 +996,16 @@ document.querySelectorAll('#glance [data-go]').forEach(el=>{const go=()=>{const 
 
 /* hero glow */
 {const C=document.getElementById('hexfx');if(C&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
- const H=C.parentElement,B=C.firstElementChild;let mx=0,my=0,x=-999,y=0,raf=0;
- const loop=()=>{x+=(mx-x)*.3;y+=(my-y)*.3;B.style.transform=`translate(${x}px,${y}px)`;raf=(Math.abs(mx-x)+Math.abs(my-y)>.3)?requestAnimationFrame(loop):0};
- H.addEventListener('pointermove',e=>{H.querySelectorAll('.bio,.roles span').forEach(el=>{const q=el.getBoundingClientRect();el.style.setProperty('--lx',(e.clientX-q.left)+'px');el.style.setProperty('--ly',(e.clientY-q.top)+'px')});const r=C.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;if(x<-900){x=mx;y=my}C.classList.add('on');if(!raf)raf=requestAnimationFrame(loop)});
- H.addEventListener('pointerleave',()=>{C.classList.remove('on');H.querySelectorAll('.bio,.roles span').forEach(el=>el.style.setProperty('--lx','-999px'))});}}
+ const H=C.parentElement,B=C.firstElementChild,BX=()=>H.querySelectorAll('.bio');let mx=0,my=0,x=-1,y=0,hov=0,vis=1,raf=0;
+ const loop=t=>{const r=C.getBoundingClientRect();
+  if(!hov){mx=r.width*(.62+.2*Math.sin(t*.00023));my=r.height*(.38+.16*Math.sin(t*.00031+1.3))}
+  if(x<0){x=mx;y=my}const k=hov?.22:.035;x+=(mx-x)*k;y+=(my-y)*k;B.style.transform=`translate(${x}px,${y}px)`;
+  if(hov)BX().forEach(el=>{const q=el.getBoundingClientRect();el.style.setProperty('--lx',(r.left+x-q.left)+'px');el.style.setProperty('--ly',(r.top+y-q.top)+'px')});
+  raf=vis?requestAnimationFrame(loop):0};
+ new IntersectionObserver(([en])=>{vis=en.isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(loop)}).observe(H);
+ C.classList.add('on');
+ H.addEventListener('pointermove',e=>{const r=C.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;hov=1;C.classList.add('hv')});
+ H.addEventListener('pointerleave',()=>{hov=0;C.classList.remove('hv');BX().forEach(el=>el.style.setProperty('--lx','-999px'))});}}
 /* mobile menu */
 {const t=$('#top'),b=$('#mbtn'),IM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',IX='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';const set=o=>{if(o)t.classList.remove('hide');t.classList.toggle('menu',o);document.body.classList.toggle('idx-open',o);document.documentElement.style.setProperty('--th',t.offsetHeight+'px');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');b.innerHTML=o?IX:IM};
  window.setMenu=set;b.onclick=()=>set(!t.classList.contains('menu'));t.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>set(false)));
