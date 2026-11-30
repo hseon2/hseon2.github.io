@@ -892,7 +892,7 @@ $('#aclist').innerHTML=[...ACTS.map(a=>({k:'act',o:a,d:TD.act[a.id],date:a.date,
     '<li class="sub"><a href="#contests">+ 이전 수상 2건 포함 전체 보기</a></li>']],
   ['04','Certifications','#certs',CERTS.length+'개',[...CERTS].sort((a,b)=>TD.cert[b.id].localeCompare(TD.cert[a.id])).slice(0,3).map(c=>L('cert',c.id,c.title.replace(' Business Practitioner',' BP'),TD.cert[c.id].slice(0,4))).concat([`<li class="sub"><a href="#certs">+ 이전 자격 ${CERTS.length-3}개 포함 전체 보기</a></li>`])],
   ['05','Education','#education','학사',['<li><b>서울대학교 교육학 · 정보문화학</b><span>2024</span></li>']],
-  ['06','Activities','#activities',(ACTS.length+2)+'건',[...ACTS].sort((a,b)=>TD.act[b.id].localeCompare(TD.act[a.id])).slice(0,3).map(a=>L('act',a.id,a.title,TD.act[a.id].slice(0,4))).concat([`<li class="sub"><a href="#activities">+ 교육 수료 포함 전체 보기</a></li>`])]
+  ['06','Activities','#activities',(ACTS.length+2)+'건',(AL=>AL.slice(0,3).map(x=>L(x.k,x.o.id,x.o.title,x.d.slice(0,4))).concat([`<li class="sub"><a href="#activities">+ 이전 기록 ${AL.length-3}건 포함 전체 보기</a></li>`]))([...ACTS.map(a=>({k:'act',o:a,d:TD.act[a.id]})),...EDU.filter(e=>e.id!=='likelion-edu').map(e=>({k:'edu',o:e,d:TD.edu[e.id]||'2023.03'}))].sort((a,b)=>b.d.localeCompare(a.d)))]
  ];
  ($('#idx')||{}).innerHTML=blocks.map(([n,t,h,c,items])=>`<div class="ib"><h3><a href="${h}"><i>${n}</i>${t}</a><span>${c}</span></h3><ul>${items.join('')}</ul></div>`).join('')}
 
