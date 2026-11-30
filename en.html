@@ -494,9 +494,9 @@ html{scrollbar-gutter:stable}
 </head>
 <body>
 <header class="top" id="top"><div class="col"><a class="logo" href="#home">HEESEON<i>.</i></a>
-  <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="gnb" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav aria-label="Sections" id="gnb"><a href="#index">Index</a><a href="#experience">Experience</a><a href="#ax">AX Products</a><a href="#contests">Contests</a></nav><div class="lang" role="group" aria-label="Language"><a href="index.html">KO</a><a class="on" aria-current="true">EN</a></div></div></header>
+  <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="gnb" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav aria-label="Sections" id="gnb"><a href="#index">Index</a><a href="#experience">Experience</a><a href="#ax">AX Projects</a><a href="#contests">Contests</a></nav><div class="lang" role="group" aria-label="Language"><a href="index.html">KO</a><a class="on" aria-current="true">EN</a></div></div></header>
 
-<nav class="fidx" id="fidx" aria-label="Jump to section"><a href="#experience">Experience</a><a href="#ax">AX Products</a><a href="#contests">Contests</a><a href="#certs">Certifications</a><a href="#education">Education</a><a href="#activities">Activities</a></nav>
+<nav class="fidx" id="fidx" aria-label="Jump to section"><a href="#experience">Experience</a><a href="#ax">AX Projects</a><a href="#contests">Contests</a><a href="#certs">Certifications</a><a href="#education">Education</a><a href="#activities">Activities</a></nav>
 <main class="col" id="home">
   <section class="hero">
     <div class="ava" id="ava">HS</div>
@@ -510,7 +510,7 @@ html{scrollbar-gutter:stable}
   <div class="glance-h hl rv">Recent highlights · 2025 — 2026</div>
   <div class="glance rv" id="glance">
     <div data-go="career:cheil" role="button" tabindex="0"><b>Samsung.com</b><span><em class="hlm">91 global sites</em><br>A/B tests: plan · run · analyze</span></div>
-    <div data-go="project:ab-ops" role="button" tabindex="0"><b>AX Products</b><span><em class="hlm">2 A/B test platforms</em><br>HQ planning · global governance</span></div>
+    <div data-go="project:ab-ops" role="button" tabindex="0"><b>AX Projects</b><span><em class="hlm">2 A/B test platforms</em><br>HQ planning · global governance</span></div>
     <div data-go="award:ax" role="button" tabindex="0"><b>Cheil AX Champion</b><span><em class="hlm">Finalist · Top 10 / 93</em><br>S.COM QA Toolkit</span></div>
     <div data-go="project:ringle" role="button" tabindex="0"><b>Ringle AI Contest</b><span><em class="hlm">Finalist · Top 14 / 181</em><br>AI tutor improvement proposal</span></div>
   </div>
@@ -525,7 +525,7 @@ html{scrollbar-gutter:stable}
 
   <section class="s rv" id="experience"><h2>Experience</h2><div id="elist"></div></section>
 
-  <section class="s rv" id="ax"><h2>AX Products<small>In-house AX solutions</small></h2>
+  <section class="s rv" id="ax"><h2>AX Projects<small>In-house AX solutions</small></h2>
     <div class="grp-h"><b>Cheil Worldwide</b><span>Solving recurring problems at work with AX products I built</span></div><div id="pAx"></div>
   </section>
 
@@ -861,7 +861,7 @@ $('#aclist').innerHTML=[...ACTS.map(a=>({k:'act',o:a,d:TD.act[a.id],date:a.date,
  const RL={cheil:'A/B testing',linkareer:'Planning',q:'Planning',sling:'Content',dreambase:'PM assistant'};
  const blocks=[
   ['01','Experience','#experience',CAREERS.length+'',CAREERS.map(c=>L('career',c.id,c.title.replace(' Cheil Worldwide','')+`<small class="rl">${RL[c.id]||''}</small>`,c.date.split('—')[0].trim().slice(0,4)+(c.tag==='NOW'?'—':'')))],
-  ['02','AX Products','#ax',G.pAx.length+'',
+  ['02','AX Projects','#ax',G.pAx.length+'',
     G.pAx.map(id=>L('project',id,pr(id).title.replace('× Adobe Target','× Target'),yr(pr(id).meta[1]).slice(0,4)))],
   ['03','Contests & Awards','#contests','5',[
     L('award','ax','Cheil AX Champion','2026','<span class="mk2" style="margin-left:6px;font-size:12px;color:var(--ink)">Top 10</span>'),

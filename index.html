@@ -494,9 +494,9 @@ html{scrollbar-gutter:stable}
 </head>
 <body>
 <header class="top" id="top"><div class="col"><a class="logo" href="#home">HEESEON<i>.</i></a>
-  <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="gnb" aria-label="메뉴 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav aria-label="섹션 이동" id="gnb"><a href="#index">Index</a><a href="#experience">Experience</a><a href="#ax">AX Products</a><a href="#contests">Contests</a></nav><div class="lang" role="group" aria-label="언어 선택"><a class="on" aria-current="true">KO</a><a href="en.html">EN</a></div></div></header>
+  <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="gnb" aria-label="메뉴 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav aria-label="섹션 이동" id="gnb"><a href="#index">Index</a><a href="#experience">Experience</a><a href="#ax">AX Projects</a><a href="#contests">Contests</a></nav><div class="lang" role="group" aria-label="언어 선택"><a class="on" aria-current="true">KO</a><a href="en.html">EN</a></div></div></header>
 
-<nav class="fidx" id="fidx" aria-label="섹션 바로가기"><a href="#experience">Experience</a><a href="#ax">AX Products</a><a href="#contests">Contests</a><a href="#certs">Certifications</a><a href="#education">Education</a><a href="#activities">Activities</a></nav>
+<nav class="fidx" id="fidx" aria-label="섹션 바로가기"><a href="#experience">Experience</a><a href="#ax">AX Projects</a><a href="#contests">Contests</a><a href="#certs">Certifications</a><a href="#education">Education</a><a href="#activities">Activities</a></nav>
 <main class="col" id="home">
   <section class="hero">
     <div class="ava" id="ava">HS</div>
@@ -525,7 +525,7 @@ html{scrollbar-gutter:stable}
 
   <section class="s rv" id="experience"><h2>Experience<small>경력</small></h2><div id="elist"></div></section>
 
-  <section class="s rv" id="ax"><h2>AX Products<small>사내 AX 솔루션</small></h2>
+  <section class="s rv" id="ax"><h2>AX Projects<small>사내 AX 솔루션</small></h2>
     <div class="grp-h"><b>제일기획</b><span>현업에서 반복되던 문제를 직접 만든 AX 프로덕트로 해결</span></div><div id="pAx"></div>
   </section>
 
@@ -861,7 +861,7 @@ $('#aclist').innerHTML=[...ACTS.map(a=>({k:'act',o:a,d:TD.act[a.id],date:a.date,
  const RL={cheil:'A/B 테스트·분석',linkareer:'서비스 기획',q:'서비스 기획',sling:'학습콘텐츠 매니저',dreambase:'PM 어시스턴트'};
  const blocks=[
   ['01','Experience','#experience',CAREERS.length+'곳',CAREERS.map(c=>L('career',c.id,c.title.replace(' Cheil Worldwide','')+`<small class="rl">${RL[c.id]||''}</small>`,c.date.split('—')[0].trim().slice(0,4)+(c.tag==='NOW'?'—':'')))],
-  ['02','AX Products','#ax',G.pAx.length+'개',
+  ['02','AX Projects','#ax',G.pAx.length+'개',
     G.pAx.map(id=>L('project',id,pr(id).title.replace('× Adobe Target','× Target'),yr(pr(id).meta[1]).slice(0,4)))],
   ['03','Contests & Awards','#contests','5건',[
     L('award','ax','Cheil AX Champion','2026','<span class="mk2" style="margin-left:6px;font-size:12px;color:var(--ink)">Top 10</span>'),
