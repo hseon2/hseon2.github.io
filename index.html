@@ -587,8 +587,9 @@ const PROJECTS = [
     kpi:[['2명×2일 → 1명×1일↓','테스트 1건 분석·리포트'],['8단계','E2E 워크플로 통합']], chips:['React · TS','Python','Gemini AI'],
     m:{ eyebrow:'01 · AI · INTERNAL PLATFORM', sub:'Optimize + Experience — A/B 테스트 요청부터 리포트까지, E2E 운영 플랫폼',
       kv:[['ROLE','프로세스 분석 · 문제 정의 · 기능 기획 · 분석 로직 정의 · MVP 개발 · QA'],['PERIOD','핵심 기능 1개월 구축 → 4~5개월 고도화'],['STACK','React · TypeScript · Node/Express · Python · Supabase · Gemini AI']],
-      impact:[['2명 × 약 2일','기존 · 테스트 1건 기간 산정 및 분석·리포트'],['1명 × 1일 미만','플랫폼 적용 후 동일 업무']],
+
       blocks:[
+        ['RESULT','테스트 1건의 기간 산정·분석·리포트 업무가 <b>2명 × 약 2일에서 1명 × 1일 미만</b>으로 줄었습니다. 요청부터 리포트까지 8단계를 하나의 플랫폼에서 처리합니다.'],
         ['FLOW','<div class="fx"><div class="fleg"><span class="lg a">자동화</span><span class="lg i">AI 보조</span><span class="lg h">사람이 판단 · 기록은 한곳에</span></div><div class="f8"><div class="fn h"><i>01</i><b>Request</b><small>요건 접수</small></div><div class="fn h"><i>02</i><b>Review</b><small>개발 가능성 확인</small></div><div class="fn a"><i>03</i><b>Sample Size</b><small>테스트 기간 자동 계산</small></div><div class="fn i"><i>04</i><b>Scenario</b><small>AI 초안 · PPTX 자동 생성</small></div><div class="fn h"><i>05</i><b>Development</b><small>사이트별 개발 카드</small></div><div class="fn i"><i>06</i><b>QA</b><small>QA URL 자동 생성</small></div><div class="fn a"><i>07</i><b>Analysis</b><small>z-test 유의성 자동 판정</small></div><div class="fn a"><i>08</i><b>Report</b><small>AI 인사이트 · Excel/PDF</small></div></div><div class="ba"><div><em>Before</em>이메일 · Excel · PPT · JIRA · AA Workspace를 오가며 수작업</div><span class="ar">→</span><div class="on"><em>After</em>하나의 Workflow에서 요청부터 리포트까지</div></div></div>'],
         ['SCREENS','<div class="sgrid"><a href="img/ab-ops/overview.jpg" target="_blank" rel="noopener"><img src="img/ab-ops/overview.jpg" alt="Overview · 전체 테스트 현황" loading="lazy"><span>Overview · 전체 테스트 현황</span></a><a href="img/ab-ops/ss1.jpg" target="_blank" rel="noopener"><img src="img/ab-ops/ss1.jpg" alt="Sample Size · 데이터 입력" loading="lazy"><span>Sample Size · 데이터 입력</span></a><a href="img/ab-ops/ss2.jpg" target="_blank" rel="noopener"><img src="img/ab-ops/ss2.jpg" alt="Sample Size · 국가별 예상 기간" loading="lazy"><span>Sample Size · 국가별 예상 기간</span></a><a href="img/ab-ops/ms1.jpg" target="_blank" rel="noopener"><img src="img/ab-ops/ms1.jpg" alt="Milestone · 일정 자동 계산" loading="lazy"><span>Milestone · 일정 자동 계산</span></a><a href="img/ab-ops/ms2.jpg" target="_blank" rel="noopener"><img src="img/ab-ops/ms2.jpg" alt="Milestone · 테스트별 저장" loading="lazy"><span>Milestone · 테스트별 저장</span></a><a href="img/ab-ops/scen.jpg" target="_blank" rel="noopener"><img src="img/ab-ops/scen.jpg" alt="Scenario · AI 초안" loading="lazy"><span>Scenario · AI 초안</span></a><a href="img/ab-ops/dev.jpg" target="_blank" rel="noopener"><img src="img/ab-ops/dev.jpg" alt="Activity Development" loading="lazy"><span>Activity Development</span></a><a href="img/ab-ops/qa.jpg" target="_blank" rel="noopener"><img src="img/ab-ops/qa.jpg" alt="QA & Activation · URL 자동 생성" loading="lazy"><span>QA & Activation · URL 자동 생성</span></a><a href="img/ab-ops/ana.jpg" target="_blank" rel="noopener"><img src="img/ab-ops/ana.jpg" alt="Analysis · 유의성 판정·AI 인사이트" loading="lazy"><span>Analysis · 유의성 판정·AI 인사이트</span></a></div><p class="note">실제 데이터·테스트명은 흐리게 처리했어요.</p>'],
         ['BACKGROUND','본사 주도의 A/B 테스트·분석 프로젝트가 확대되는 가운데, 함께 일하던 협력사 인력의 계약이 종료되며 <b>더 적은 리소스로 늘어나는 업무를 처리해야 하는 상황</b>이었습니다. 개인의 속도보다 반복 업무를 구조적으로 줄이는 해법이 필요했습니다.'],
@@ -615,8 +616,9 @@ const PROJECTS = [
     kpi:[['×1.5','2년간 거버넌스 티켓 증가'],['Daily 09:00','JIRA·Target 자동 동기화']], chips:['JIRA × Target API','Local LLM','RAG'],
     m:{ eyebrow:'03 · AI · GOVERNANCE', sub:'JIRA × Adobe Target 거버넌스 운영 효율화 플랫폼 (구 JIRA AI Assistant)',
       kv:[['ROLE','기획 · 설계 · 개발 · 배포 운영'],['DATA','JIRA REST · Adobe Target · Adobe Analytics API'],['STACK','Python · FastAPI · PostgreSQL · Ollama · 하이브리드 검색']],
-      impact:[['약 2.6만 개','JIRA 티켓 ↔ Target 액티비티 자동 매핑']],
+
       blocks:[
+        ['RESULT','공통 키가 없던 <b>JIRA 티켓과 Target 액티비티 약 2.6만 개를 자동 매핑</b>하고, 매일 자동 동기화로 리뷰·관리·보고를 한 곳에서 처리합니다.'],
         ['FLOW','<div class="nx"><div class="nc"><em>데이터</em><ul><li>JIRA 티켓 · 코멘트</li><li>Adobe Target 액티비티</li><li>Adobe Analytics (A4T)</li></ul></div><span class="ar">→</span><div class="nc core"><em>플랫폼 · 사내망 서버</em><ul><li>매일 09:00 자동 동기화</li><li>공통 키 없이 티켓 ↔ 액티비티 자동 매핑</li><li>개인정보 마스킹 후 저장</li></ul></div><span class="ar">→</span><div class="nc"><em>결과</em><ul class="o"><li><b>Daily Review</b>최신 코멘트 AI 요약 · 상태 불일치 확인</li><li><b>AT Activities</b>액티비티 · 연결 티켓 · 결과를 한 화면에</li><li><b>Weekly Monitoring</b>Tableau 대체 · 보고 엑셀·메일 초안</li><li><b>AI Q&A</b>RAG로 티켓 근거와 함께 답변</li></ul></div></div>'],
         ['BACKGROUND','거버넌스 티켓은 매년 늘어나는데 인력은 그대로인 상황에서, 수작업 중심 운영으로는 대응에 한계가 있었습니다.'],
         ['PROBLEM',{list:['<b>Tableau 주간 모니터링의 낮은 자유도</b> — 관점을 바꾸려면 대시보드 재구축, 상세는 JIRA·Target 각각 조회','<b>수작업 매핑</b> — 공통 키가 없어 티켓과 액티비티를 이름·일정으로 하나씩 대조, 누락·오매핑 위험','<b>누락 데이터 개별 요청</b> — 법인 티켓마다 코멘트로 요청하고 회신 추적','<b>보안 제약</b> — 내부 정보·개인정보 때문에 외부 SaaS·클라우드 AI 사용 불가']}],
@@ -641,6 +643,7 @@ const PROJECTS = [
       kv:[['ROLE','대시보드 운영 · 개선 · 사내 발표'],['PERIOD','2024 수동 업데이트 → 2025 자동화'],['TOOLS','Tableau · JIRA · Adobe Target']],
 
       blocks:[
+        ['RESULT','<b>JIRA 티켓 네이밍·승인 규칙 준수율 100%</b>를 달성했고, 본부 대상 Tableau 공유회(2일 × 2시간)에서 발표했습니다.'],
         ['CONTEXT','A/B 테스트와 개인화 시나리오는 JIRA 티켓으로 관리되고, 실제 실행은 Adobe Target 액티비티로 생성됩니다. 각 티켓의 네이밍·승인 규칙 준수 여부를 지속적으로 확인해야 했습니다.'],
         ['WHAT I DID',{list:['Jira와 Target 데이터를 연동한 Tableau 대시보드로 거버넌스 모니터링 운영','2024년 수동 업데이트 버전에서 2025년 Target 자동화 대시보드로 개선','Weekly Governance · AT Activity Status · AT & JIRA · Raw Data 등 여러 대시보드를 하나의 Story로 구성']}],
         ['SHARING','본부 과제로 2일간 Tableau 공유회를 진행해 데이터 시각화의 중요성, Tableau 핵심 기능, AUX 활용 사례와 라이브 데모를 발표했습니다.'],
@@ -676,6 +679,7 @@ const PROJECTS = [
       kv:[['ROLE','2인 팀(티에프원) · 데스크 리서치 · 서베이·인터뷰 · 문제 정의 · 서비스 기획'],['PERIOD','2025.12 — 2026.03'],['METHOD','경쟁사 리뷰 분석 · 서베이 105명 · 심층 인터뷰 11명']],
 
       blocks:[
+        ['RESULT','<b>181팀 중 Top 14</b>로 본선에 진출했습니다.'],
         ['BACKGROUND','국내 AI 튜터 시장은 2030년까지 연평균 약 34% 성장이 전망되지만, 주요 AI 스피킹 서비스는 일상 대화·가벼운 학습에 집중되어 있습니다. 링글 AI의 <b>핵심 타겟을 다시 정의하고</b>, AI 스피킹 시장 점유율 20%를 위한 개선 전략을 제안하는 것이 과제였습니다.'],
         ['RESEARCH',{list:['<b>경쟁사 분석</b> — AI 스피킹 서비스 6곳 비교, 주요 앱 리뷰 300건 키워드 분석 → 음성 인식·콘텐츠 다양성·복습 경험이 공통 한계','<b>서베이</b> — 스피킹 학습 경험이 있는 성인 105명을 실전형·혼합형·일상형으로 나눠 분석 → 실전형일수록 실력 향상 체감과 성과 확인에 불만이 큼','<b>타겟 결정</b> — 링글의 비즈니스 학습 강점과 맞닿은 <b>실전 목적 학습자</b>(비즈니스·시험·취업)를 핵심 타겟으로 결정','<b>심층 인터뷰</b> — 실전 목적 학습자 11명(직장인 7 · 대학생/취준생 4), 1인 약 50분 · 링글 AI 자유 사용 후 인터뷰','<b>시장 추정</b> — 국내 실전 목적 영어 스피킹 시장(SOM) 약 1,200억 원 추정']}],
         ['PROBLEM','실전 목적 학습자는 기존 AI 스피킹 서비스에서 <b>표현을 충분히 확장하고 체화하지 못해 ‘실력 정체 구간’</b>에 머물러 있었습니다. 링글 AI 역시 문장 단위로 쪼개진 표현 학습, 복잡한 진입 구조, 점수만 보여주고 다음 학습으로 이어지지 않는 리포트가 한계로 확인됐습니다.'],
@@ -733,7 +737,7 @@ const CAREERS=[
  {id:'sling',f:1,date:'2022.12 — 2023.02',title:'슬링',role:'ORZO Squad · 학습콘텐츠 매니저 인턴',tag:'EDTECH',start:11,len:3,color:'var(--pink)',fg:'#fff',
   sub:'태블릿 학습 앱 ‘ORZO’ 프리미엄 콘텐츠 및 신규 기능 기획',
   kv:[['TEAM','ORZO Squad'],['PERIOD','2022.12.26 — 2023.02.28'],['PRODUCT','ORZO (App)']],
-  impact:[['32권','‘가벼운 모의고사’ 시리즈 출시']],
+
   blocks:[['홈 화면 개편','<div class="sgrid tall"><a href="img/orzo/before.jpg" target="_blank" rel="noopener"><img src="img/orzo/before.jpg" alt="AS-IS · 개편 전 홈" loading="lazy"><span>AS-IS · 개편 전 홈</span></a><a href="img/orzo/after.jpg" target="_blank" rel="noopener"><img src="img/orzo/after.jpg" alt="TO-BE · 공부 노하우·가벼운 모의고사 추가" loading="lazy"><span>TO-BE · 공부 노하우·가벼운 모의고사 추가</span></a></div><p class="note">ORZO 태블릿 앱 홈 화면 개편 전후예요.</p>'],['주요 업무',{list:['서비스 홈 화면 내 프리미엄 콘텐츠 기획','개발팀 커뮤니케이션 리드']}],
    ['프로젝트',{projects:[['','기출 문제 데이터 기반 학습 콘텐츠, 고3 국어·영어·수학 22권 · 고2 국어·영어 10권 출시','','‘가벼운 모의고사’ 시리즈']]}],['RESULT','‘가벼운 모의고사’ 고3 국·영·수 22권, 고2 국·영 10권 출시 및 콘텐츠 업데이트 자동화 방안 구축, ‘ORZO가 알려주는 공부 노하우’ 출시']]},
  {id:'dreambase',f:0,date:'2022.01 — 2022.03',title:'드림베이스',role:'PM 어시스턴트',tag:'EDU',start:0,len:3,color:'var(--yellow)',
@@ -866,7 +870,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button.more');if
  const ci=([k,id,d,t,r,ds])=>it(k,id,d,`<div class="tt">${t}</div><div class="rl">${r}</div><div class="ds">${ds}</div>`);
  $('#alist').innerHTML=FOLD(C.filter(c=>c[2]>='2023').map(ci),C.filter(c=>c[2]<'2023').map(ci))}
 /* certs */
-{const cs=[...CERTS].sort((a,b)=>TD.cert[b.id].localeCompare(TD.cert[a.id])),ci=c=>it('cert',c.id,c.date,`<div class="tt">${c.title}${c.lvl?' — '+c.lvl.join(' · '):''}</div><div class="rl">${c.by}</div>`);$('#clist').innerHTML=FOLD(cs.filter(c=>c.id!=='cos1').map(ci),cs.filter(c=>c.id==='cos1').map(ci))}
+{const cs=[...CERTS].sort((a,b)=>TD.cert[b.id].localeCompare(TD.cert[a.id])),ci=c=>it('cert',c.id,c.date,`<div class="tt">${c.title}${c.lvl?' — '+c.lvl.join(' · '):''}</div><div class="rl">${c.by}</div>`);$('#clist').innerHTML=FOLD(cs.slice(0,3).map(ci),cs.slice(3).map(ci))}
 /* education */
 $('#edlist').innerHTML=`<div class="it plain"><span class="d num">2019.03 — 2024.08</span><div><div class="tt">서울대학교</div><div class="rl">사범대학 교육학 · 연합전공 정보문화학</div><div class="res">전체 평점 <b>4.12 / 4.3</b> · 전공 4.21 · 연합전공 4.11</div></div><span></span></div>`;
 /* activities */
