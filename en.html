@@ -274,6 +274,9 @@ footer a:hover{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.glance-h.hl:before{animation:none}}
 .glance div{cursor:pointer;transition:background .15s}
 .glance div:hover{background:var(--soft)}
+.glance [data-go]{cursor:pointer}
+@keyframes flash{0%,60%{background:#fff7b8;box-shadow:-14px 0 0 #fff7b8,14px 0 0 #fff7b8}100%{background:transparent;box-shadow:-14px 0 0 transparent,14px 0 0 transparent}}
+.it.flash{animation:flash 1.8s ease-out}
 .roles{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
 .roles span{font-size:12px;font-weight:500;padding:4px 10px;border-radius:30px;background:var(--soft);color:#3a3b40}
 .roles span{transition:background .15s}.roles span:hover,.roles span:first-child:hover{background:var(--y);color:var(--ink)}
@@ -438,10 +441,10 @@ a.cpy.done{border-color:var(--ink);color:var(--ink)}
 
   <div class="glance-h hl rv">Recent highlights · 2025 — 2026</div>
   <div class="glance rv" id="glance">
-    <div data-open="career:cheil" role="button" tabindex="0"><b>Samsung.com</b><span><em class="hlm">91 global sites</em><br>A/B tests: plan · run · analyze</span></div>
-    <div data-open="project:ab-ops" role="button" tabindex="0"><b>AX Products</b><span><em class="hlm">2 A/B test platforms</em><br>ops & governance automation</span></div>
-    <div data-open="award:ax" role="button" tabindex="0"><b>AX Contest</b><span><em class="hlm">Finalist · Top 10 / 93</em><br>S.COM QA Toolkit</span></div>
-    <div data-open="project:ringle" role="button" tabindex="0"><b>Ringle AI Contest</b><span><em class="hlm">Finalist · Top 14 / 181</em><br>AI tutor improvement proposal</span></div>
+    <div data-go="career:cheil" role="button" tabindex="0"><b>Samsung.com</b><span><em class="hlm">91 global sites</em><br>A/B tests: plan · run · analyze</span></div>
+    <div data-go="project:ab-ops" role="button" tabindex="0"><b>AX Products</b><span><em class="hlm">2 A/B test platforms</em><br>HQ planning · global governance</span></div>
+    <div data-go="award:ax" role="button" tabindex="0"><b>AX Contest</b><span><em class="hlm">Finalist · Top 10 / 93</em><br>S.COM QA Toolkit</span></div>
+    <div data-go="project:ringle" role="button" tabindex="0"><b>Ringle AI Contest</b><span><em class="hlm">Finalist · Top 14 / 181</em><br>AI tutor improvement proposal</span></div>
   </div>
   <div class="glance-h rv" style="margin-top:22px">Skills · Tools</div>
   <div class="tchips rv" id="tools" aria-label="Tools"></div>
@@ -493,7 +496,7 @@ const V = {
 
 const PROJECTS = [
   { cat:'ai', vis:'v-black', visual:V.optix, tag:'01 · A/B TEST PLATFORM', meta:['AI · INTERNAL PLATFORM','2025 — 2026'],
-    title:'A/B Test Lifecycle Platform', desc:'An in-house platform that brings scattered A/B test operations—from request to report—into one lifecycle and automates repetitive analysis.',
+    title:'HQ A/B Test Planning & Analysis Platform', desc:'An in-house platform that brings scattered A/B test operations—from request to report—into one lifecycle and automates repetitive analysis.',
     kpi:[['2 people × 2 days → 1 person × <1 day','Analysis & report per test'],['8 stages','End-to-end workflow']], chips:['React · TS','Python','Gemini AI'],
     m:{ eyebrow:'01 · AI · INTERNAL PLATFORM', sub:'Optimize + Experience — an end-to-end platform for A/B tests, from request to report',
       kv:[['ROLE','Process analysis · problem definition · feature planning · analysis logic · MVP development · QA'],['PERIOD','Core features built in 1 month → refined over 4–5 months'],['STACK','React · TypeScript · Node/Express · Python · Supabase · Gemini AI']],
@@ -521,7 +524,7 @@ const PROJECTS = [
         ['NEXT','Next steps: auto-generate QA scenarios with a local LLM, and expand it into a general QA tool beyond Samsung.com.']
       ]}},
   { cat:'ai', vis:'v-pink', visual:V.navio, tag:'03 · GOVERNANCE PLATFORM', meta:['AI · GOVERNANCE','2026'],
-    title:'A/B Test Governance Ops Efficiency Platform', desc:'A platform that links Jira tickets and Adobe Target activities via API to automate daily reviews and weekly monitoring for A/B test governance.',
+    title:'Global A/B Test Governance Platform', desc:'A platform that links Jira tickets and Adobe Target activities via API to automate daily reviews and weekly monitoring for A/B test governance.',
     kpi:[['×1.5','Governance tickets over 2 years'],['Daily 09:00','Auto-sync of Jira and Target']], chips:['Jira × Target API','Local LLM','RAG'],
     m:{ eyebrow:'03 · AI · GOVERNANCE', sub:'A platform that streamlines Jira × Adobe Target governance (formerly JIRA AI Assistant)',
       kv:[['ROLE','Planning · design · development · deployment & operation'],['DATA','JIRA REST · Adobe Target · Adobe Analytics API'],['STACK','Python · FastAPI · PostgreSQL · Ollama · hybrid search']],
@@ -554,7 +557,7 @@ const PROJECTS = [
         ['CONTEXT','A/B tests and personalization scenarios are managed as Jira tickets and run as Adobe Target activities. Each ticket had to be checked continuously against naming and approval rules.'],
         ['WHAT I DID',{list:['Ran governance monitoring with a Tableau dashboard linking Jira and Target data','Upgraded the 2024 manually updated version to an automated Target dashboard in 2025','Combined Weekly Governance, AT Activity Status, AT & JIRA and Raw Data views into one story']}],
         ['SHARING','Led a two-day Tableau session for the division on why data visualization matters, key Tableau features, AUX use cases and a live demo.'],
-        ['NEXT','Running into the dashboard’s rigidity first-hand became the starting point for the <b>A/B test governance ops efficiency platform</b>.']
+        ['NEXT','Running into the dashboard’s rigidity first-hand became the starting point for the <b>global A/B test governance platform</b>.']
       ]}},
   { cat:'plan', vis:'v-pink', visual:V.home, tag:'06 · LINKAREER', meta:['SERVICE PLANNING','2024.04 — 06'],
     title:'New Grad & Intern Home', desc:'A new home page planned end to end—from research to PC, mobile and CMS storyboards—starting from the problem that users aged 25+ weren’t coming in.',
@@ -563,7 +566,7 @@ const PROJECTS = [
       kv:[['ROLE','Problem definition · research · screen planning · storyboards'],['PERIOD','2024.04 — 2024.06'],['OUTPUT','Storyboards: PC v1.1.1 · MO v1.1.0 · CMS v0.2']],
       impact:[['25+','Redefined the stalled target'],['6','Target user interviews'],['3 sets','PC · MO · CMS storyboards']],
       blocks:[
-        ['LIVE','<div class="dev"><div class="dev-t" role="tablist"><button type="button" class="on" data-d="pc">PC</button><button type="button" data-d="mo">MO</button></div><div class="dev-f pc" data-d="pc"><a href="img/linkareer/live-pc.jpg" target="_blank" rel="noopener"><img src="img/linkareer/live-pc.jpg" alt="Entry-level home · PC" loading="lazy"></a></div><div class="dev-f mo" data-d="mo" hidden><a href="img/linkareer/live-mo.jpg" target="_blank" rel="noopener"><img src="img/linkareer/live-mo.jpg" alt="Entry-level home · MO" loading="lazy"></a></div></div><p class="note">The launched New Grad & Intern home. Account details are blurred. Scroll to see the full page.</p>'],
+        ['PLAN (KO)','<div class="sgrid"><a href="img/linkareer/pf1.jpg" target="_blank" rel="noopener"><img src="img/linkareer/pf1.jpg" alt="Cover" loading="lazy"><span>Cover</span></a><a href="img/linkareer/pf2.jpg" target="_blank" rel="noopener"><img src="img/linkareer/pf2.jpg" alt="Problem" loading="lazy"><span>Problem</span></a><a href="img/linkareer/pf3.jpg" target="_blank" rel="noopener"><img src="img/linkareer/pf3.jpg" alt="Research" loading="lazy"><span>Research</span></a><a href="img/linkareer/pf4.jpg" target="_blank" rel="noopener"><img src="img/linkareer/pf4.jpg" alt="Re-plan" loading="lazy"><span>Re-plan</span></a><a href="img/linkareer/pf5.jpg" target="_blank" rel="noopener"><img src="img/linkareer/pf5.jpg" alt="Solution" loading="lazy"><span>Solution</span></a><a href="img/linkareer/pf6.jpg" target="_blank" rel="noopener"><img src="img/linkareer/pf6.jpg" alt="Output" loading="lazy"><span>Output</span></a></div>'],['LIVE','<div class="dev"><div class="dev-t" role="tablist"><button type="button" class="on" data-d="pc">PC</button><button type="button" data-d="mo">MO</button></div><div class="dev-f pc" data-d="pc"><a href="img/linkareer/live-pc.jpg" target="_blank" rel="noopener"><img src="img/linkareer/live-pc.jpg" alt="Entry-level home · PC" loading="lazy"></a></div><div class="dev-f mo" data-d="mo" hidden><a href="img/linkareer/live-mo.jpg" target="_blank" rel="noopener"><img src="img/linkareer/live-mo.jpg" alt="Entry-level home · MO" loading="lazy"></a></div></div><p class="note">The launched New Grad & Intern home. Account details are blurred. Scroll to see the full page.</p>'],
         ['PROBLEM','Job posts didn’t rank for “hiring” searches, and <b>users aged 25 and over weren’t coming in</b>. To grow from a student career service into a career platform for job seekers, bringing 25+ users back came first.'],
         ['RESEARCH',{list:['<b>Desk research</b> — Google Trends showed competitors’ users search “hiring” while Linkareer users search “cover letters” → keep successful cover letters as the USP but strengthen the “hiring platform” image','<b>Trend reports</b> — “number of job posts” drives platform choice; 60% pick a role first, then look for companies','<b>User interviews (6)</b> — posts are browsed lightly via hiring calendars; Linkareer is used for mid-size and SME posts and cover-letter content; the core need is “not missing anything”','<b>Competitor analysis</b> — compared home layouts and USPs of Jasoseol, Saramin, Catch and Dokchwisa']}],
         ['ITERATION','The first draft focused on a new GNB and curation by USP and role. After CEO feedback, I re-planned it around <b>content—the weak spot of Jasoseol and Catch</b>. I mapped the content needed at each stage (before applications → documents → aptitude tests → interviews) and built sections for top job-prep guides, materials by company, stage-by-stage guides, mentor answers and chat rooms, and curated posts.'],
@@ -615,8 +618,8 @@ const CAREERS=[
  {id:'cheil',f:1,date:'2024.07 — Present',title:'Cheil Worldwide',role:'Samsung.com Analytics UX (AUX)',tag:'NOW',tagc:'now',start:30,len:29,color:'var(--pink)',fg:'#fff',
   sub:'Running UX A/B tests and personalization for Samsung.com worldwide, and building AI tools for work efficiency',
   kv:[['TEAM','Samsung.com Analytics UX'],['PERIOD','2024.07.15 — present'],['TOOLS','Adobe Target · Adobe Analytics · Contentsquare · Jira · Confluence · Tableau']],
-  impact:[['2×2 days → 1×<1 day','Lifecycle platform · analysis & report per test'],['Top 10 / 93','Internal AX contest finalist'],['100%','A/B test governance compliance']],
-  blocks:[['WHAT I DO',{list:['<b>A/B test & personalization planning</b> — identify UX/UI pain points and user groups on Samsung.com, form hypotheses, and design test scenarios, KPIs and guardrail metrics','<b>A/B test operation</b> — run A/B tests and personalization (PZN) in Adobe Target, including QA','<b>Analysis & reporting</b> — analyze key KPIs and guardrail metrics in Adobe Analytics and report results; behavior and heatmap analysis in Contentsquare','<b>A/B test governance</b> — monitored 100% compliance with naming rules using a Tableau dashboard linking JIRA × Adobe Target data; presented at the division Tableau session (2025.05)','<b>Global collaboration</b> — communicate with the client, HQ and global subsidiaries in JIRA and Confluence; ran Adobe Target governance onboarding sessions in English','<b>AI work efficiency</b> — planned and built A/B test lifecycle & governance ops efficiency platforms and S.COM QA Toolkit, run on in-house servers with a local LLM PoC for security']}],
+  impact:[['2×2 days → 1×<1 day','Planning & analysis platform · analysis & report per test'],['Top 10 / 93','Internal AX contest finalist'],['100%','A/B test governance compliance']],
+  blocks:[['WHAT I DO',{list:['<b>A/B test & personalization planning</b> — identify UX/UI pain points and user groups on Samsung.com, form hypotheses, and design test scenarios, KPIs and guardrail metrics','<b>A/B test operation</b> — run A/B tests and personalization (PZN) in Adobe Target, including QA','<b>Analysis & reporting</b> — analyze key KPIs and guardrail metrics in Adobe Analytics and report results; behavior and heatmap analysis in Contentsquare','<b>A/B test governance</b> — monitored 100% compliance with naming rules using a Tableau dashboard linking JIRA × Adobe Target data; presented at the division Tableau session (2025.05)','<b>Global collaboration</b> — communicate with the client, HQ and global subsidiaries in JIRA and Confluence; ran Adobe Target governance onboarding sessions in English','<b>AI work efficiency</b> — planned and built an HQ A/B test planning & analysis platform, a global governance platform and S.COM QA Toolkit, run on in-house servers with a local LLM PoC for security']}],
    ['LIFECYCLE',{steps:['Test Idea','Hypothesis · KPI','Target Operation','Analytics','Report']}],
    ['RELATED',{links:['ab-governance','ab-ops']}]]},
  {id:'linkareer',f:1,date:'2024.01 — 2024.06',title:'Linkareer',role:'Planning Team · Intern → Team Member',tag:'PLATFORM',start:24,len:6,color:'var(--yellow)',
@@ -647,7 +650,7 @@ const EDU=[
 ];
 
 const CERTS=[
- {id:'adobe-aa',f:1,wide:1,ic:'adobe',icl:'Aa',title:'Adobe Certified Expert',date:'2025.10',by:'Adobe Analytics Business Practitioner · Adobe',sub:'Adobe Analytics Business Practitioner',kv:[['LEVEL','Expert (incl. Professional)'],['ISSUER','Adobe'],['EARNED','2025.10.09'],['VALID','2 years (renewal planned)']],blocks:[['IN USE','Used for Samsung.com A/B test analysis and reporting, and for designing the A/B test lifecycle platform’s automated analysis on the Analytics API.']]},
+ {id:'adobe-aa',f:1,wide:1,ic:'adobe',icl:'Aa',title:'Adobe Certified Expert',date:'2025.10',by:'Adobe Analytics Business Practitioner · Adobe',sub:'Adobe Analytics Business Practitioner',kv:[['LEVEL','Expert (incl. Professional)'],['ISSUER','Adobe'],['EARNED','2025.10.09'],['VALID','2 years (renewal planned)']],blocks:[['IN USE','Used for Samsung.com A/B test analysis and reporting, and for designing the HQ A/B test planning & analysis platform’s automated analysis on the Analytics API.']]},
  {id:'adsp',f:1,ic:'data',icl:'AD',title:'ADsP Data Analytics Semi-Professional',date:'2026.08',by:'Korea Data Agency',sub:'Data analysis planning · statistics basics',kv:[['ISSUER','Korea Data Agency'],['EARNED','2026.08.28'],['FIELD','Data']],blocks:[]},
  {id:'sqld',f:1,ic:'data',icl:'SQL',title:'SQLD SQL Developer',date:'2024.04',by:'Korea Data Agency',sub:'SQL and data modeling',kv:[['ISSUER','Korea Data Agency'],['EARNED','2024.04.05'],['REFRESHER','Completed 2026.06']],blocks:[]},
  {id:'toeic-s',f:1,s2:1,ic:'lang',icl:'EN',title:'TOEIC Speaking IH (150)',date:'2023.11',by:'ETS',sub:'Intermediate High',kv:[['ISSUER','ETS'],['EARNED','2023.11.26'],['LEVEL','Intermediate High · 150']],blocks:[]},
@@ -800,7 +803,7 @@ function block([k,v]){let h='<h4>'+k+'</h4>';
   return h}
 const ORDER={project:['ab-governance','ab-ops','linkareer-recruit-home','linkareer-mentor','ringle'],career:CAREERS.map(c=>c.id)};
 function keepAnchor(el){if(!el||!SPLIT.matches)return;const y0=el.getBoundingClientRect().top,t0=performance.now();const f=()=>{const d=el.getBoundingClientRect().top-y0;if(Math.abs(d)>.5)scrollBy(0,d);if(performance.now()-t0<520)requestAnimationFrame(f)};requestAnimationFrame(f)}
-const MEDIA=new Set(['DEMO','ONE PAGE','SLIDES','SCREENS','CHARACTER','WIREFRAME','AS-IS · TO-BE','출시 화면','LIVE','MyPath 기획','MyPath','NOWZ 나우즈 기획','NOWZ','홈 화면 개편','HOME REDESIGN','치타 기획','CHEETAH','홈페이지 디자인','WEBSITE']),FILEB=new Set(['자료','FILES','링크','LINK']);
+const MEDIA=new Set(['DEMO','ONE PAGE','SLIDES','SCREENS','CHARACTER','WIREFRAME','AS-IS · TO-BE','출시 화면','LIVE','기획 정리','PLAN (KO)','MyPath 기획','MyPath','NOWZ 나우즈 기획','NOWZ','홈 화면 개편','HOME REDESIGN','치타 기획','CHEETAH','홈페이지 디자인','WEBSITE']),FILEB=new Set(['자료','FILES','링크','LINK']);
 function ordered(bl){const r=b=>{const l=b[0],v=b[1];if(l==='RELATED')return 3;if(FILEB.has(l)||(typeof v==='string'&&v.indexOf('class="xlink')>-1))return 2;if(MEDIA.has(l))return 1;return 0};return bl.map((b,i)=>[r(b),i,b]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).map(x=>x[2])}
 function openItem(k,id,fromHash){const o=find(k,id);if(!o)return;
   if(!modal.classList.contains('open'))lastFocus=document.activeElement;
@@ -862,6 +865,14 @@ document.querySelectorAll('.lang a[href]').forEach(a=>a.addEventListener('click'
  addEventListener('keydown',e=>{if(!V.classList.contains('open'))return;if(e.key==='Escape'){e.stopImmediatePropagation();e.preventDefault();close()}else if(V.classList.contains('one')&&e.key==='ArrowLeft')show(gi-1);else if(V.classList.contains('one')&&e.key==='ArrowRight')show(gi+1)},true);
  let tx=null;B.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});B.addEventListener('touchend',e=>{if(tx==null||!V.classList.contains('many'))return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(gi+(d<0?1:-1));tx=null});
 }
+
+/* highlights → anchor to section */
+document.querySelectorAll('#glance [data-go]').forEach(el=>{const go=()=>{const v=el.dataset.go;
+  let t=v==='project:ab-ops'?[...document.querySelectorAll('#pAx .it')]:[...document.querySelectorAll(`main .it[data-open="${v}"]`)];
+  t=t.filter(x=>x.offsetParent);if(!t.length){const[k,i]=v.split(':');openItem(k,i);return}
+  const top=t[0].getBoundingClientRect().top+scrollY-(v==='project:ab-ops'?140:Math.max(120,innerHeight*.3));
+  scrollTo({top,behavior:'smooth'});t.forEach(x=>{x.classList.remove('flash');void x.offsetWidth;setTimeout(()=>x.classList.add('flash'),350)})};
+  el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 /* mobile menu */
 {const t=$('#top'),b=$('#mbtn'),IM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',IX='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';const set=o=>{t.classList.toggle('menu',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');b.innerHTML=o?IX:IM};
  b.onclick=()=>set(!t.classList.contains('menu'));t.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>set(false)));
