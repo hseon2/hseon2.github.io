@@ -673,8 +673,8 @@ const EDU=[
 
 const CERTS=[
  {id:'adobe-aa',f:1,wide:1,ic:'adobe',icl:'Aa',title:'Adobe Certified Expert',date:'2025.10',by:'Adobe Analytics Business Practitioner · Adobe',sub:'Adobe Analytics Business Practitioner',kv:[['LEVEL','Expert (incl. Professional)'],['ISSUER','Adobe'],['EARNED','2025.10.09'],['VALID','2 years (renewal planned)']],blocks:[['IN USE','Used for Samsung.com A/B test analysis and reporting, and for designing the A/B test E2E operations platform’s automated analysis on the Analytics API.']]},
- {id:'adsp',f:1,ic:'data',icl:'AD',title:'ADsP Data Analytics Semi-Professional',date:'2026.08',by:'Korea Data Agency',sub:'Data analysis planning · statistics basics',kv:[['ISSUER','Korea Data Agency'],['EARNED','2026.08.28'],['FIELD','Data']],blocks:[]},
- {id:'sqld',f:1,ic:'data',icl:'SQL',title:'SQLD SQL Developer',date:'2024.04',by:'Korea Data Agency',sub:'SQL and data modeling',kv:[['ISSUER','Korea Data Agency'],['EARNED','2024.04.05'],['REFRESHER','Completed 2026.06']],blocks:[]},
+ {id:'adsp',f:1,ic:'data',icl:'AD',title:'ADsP (Data Analytics Semi-Professional)',date:'2026.08',by:'Korea Data Agency',sub:'Data analysis planning · statistics basics',kv:[['ISSUER','Korea Data Agency'],['EARNED','2026.08.28'],['FIELD','Data']],blocks:[]},
+ {id:'sqld',f:1,ic:'data',icl:'SQL',title:'SQLD (SQL Developer)',date:'2024.04',by:'Korea Data Agency',sub:'SQL and data modeling',kv:[['ISSUER','Korea Data Agency'],['EARNED','2024.04.05'],['REFRESHER','Completed 2026.06']],blocks:[]},
  {id:'toeic-s',f:1,s2:1,ic:'lang',icl:'EN',title:'TOEIC Speaking IH (150)',date:'2023.11',by:'ETS',sub:'Intermediate High',kv:[['ISSUER','ETS'],['EARNED','2023.11.26'],['LEVEL','Intermediate High · 150']],blocks:[]},
  {id:'cos1',f:0,ic:'office',icl:'L1',title:'Computer Proficiency Level 1',date:'2022.08',by:'Korea Chamber of Commerce and Industry',sub:'',kv:[['ISSUER','Korea Chamber of Commerce and Industry'],['EARNED','2022.08.12'],['FIELD','Office']],blocks:[]},
 ];
@@ -807,7 +807,7 @@ $('#aclist').innerHTML=[...ACTS.map(a=>({k:'act',o:a,d:TD.act[a.id],date:a.date,
     L('project','ringle','Ringle AI Contest','2026','<span class="mk2" style="margin-left:6px;font-size:12px;color:var(--ink)">Top 14</span>'),
     L('award','flink','App Idea Contest','2023','<span class="mk2" style="margin-left:6px;font-size:12px;color:var(--ink)">Grand Prize</span>'),
     L('award','elect','Electroland Character Contest','2022','<span class="mk2 g" style="margin-left:6px;font-size:12px;color:var(--ink)">Top 6</span>'),L('award','adobe-class','Adobe Class Contest','2020','<span class="mk2 g" style="margin-left:6px;font-size:12px;color:var(--ink)">Honorable Mention</span>')]],
-  ['04','Certifications','#certs',CERTS.length+'',[...CERTS].sort((a,b)=>TD.cert[b.id].localeCompare(TD.cert[a.id])).map(c=>L('cert',c.id,c.title.replace(' Business Practitioner',' BP').replace(' Data Analytics Semi-Professional','').replace(' SQL Developer',''),TD.cert[c.id].slice(0,4)))],
+  ['04','Certifications','#certs',CERTS.length+'',[...CERTS].sort((a,b)=>TD.cert[b.id].localeCompare(TD.cert[a.id])).map(c=>L('cert',c.id,c.title.replace(' Business Practitioner',' BP'),TD.cert[c.id].slice(0,4)))],
   ['05','Education','#education','B.A.',['<li><b>Seoul National University</b><span>2024</span></li>']],
   ['06','Activities','#activities',(ACTS.length+2)+'',[...ACTS].sort((a,b)=>TD.act[b.id].localeCompare(TD.act[a.id])).slice(0,5).map(a=>L('act',a.id,a.title,TD.act[a.id].slice(0,4))).concat([`<li class="sub"><a href="#activities">+ See all, including courses</a></li>`])]
  ];

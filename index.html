@@ -673,8 +673,8 @@ const EDU=[
 
 const CERTS=[
  {id:'adobe-aa',f:1,wide:1,ic:'adobe',icl:'Aa',title:'Adobe Certified Expert',date:'2025.10',by:'Adobe Analytics Business Practitioner · Adobe',sub:'Adobe Analytics Business Practitioner',kv:[['등급','Expert (Professional 포함)'],['발급','Adobe'],['취득','2025.10.09'],['유효','2년 (갱신 예정)']],blocks:[['활용','Samsung.com A/B 테스트 성과 분석·리포팅과 A/B 테스트 E2E 운영 플랫폼의 Analytics API 기반 자동 분석 로직 설계에 활용하고 있습니다.']]},
- {id:'adsp',f:1,ic:'data',icl:'AD',title:'ADsP 데이터분석 준전문가',date:'2026.08',by:'한국데이터산업진흥원',sub:'데이터 분석 기획 · 통계 분석 기초',kv:[['발급','한국데이터산업진흥원'],['취득','2026.08.28'],['분야','Data']],blocks:[]},
- {id:'sqld',f:1,ic:'data',icl:'SQL',title:'SQLD SQL 개발자',date:'2024.04',by:'한국데이터산업진흥원',sub:'SQL 활용 및 데이터 모델링',kv:[['발급','한국데이터산업진흥원'],['취득','2024.04.05'],['보수교육','2026.06 수료']],blocks:[]},
+ {id:'adsp',f:1,ic:'data',icl:'AD',title:'ADsP (데이터분석 준전문가)',date:'2026.08',by:'한국데이터산업진흥원',sub:'데이터 분석 기획 · 통계 분석 기초',kv:[['발급','한국데이터산업진흥원'],['취득','2026.08.28'],['분야','Data']],blocks:[]},
+ {id:'sqld',f:1,ic:'data',icl:'SQL',title:'SQLD (SQL 개발자)',date:'2024.04',by:'한국데이터산업진흥원',sub:'SQL 활용 및 데이터 모델링',kv:[['발급','한국데이터산업진흥원'],['취득','2024.04.05'],['보수교육','2026.06 수료']],blocks:[]},
  {id:'toeic-s',f:1,s2:1,ic:'lang',icl:'EN',title:'TOEIC Speaking IH (150)',date:'2023.11',by:'ETS',sub:'Intermediate High',kv:[['발급','ETS'],['취득','2023.11.26'],['등급','Intermediate High · 150']],blocks:[]},
  {id:'cos1',f:0,ic:'office',icl:'1급',title:'컴퓨터활용능력 1급',date:'2022.08',by:'대한상공회의소',sub:'',kv:[['발급','대한상공회의소'],['취득','2022.08.12'],['분야','Office']],blocks:[]},
 ];
@@ -807,7 +807,7 @@ $('#aclist').innerHTML=[...ACTS.map(a=>({k:'act',o:a,d:TD.act[a.id],date:a.date,
     L('project','ringle','제5회 Ringle 서비스 기획 공모전','2026','<span class="mk2" style="margin-left:6px;font-size:12px;color:var(--ink)">Top 14</span>'),
     L('award','flink','모바일 앱 아이디어 공모전','2023','<span class="mk2" style="margin-left:6px;font-size:12px;color:var(--ink)">대상</span>'),
     L('award','elect','전자랜드 캐릭터 공모전','2022','<span class="mk2 g" style="margin-left:6px;font-size:12px;color:var(--ink)">Top 6</span>'),L('award','adobe-class','이것이 Adobe 클라쓰','2020','<span class="mk2 g" style="margin-left:6px;font-size:12px;color:var(--ink)">장려상</span>')]],
-  ['04','Certifications','#certs',CERTS.length+'개',[...CERTS].sort((a,b)=>TD.cert[b.id].localeCompare(TD.cert[a.id])).map(c=>L('cert',c.id,c.title.replace(' Business Practitioner',' BP').replace(' 데이터분석 준전문가','').replace(' SQL 개발자',''),TD.cert[c.id].slice(0,4)))],
+  ['04','Certifications','#certs',CERTS.length+'개',[...CERTS].sort((a,b)=>TD.cert[b.id].localeCompare(TD.cert[a.id])).map(c=>L('cert',c.id,c.title.replace(' Business Practitioner',' BP'),TD.cert[c.id].slice(0,4)))],
   ['05','Education','#education','학사',['<li><b>서울대학교 교육학 · 정보문화학</b><span>2024</span></li>']],
   ['06','Activities','#activities',(ACTS.length+2)+'건',[...ACTS].sort((a,b)=>TD.act[b.id].localeCompare(TD.act[a.id])).slice(0,5).map(a=>L('act',a.id,a.title,TD.act[a.id].slice(0,4))).concat([`<li class="sub"><a href="#activities">+ 교육 수료 포함 전체 보기</a></li>`])]
  ];
