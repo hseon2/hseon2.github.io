@@ -508,6 +508,7 @@ body.split .tg li{flex:none}
 @media(hover:hover) and (pointer:fine) and (min-width:900px){.hero .bio,.hero .roles span{background:radial-gradient(200px circle at var(--lx,-999px) var(--ly,-999px),#fff 0,#fff 30%,#fff0 100%),var(--soft)!important}}
 #elist .sp,#aclist .sp{display:none}
 .ds{text-wrap:pretty}
+.prj-i .pth{flex:none;width:44px;height:44px;border-radius:10px;overflow:hidden;background:var(--soft);display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line)}.prj-i .pth img{width:100%;height:100%;object-fit:cover;object-position:top}.prj-i .pth svg{width:20px;height:20px;fill:none;stroke:var(--ink2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -712,9 +713,9 @@ const ABOUT=[{id:'about',title:'About & Core Strengths',sub:'I observe, form hyp
 
 const CAREERS=[
  {id:'cheil',f:1,date:'2024.07 — Present',title:'Cheil Worldwide',role:'Samsung.com Analytics UX (AUX)',tag:'NOW',tagc:'now',start:30,len:29,color:'var(--pink)',fg:'#fff',
-  sub:'Running UX A/B tests and personalization for Samsung.com worldwide, and building AI tools for work efficiency',
+  sub:'Planning, running and analyzing A/B tests and personalization for Samsung.com worldwide, and building AI tools for work efficiency',
   kv:[['TEAM','Samsung.com Analytics UX'],['PERIOD','2024.07.15 — present'],['TOOLS','Adobe Target · Adobe Analytics · Contentsquare · JIRA · Confluence · Tableau']],
-  blocks:[['WHAT I DO',{list:['<b>A/B test & personalization planning</b> — identify UX/UI pain points and user groups on Samsung.com, form hypotheses, and design test scenarios, KPIs and guardrail metrics','<b>A/B test operation</b> — run A/B tests and personalization (PZN) in Adobe Target, including QA','<b>Analysis & reporting</b> — analyze key KPIs and guardrail metrics in Adobe Analytics and report results; behavior and heatmap analysis in Contentsquare','<b>A/B test governance</b> — monitored 100% compliance with naming rules; presented at the division Tableau session (2025.05)','<b>Global collaboration</b> — communicate with the client, HQ and global subsidiaries in JIRA and Confluence; ran Adobe Target governance onboarding sessions in English']}],
+  blocks:[['WHAT I DO',{list:['<b>A/B test & personalization planning</b> — identify UX/UI pain points and user groups on Samsung.com, form hypotheses, and design test scenarios, KPIs and guardrail metrics','<b>A/B test operation</b> — run A/B tests and personalization (PZN) in Adobe Target, including QA','<b>Analysis & reporting</b> — analyze key KPIs and guardrail metrics in Adobe Analytics and report results; behavior and heatmap analysis in Contentsquare','<b>A/B test governance</b> — review, status tracking and weekly reporting of subsidiaries’ A/B tests; 100% naming-rule compliance; ran Adobe Target governance onboarding sessions in English for subsidiaries; presented at the division Tableau session (2025.05)','<b>Global collaboration</b> — communicate with the client, HQ and global subsidiaries in JIRA and Confluence']}],
    ['PROJECTS',{projects:[['ab-ops','Unified the 8 stages from request to report and automated repetitive analysis','2025—2026'],['ab-governance','Automated review and monitoring of subsidiaries’ tests by linking JIRA × Adobe Target','2026'],['ax-infra','Runs our AX tools securely with an in-house server, local LLM and auto-deploy','2026'],['governance-dashboard','A governance Tableau dashboard linking JIRA × Adobe Target data','2025']]}],
    ['LIFECYCLE',{steps:['Test Idea','Hypothesis · KPI','Target Operation','Analytics','Report']}]
    ]},
@@ -845,6 +846,9 @@ const BRIEF={
  sling:['Premium study content for ORZO','Led communication with developers'],
  dreambase:['Metaverse career education content','Supported career mentoring']};
 const SUBP={cheil:['ab-ops','ab-governance','ax-infra','governance-dashboard'],linkareer:['linkareer-recruit-home','linkareer-mentor'],q:['Student management & operations platform'],sling:['“Light Mock Exam” series','“Study Tips from ORZO”'],likelion12:['Club website planning & design'],likelion11:['Cheetah service planning']};
+const PTH={'ab-ops':'img/ab-ops/overview.jpg','linkareer-recruit-home':'img/linkareer/live-pc.jpg','가벼운 모의고사':'img/ggame/hero.jpg','ORZO':'img/orzo/after.jpg','Light Mock':'img/ggame/hero.jpg'},
+ PIC={'ab-governance':'<path d="M7 7h4v4H7zM13 13h4v4h-4zM11 9h2a2 2 0 0 1 2 2v2"/>','ax-infra':'<rect x="5" y="5" width="14" height="6" rx="1.5"/><rect x="5" y="13" width="14" height="6" rx="1.5"/><path d="M8 8h.01M8 16h.01"/>','governance-dashboard':'<path d="M5 19V9M10 19V5M15 19v-7M20 19H4"/>','linkareer-mentor':'<path d="M5 6h14v9H9l-4 3z"/><path d="M9 10h6"/>'},
+ pth=(id,tt)=>{const k=PTH[id]||Object.entries(PTH).find(([k])=>tt.includes(k))?.[1];return k?`<span class="pth"><img src="${k}" alt="" loading="lazy"></span>`:`<span class="pth ic"><svg viewBox="0 0 24 24" aria-hidden="true">${PIC[id]||'<path d="M6 6h12v12H6z"/>'}</svg></span>`};
 const subp=(id,k='career')=>{const a=SUBP[id];if(!a)return'';return '<div class="sp"><b>Projects</b><ul>'+a.map(x=>{const p=pr(x);return `<li class="go" data-open="${p?'project:'+x:k+':'+id}" role="button" tabindex="0"><span class="t">${p?p.title:x}</span><i>→</i></li>`}).join('')+'</ul></div>'};
 {const EH=CAREERS.map(c=>[c.id,(c=>{const b=BRIEF[c.id]||[];
   const dd=c.date.split(/\s*—\s*/);const h=it('career',c.id,dd.length>1?`${dd[0]}<br><small>~ ${dd[1]}</small>`:c.date,`<div class="tt">${c.title}${c.tag==='NOW'?'<em>Now</em>':''}</div><div class="rl">${c.role}</div><ul>${b.map(x=>`<li>${x.replace(/\s*<i>.*?<\/i>/,'')}</li>`).join('')}</ul>${subp(c.id)}`);return c.tag==='NOW'?h.replace('class="it"','class="it now"'):h})(c)]);
@@ -899,7 +903,7 @@ const CAT={project:'Project',career:'Experience',edu:'Education',cert:'Certifica
 function block([k,v]){let h='<h4>'+k+'</h4>';
   if(typeof v==='string')h+='<p>'+v+'</p>';
   else if(v.list)h+='<ul>'+v.list.map(x=>Array.isArray(x)?'<li>'+x[0]+'<div class="rel">'+x[1].map(id=>{const p=pr(id);return p?`<span data-open="project:${id}" role="button" tabindex="0">${p.title}<i>→</i></span>`:''}).join('')+'</div></li>':'<li>'+x+'</li>').join('')+'</ul>';
-  else if(v.projects)h+='<div class="prj">'+v.projects.map(([id,d,per,t])=>{const p=id&&pr(id);const tt=t||(p&&p.title)||'';return `<div class="prj-i${p?' go':''}"${p?` data-open="project:${id}" role="button" tabindex="0"`:''}><div><b>${tt}</b>${per?`<small>${per}</small>`:''}<span>${d}</span></div>${p?'<i>→</i>':''}</div>`}).join('')+'</div>';
+  else if(v.projects)h+='<div class="prj">'+v.projects.map(([id,d,per,t])=>{const p=id&&pr(id);const tt=t||(p&&p.title)||'';return `<div class="prj-i${p?' go':''}"${p?` data-open="project:${id}" role="button" tabindex="0"`:''}>${pth(id,tt)}<div><b>${tt}</b>${per?`<small>${per}</small>`:''}<span>${d}</span></div>${p?'<i>→</i>':''}</div>`}).join('')+'</div>';
   else if(v.steps)h+='<div class="steps">'+v.steps.map(x=>'<span>'+x+'</span>').join('')+'</div>';
   else if(v.links)h+='<div class="steps">'+v.links.map(id=>{const p=pr(id);return p?`<span class="link" data-open="project:${id}">${p.title} →</span>`:''}).join('')+'</div>';
   return h}
