@@ -98,15 +98,18 @@ section.s{padding:56px 0 0}
 .it .res b{font-weight:600;background:linear-gradient(transparent 56%,var(--y) 56%)}
 .it .ar{color:var(--line);font-size:14px;transition:transform .2s,color .2s;padding-top:3px;color:#c4c5ca}
 /* experience timeline: rail between date and text (desktop), left rail (mobile) */
-#elist .it{position:relative;border:0;padding:14px 0 24px;column-gap:56px}
-#elist .it:after{content:"";position:absolute;left:154px;top:20px;width:11px;height:11px;box-sizing:border-box;border-radius:50%;background:#fff;border:2px solid #c4c5ca;z-index:1}
-#elist .it:before{content:"";position:absolute;left:159px;top:26px;bottom:-26px;width:1px;background:var(--line)}
+#elist .it{position:relative;border:0;padding:14px 0 24px;column-gap:44px;grid-template-columns:76px minmax(0,1fr) 16px}
+#elist .d small{font-size:inherit;color:#a3a5ab}
+#elist .it:after{content:"";position:absolute;left:92px;top:20px;width:11px;height:11px;box-sizing:border-box;border-radius:50%;background:#fff;border:2px solid #c4c5ca;z-index:1}
+#elist .it:before{content:"";position:absolute;left:97px;top:26px;bottom:-26px;width:1px;background:var(--line)}
 #elist .it:last-child:before{display:none}
 #elist .it.now:after{background:var(--ink);border-color:var(--ink);box-shadow:0 0 0 4px var(--y)}
 #elist .it:hover:after{border-color:var(--ink)}
 @media(max-width:640px){
   #elist{padding-left:28px}
-  #elist .it{column-gap:12px}
+  #elist .it{column-gap:12px;grid-template-columns:minmax(0,1fr) 14px}
+  #elist .d br{display:none}
+  #elist .d small{margin-left:4px}
   #elist .it:after{left:-28px}
   #elist .it:before{left:-23px}
 }
@@ -705,7 +708,7 @@ const BRIEF={
  sling:['Premium study content for ORZO','Launched the “Light Mock Exam” series'],
  dreambase:['Metaverse career education content','Supported career mentoring']};
 $('#elist').innerHTML=CAREERS.map(c=>{const b=BRIEF[c.id]||[];
-  const h=it('career',c.id,c.date,`<div class="tt">${c.title}${c.tag==='NOW'?'<em>Now</em>':''}</div><div class="rl">${c.role}</div><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul>`);return c.tag==='NOW'?h.replace('class="it"','class="it now"'):h}).join('');
+  const dd=c.date.split(/\s*—\s*/);const h=it('career',c.id,dd.length>1?`${dd[0]}<br><small>~ ${dd[1]}</small>`:c.date,`<div class="tt">${c.title}${c.tag==='NOW'?'<em>Now</em>':''}</div><div class="rl">${c.role}</div><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul>`);return c.tag==='NOW'?h.replace('class="it"','class="it now"'):h}).join('');
 /* contests & awards */
 /* fold older records (before 2023) behind a toggle */
 const FOLD=(recent,old)=>recent.join('')+(old.length?`<div class="old" hidden>${old.join('')}</div><button type="button" class="more" aria-expanded="false" data-n="${old.length}">Show ${old.length} earlier records</button>`:'');
