@@ -214,6 +214,7 @@ footer a:hover{color:var(--ink)}
 .steps span{font-size:13px;padding:5px 12px;border-radius:30px;background:var(--soft);color:var(--ink2)}
 .steps span.link{cursor:pointer;background:#f7ffc2;color:var(--ink);font-weight:600}
 .steps span.link:hover{background:var(--y)}
+.rel{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.rel span{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;line-height:1.3;padding:5px 10px;border-radius:8px;background:#f7ffc2;color:var(--ink);font-weight:600;cursor:pointer}.rel span:hover{background:var(--y)}.rel i{font-style:normal;color:var(--muted)}
 .sheet-nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}
 .sheet-nav button{font-size:15px;font-weight:600;line-height:1.4}
 .sheet-nav button:hover{color:var(--p)}
@@ -626,15 +627,15 @@ const CAREERS=[
   sub:'Running UX A/B tests and personalization for Samsung.com worldwide, and building AI tools for work efficiency',
   kv:[['TEAM','Samsung.com Analytics UX'],['PERIOD','2024.07.15 — present'],['TOOLS','Adobe Target · Adobe Analytics · Contentsquare · Jira · Confluence · Tableau']],
   impact:[['2×2 days → 1×<1 day','Planning & analysis platform · analysis & report per test'],['Top 10 / 93','Internal AX contest finalist'],['100%','A/B test governance compliance']],
-  blocks:[['WHAT I DO',{list:['<b>A/B test & personalization planning</b> — identify UX/UI pain points and user groups on Samsung.com, form hypotheses, and design test scenarios, KPIs and guardrail metrics','<b>A/B test operation</b> — run A/B tests and personalization (PZN) in Adobe Target, including QA','<b>Analysis & reporting</b> — analyze key KPIs and guardrail metrics in Adobe Analytics and report results; behavior and heatmap analysis in Contentsquare','<b>A/B test governance</b> — monitored 100% compliance with naming rules using a Tableau dashboard linking JIRA × Adobe Target data; presented at the division Tableau session (2025.05)','<b>Global collaboration</b> — communicate with the client, HQ and global subsidiaries in JIRA and Confluence; ran Adobe Target governance onboarding sessions in English','<b>AI work efficiency</b> — planned and built an HQ A/B test planning & analysis platform, a global governance platform and S.COM QA Toolkit, run on in-house servers with a local LLM PoC for security']}],
-   ['LIFECYCLE',{steps:['Test Idea','Hypothesis · KPI','Target Operation','Analytics','Report']}],
-   ['RELATED',{links:['ab-governance','ab-ops']}]]},
+  blocks:[['WHAT I DO',{list:['<b>A/B test & personalization planning</b> — identify UX/UI pain points and user groups on Samsung.com, form hypotheses, and design test scenarios, KPIs and guardrail metrics','<b>A/B test operation</b> — run A/B tests and personalization (PZN) in Adobe Target, including QA','<b>Analysis & reporting</b> — analyze key KPIs and guardrail metrics in Adobe Analytics and report results; behavior and heatmap analysis in Contentsquare',['<b>A/B test governance</b> — monitored 100% compliance with naming rules using a Tableau dashboard linking JIRA × Adobe Target data; presented at the division Tableau session (2025.05)',['governance-dashboard']],'<b>Global collaboration</b> — communicate with the client, HQ and global subsidiaries in JIRA and Confluence; ran Adobe Target governance onboarding sessions in English',['<b>AI work efficiency</b> — planned and built an HQ A/B test planning & analysis platform, a global governance platform and S.COM QA Toolkit, run on in-house servers with a local LLM PoC for security',['ab-ops','ab-governance','qa-toolkit']]]}],
+   ['LIFECYCLE',{steps:['Test Idea','Hypothesis · KPI','Target Operation','Analytics','Report']}]
+   ]},
  {id:'linkareer',f:1,date:'2024.01 — 2024.06',title:'Linkareer',role:'Planning Team · Intern → Team Member',tag:'PLATFORM',start:24,len:6,color:'var(--yellow)',
   sub:'Service planning for Linkareer (app/web), a career platform for university students',
   kv:[['TEAM','Planning Team'],['PERIOD','Intern 2024.01.30 — 04.29 · Team member 04.30 — 06.25'],['COLLAB','Development · design · QA · marketing']],
-  blocks:[['WHAT I DID',{list:['<b>Mentor board improvement</b> — defined the new-mentor onboarding problem from CMS data and policies; improved profile and answer UX','<b>New grad & intern home</b> — owned it end to end, from the 25+ user problem and research to PC, mobile and CMS storyboards','Improved service menu UX/UI; managed schedules and issues for new features','Led cross-team collaboration through daily scrums (Slack)']}],
-   ['RESULT','Finished the mentor board improvements as an intern, then joined as a team member and planned the hiring home, completing storyboards PC v1.1.1 · MO v1.1.0 · CMS v0.2.'],
-   ['RELATED',{links:['linkareer-recruit-home','linkareer-mentor']}]]},
+  blocks:[['WHAT I DID',{list:[['<b>Mentor board improvement</b> — defined the new-mentor onboarding problem from CMS data and policies; improved profile and answer UX',['linkareer-mentor']],['<b>New grad & intern home</b> — owned it end to end, from the 25+ user problem and research to PC, mobile and CMS storyboards',['linkareer-recruit-home']],'Improved service menu UX/UI; managed schedules and issues for new features','Led cross-team collaboration through daily scrums (Slack)']}],
+   ['RESULT','Finished the mentor board improvements as an intern, then joined as a team member and planned the hiring home, completing storyboards PC v1.1.1 · MO v1.1.0 · CMS v0.2.']
+   ]},
  {id:'q',f:0,date:'2023.03 — 2023.09',title:'Jiwon Center Q',role:'Online Business Team · Service Planning',tag:'WEB',start:14,len:7,color:'var(--ink)',fg:'var(--yellow)',
   sub:'Planned a student management web service for a youth education center',
   kv:[['TEAM','Online Business Team (part-time)'],['PERIOD','2023.03.02 — 2023.09.20'],['OUTPUT','Flowcharts · IA · storyboards']],
@@ -804,7 +805,7 @@ SPLIT.addEventListener&&SPLIT.addEventListener('change',()=>{if(!modal.classList
 const CAT={project:'Project',career:'Experience',edu:'Education',cert:'Certification',award:'Award',act:'Activity',about:'About'};
 function block([k,v]){let h='<h4>'+k+'</h4>';
   if(typeof v==='string')h+='<p>'+v+'</p>';
-  else if(v.list)h+='<ul>'+v.list.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+  else if(v.list)h+='<ul>'+v.list.map(x=>Array.isArray(x)?'<li>'+x[0]+'<div class="rel">'+x[1].map(id=>{const p=pr(id);return p?`<span data-open="project:${id}" role="button" tabindex="0">${p.title}<i>→</i></span>`:''}).join('')+'</div></li>':'<li>'+x+'</li>').join('')+'</ul>';
   else if(v.steps)h+='<div class="steps">'+v.steps.map(x=>'<span>'+x+'</span>').join('')+'</div>';
   else if(v.links)h+='<div class="steps">'+v.links.map(id=>{const p=pr(id);return p?`<span class="link" data-open="project:${id}">${p.title} →</span>`:''}).join('')+'</div>';
   return h}
