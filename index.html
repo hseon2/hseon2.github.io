@@ -164,13 +164,13 @@ footer a:hover{color:var(--ink)}
 .modal.open .sheet{transform:none}
 /* split view: wide screens push content left */
 @media(min-width:1100px){
-  :root{--sw:clamp(560px,56vw,980px)}
+  :root{--sw:clamp(520px,50vw,860px)}
   body{transition:padding-right .45s cubic-bezier(.2,.8,.2,1)}
   .col{transition:width .45s cubic-bezier(.2,.8,.2,1)}
   body.split{padding-right:var(--sw)}
-  body.split .col{width:min(520px,calc(100% - 96px));margin:0 auto}
+  body.split .col{width:min(600px,calc(100% - 96px));margin:0 auto}
   body.split .glance{grid-template-columns:repeat(2,minmax(0,1fr))}
-  body.split:not(.full) .sheet-hero,body.split:not(.full) .sheet-body{max-width:720px;margin-left:auto;margin-right:auto}
+  body.split:not(.full) .sheet-hero,body.split:not(.full) .sheet-body{max-width:680px;margin-left:auto;margin-right:auto}
   .modal{left:auto;width:var(--sw);background:none;pointer-events:none}
   .modal.open{pointer-events:auto}
   .sheet{width:100%;box-shadow:-18px 0 44px -26px #00000038;border-left:1px solid var(--line);transform:translateX(100%)}
@@ -335,6 +335,10 @@ a.cpy.done{border-color:var(--ink);color:var(--ink)}
 .vgrid figure{margin:0}
 .vgrid figure.wide{grid-column:1/-1}
 .sheet p.note{margin:8px 0 0;font-size:12px;color:var(--muted)}
+.dev-t{display:flex;gap:6px;margin-bottom:10px}.dev-t span,.dev-t button{font:inherit;font-size:12px;font-weight:600;padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}.dev-t .on{background:var(--ink,#111);border-color:var(--ink,#111);color:#fff}
+.dev-f{max-height:min(560px,70vh);overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:12px;background:#fafafa}
+.dev-f.mo{max-width:300px;margin:0 auto;border-radius:22px}.dev-f[hidden]{display:none}
+.dev-f a{display:block}.dev-f img{display:block;width:100%;height:auto}
 .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .sgrid a{display:block;color:var(--muted);font-size:12px}
 .sgrid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);border-radius:10px;margin-bottom:5px}
@@ -556,7 +560,7 @@ const PROJECTS = [
       kv:[['ROLE','문제 정의 · 리서치 · 화면 기획 · 화면설계서 작성'],['PERIOD','2024.04 — 2024.06'],['OUTPUT','PC v1.1.1 · MO v1.1.0 · CMS v0.2 화면설계서']],
       impact:[['25세+','유입 정체 타깃 재정의'],['6명','타깃 사용자 인터뷰'],['3종','PC · MO · CMS 설계서 완성']],
       blocks:[
-        ['출시 화면','<div class="sgrid"><a href="img/linkareer/live-top.jpg" target="_blank" rel="noopener"><img src="img/linkareer/live-top.jpg" alt="상단 · USP 문구 + 실시간 인기 큐레이션" loading="lazy"><span>상단 · USP 문구 + 실시간 인기 큐레이션</span></a><a href="img/linkareer/live-mid.jpg" target="_blank" rel="noopener"><img src="img/linkareer/live-mid.jpg" alt="합격 콘텐츠 · 기업별 합격 가이드" loading="lazy"><span>합격 콘텐츠 · 기업별 합격 가이드</span></a><a href="img/linkareer/live-qa.jpg" target="_blank" rel="noopener"><img src="img/linkareer/live-qa.jpg" alt="현직자 Q&A" loading="lazy"><span>현직자 Q&A</span></a></div><p class="note">실제 출시된 신입/인턴 홈 화면이에요. 계정 정보는 흐리게 처리했어요.</p>'],['AS-IS · TO-BE','<div class="sgrid"><a href="img/linkareer/asis.jpg" target="_blank" rel="noopener"><img src="img/linkareer/asis.jpg" alt="AS-IS · 기존 홈 화면 GNB" loading="lazy"><span>AS-IS · 기존 홈 화면 GNB</span></a><a href="img/linkareer/tobe.jpg" target="_blank" rel="noopener"><img src="img/linkareer/tobe.jpg" alt="TO-BE · 신입/인턴 중심 GNB 개편" loading="lazy"><span>TO-BE · 신입/인턴 중심 GNB 개편</span></a><a href="img/linkareer/tobe2.jpg" target="_blank" rel="noopener"><img src="img/linkareer/tobe2.jpg" alt="TO-BE · 상세 화면 GNB 하위 탭" loading="lazy"><span>TO-BE · 상세 화면 GNB 하위 탭</span></a></div><p class="note">화면설계서 일부예요. 계정 정보는 흐리게 처리했어요.</p>'],
+        ['출시 화면','<div class="dev"><div class="dev-t"><span class="on">PC</span></div><div class="dev-f pc"><a href="img/linkareer/live-pc.jpg" target="_blank" rel="noopener"><img src="img/linkareer/live-pc.jpg" alt="신입/인턴 홈 · PC" loading="lazy"></a></div></div><p class="note">실제 출시된 신입/인턴 홈 화면이에요. 계정 정보는 흐리게 처리했어요. 스크롤해서 볼 수 있어요.</p>'],
         ['PROBLEM','‘채용’ 키워드 검색 시 공고가 상위 노출되지 않고, <b>25세 이상 사용자가 유입되지 않는</b> 문제가 있었습니다. 대학생 커리어 관리에서 구직자 커리어 플랫폼으로 확장하려면 25세 이상 유저의 재방문을 만드는 것이 우선이라고 판단했습니다.'],
         ['RESEARCH',{list:['<b>데스크 리서치</b> — 구글 트렌드 분석 결과 경쟁사 유저는 ‘채용’을, 링커리어 유저는 ‘자소서’를 검색 → 합격 자소서를 USP로 가져가되 ‘채용 플랫폼’ 인식 강화 필요','<b>트렌드 리포트</b> — 채용 플랫폼 선택 이유 중 ‘공고의 양’, 60%가 직무를 먼저 정하고 회사 탐색','<b>사용자 인터뷰 (6명)</b> — 공고는 채용 달력 중심으로 가볍게 탐색, 링커리어는 중견·중소 공고와 자소서 콘텐츠 목적으로 사용, 핵심 니즈는 “놓치지 않는 것”','<b>경쟁사 분석</b> — 자소설닷컴·사람인·캐치·독취사의 홈 구성과 USP 비교']}],
         ['ITERATION','1차안은 GNB 개편과 USP·직무 큐레이션 중심이었고, 대표 피드백을 반영해 <b>“자소설·캐치의 약점인 콘텐츠”</b>를 전면에 내세우는 콘텐츠 중심 구조로 재기획했습니다. 시기별(공채 전 → 서류 → 인적성 → 면접) 필요 콘텐츠를 정리해 BEST 취업 자료, 기업별 합격 자료, 단계별 합격 가이드, 멘토 답변·채팅방, 큐레이션 공고 섹션으로 구성했습니다.'],
@@ -657,7 +661,7 @@ const AWARDS=[
 ];
 
 const ACTS=[
- {id:'likelion12',date:'2023.12 — 2024.11',title:'멋쟁이사자처럼 12기 운영진',type:'Leadership',sub:'서울대학교 웹프로그래밍 동아리',blocks:[['활동','동아리 홍보 웹사이트 기획 및 UX/UI 디자인, 기획/디자인 세미나 제작 및 진행'],['홈페이지 디자인','<div class="sgrid"><a href="img/snulion/home-top.jpg" target="_blank" rel="noopener"><img src="img/snulion/home-top.jpg" alt="메인 · About" loading="lazy"><span>메인 · About</span></a><a href="img/snulion/home-projects.jpg" target="_blank" rel="noopener"><img src="img/snulion/home-projects.jpg" alt="프로젝트 · 리뷰" loading="lazy"><span>프로젝트 · 리뷰</span></a><a href="img/snulion/home-recruit.jpg" target="_blank" rel="noopener"><img src="img/snulion/home-recruit.jpg" alt="리크루팅 일정 · 지원 CTA" loading="lazy"><span>리크루팅 일정 · 지원 CTA</span></a></div>']]},
+ {id:'likelion12',date:'2023.12 — 2024.11',title:'멋쟁이사자처럼 12기 운영진',type:'Leadership',sub:'서울대학교 웹프로그래밍 동아리',blocks:[['활동','동아리 홍보 웹사이트 기획 및 UX/UI 디자인, 기획/디자인 세미나 제작 및 진행']]},
  {id:'likelion11',date:'2023.03 — 2023.12',title:'멋쟁이사자처럼 11기',type:'Build',sub:'서울대학교 웹프로그래밍 동아리',blocks:[['활동','React.js·Django 세미나 수료, 대학생 일정관리 웹앱 ‘치타’ 기획 및 프론트엔드 개발 참여'],['치타 기획','<div class="sgrid"><a href="img/cheetah/problem.jpg" target="_blank" rel="noopener"><img src="img/cheetah/problem.jpg" alt="문제 정의 · 서비스 방향성" loading="lazy"><span>문제 정의 · 서비스 방향성</span></a><a href="img/cheetah/today.jpg" target="_blank" rel="noopener"><img src="img/cheetah/today.jpg" alt="투데이 · 목표 탭" loading="lazy"><span>투데이 · 목표 탭</span></a><a href="img/cheetah/calendar.jpg" target="_blank" rel="noopener"><img src="img/cheetah/calendar.jpg" alt="캘린더 탭 · 자동 분배" loading="lazy"><span>캘린더 탭 · 자동 분배</span></a></div>']]},
  {id:'codeit',date:'2021.03 — 2021.09',title:'코드잇 × BruteForce 서포터즈 2기',type:'Content',sub:'코딩 교육 서포터즈',blocks:[['활동','Python 스터디 참여, 코딩 학습 콘텐츠 기획 및 제작']]},
  {id:'wecand',date:'2021.05 — 2021.12',title:'WECAND 멘토 1기',type:'Mentoring',sub:'상담 멘토 · 라이브 멘토',blocks:[['활동','청소년 대상 온라인 진로·진학 상담 멘토링(2021.05~09), 라이브 멘토링 기획 및 방송 진행(2021.08~12)']]},
@@ -844,8 +848,8 @@ document.querySelectorAll('.lang a[href]').forEach(a=>a.addEventListener('click'
   if(DOCS[h]){e.preventDefault();const[k,n,t,en]=DOCS[h];open('doc',t);N.textContent=n+'p';F.style.display=EMB?'none':'';F.href=h;
     B.innerHTML=(en?`<img class="pg" src="${en}" alt="English summary">`:'')+Array.from({length:n},(_,i)=>`<img class="pg" src="docs/${k}/p${String(i+1).padStart(2,'0')}.jpg" alt="${t} ${i+1}" loading="${i<2?'eager':'lazy'}">`).join('');return}
   if(h==='ax/index.html'){e.preventDefault();open('deck',a.textContent.replace(' ↗',''));N.textContent='';F.style.display='none';B.innerHTML='<iframe src="ax/index.html" title="발표 자료"></iframe>';return}
-  const grid=a.closest('.sgrid,.igrid,.poster');
-  if(grid){e.preventDefault();const box=a.closest('.sheet')||document;const links=[...(grid.classList.contains('poster')?[a]:grid.querySelectorAll('a'))];
+  const grid=a.closest('.sgrid,.igrid,.poster,.dev');
+  if(grid){e.preventDefault();const box=a.closest('.sheet')||document;const links=[...(grid.classList.contains('poster')||grid.classList.contains('dev')?[a]:grid.querySelectorAll('a'))];
     G=links.map(x=>({src:x.getAttribute('href'),cap:(x.querySelector('span')||{}).textContent||x.querySelector('img').alt}));
     open('one'+(G.length>1?' many':''),(box.querySelector&&box.querySelector('#mTitle')||{}).textContent||'');F.style.display='none';show(links.indexOf(a))}
  });

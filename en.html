@@ -164,13 +164,13 @@ footer a:hover{color:var(--ink)}
 .modal.open .sheet{transform:none}
 /* split view: wide screens push content left */
 @media(min-width:1100px){
-  :root{--sw:clamp(560px,56vw,980px)}
+  :root{--sw:clamp(520px,50vw,860px)}
   body{transition:padding-right .45s cubic-bezier(.2,.8,.2,1)}
   .col{transition:width .45s cubic-bezier(.2,.8,.2,1)}
   body.split{padding-right:var(--sw)}
-  body.split .col{width:min(520px,calc(100% - 96px));margin:0 auto}
+  body.split .col{width:min(600px,calc(100% - 96px));margin:0 auto}
   body.split .glance{grid-template-columns:repeat(2,minmax(0,1fr))}
-  body.split:not(.full) .sheet-hero,body.split:not(.full) .sheet-body{max-width:720px;margin-left:auto;margin-right:auto}
+  body.split:not(.full) .sheet-hero,body.split:not(.full) .sheet-body{max-width:680px;margin-left:auto;margin-right:auto}
   .modal{left:auto;width:var(--sw);background:none;pointer-events:none}
   .modal.open{pointer-events:auto}
   .sheet{width:100%;box-shadow:-18px 0 44px -26px #00000038;border-left:1px solid var(--line);transform:translateX(100%)}
@@ -335,6 +335,10 @@ a.cpy.done{border-color:var(--ink);color:var(--ink)}
 .vgrid figure{margin:0}
 .vgrid figure.wide{grid-column:1/-1}
 .sheet p.note{margin:8px 0 0;font-size:12px;color:var(--muted)}
+.dev-t{display:flex;gap:6px;margin-bottom:10px}.dev-t span,.dev-t button{font:inherit;font-size:12px;font-weight:600;padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}.dev-t .on{background:var(--ink,#111);border-color:var(--ink,#111);color:#fff}
+.dev-f{max-height:min(560px,70vh);overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:12px;background:#fafafa}
+.dev-f.mo{max-width:300px;margin:0 auto;border-radius:22px}.dev-f[hidden]{display:none}
+.dev-f a{display:block}.dev-f img{display:block;width:100%;height:auto}
 .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .sgrid a{display:block;color:var(--muted);font-size:12px}
 .sgrid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);border-radius:10px;margin-bottom:5px}
@@ -556,7 +560,7 @@ const PROJECTS = [
       kv:[['ROLE','Problem definition · research · screen planning · storyboards'],['PERIOD','2024.04 — 2024.06'],['OUTPUT','Storyboards: PC v1.1.1 · MO v1.1.0 · CMS v0.2']],
       impact:[['25+','Redefined the stalled target'],['6','Target user interviews'],['3 sets','PC · MO · CMS storyboards']],
       blocks:[
-        ['LIVE','<div class="sgrid"><a href="img/linkareer/live-top.jpg" target="_blank" rel="noopener"><img src="img/linkareer/live-top.jpg" alt="Top · USP copy + trending curation" loading="lazy"><span>Top · USP copy + trending curation</span></a><a href="img/linkareer/live-mid.jpg" target="_blank" rel="noopener"><img src="img/linkareer/live-mid.jpg" alt="Success content · company guides" loading="lazy"><span>Success content · company guides</span></a><a href="img/linkareer/live-qa.jpg" target="_blank" rel="noopener"><img src="img/linkareer/live-qa.jpg" alt="Professional Q&A" loading="lazy"><span>Professional Q&A</span></a></div><p class="note">The launched New Grad & Intern home. Account details are blurred.</p>'],['AS-IS · TO-BE','<div class="sgrid"><a href="img/linkareer/asis.jpg" target="_blank" rel="noopener"><img src="img/linkareer/asis.jpg" alt="AS-IS · previous home GNB" loading="lazy"><span>AS-IS · previous home GNB</span></a><a href="img/linkareer/tobe.jpg" target="_blank" rel="noopener"><img src="img/linkareer/tobe.jpg" alt="TO-BE · GNB reorganized around New Grad & Intern" loading="lazy"><span>TO-BE · GNB reorganized around New Grad & Intern</span></a><a href="img/linkareer/tobe2.jpg" target="_blank" rel="noopener"><img src="img/linkareer/tobe2.jpg" alt="TO-BE · sub-tabs on detail pages" loading="lazy"><span>TO-BE · sub-tabs on detail pages</span></a></div><p class="note">Pages from my storyboard. Account details are blurred.</p>'],
+        ['LIVE','<div class="dev"><div class="dev-t"><span class="on">PC</span></div><div class="dev-f pc"><a href="img/linkareer/live-pc.jpg" target="_blank" rel="noopener"><img src="img/linkareer/live-pc.jpg" alt="Entry-level home · PC" loading="lazy"></a></div></div><p class="note">The launched New Grad & Intern home. Account details are blurred. Scroll to see the full page.</p>'],
         ['PROBLEM','Job posts didn’t rank for “hiring” searches, and <b>users aged 25 and over weren’t coming in</b>. To grow from a student career service into a career platform for job seekers, bringing 25+ users back came first.'],
         ['RESEARCH',{list:['<b>Desk research</b> — Google Trends showed competitors’ users search “hiring” while Linkareer users search “cover letters” → keep successful cover letters as the USP but strengthen the “hiring platform” image','<b>Trend reports</b> — “number of job posts” drives platform choice; 60% pick a role first, then look for companies','<b>User interviews (6)</b> — posts are browsed lightly via hiring calendars; Linkareer is used for mid-size and SME posts and cover-letter content; the core need is “not missing anything”','<b>Competitor analysis</b> — compared home layouts and USPs of Jasoseol, Saramin, Catch and Dokchwisa']}],
         ['ITERATION','The first draft focused on a new GNB and curation by USP and role. After CEO feedback, I re-planned it around <b>content—the weak spot of Jasoseol and Catch</b>. I mapped the content needed at each stage (before applications → documents → aptitude tests → interviews) and built sections for top job-prep guides, materials by company, stage-by-stage guides, mentor answers and chat rooms, and curated posts.'],
@@ -657,7 +661,7 @@ const AWARDS=[
 ];
 
 const ACTS=[
- {id:'likelion12',date:'2023.12 — 2024.11',title:'LIKELION 12th · Organizer',type:'Leadership',sub:'SNU web programming club',blocks:[['ACTIVITY','Planned and designed (UX/UI) the club website; created and ran planning/design seminars'],['WEBSITE','<div class="sgrid"><a href="img/snulion/home-top.jpg" target="_blank" rel="noopener"><img src="img/snulion/home-top.jpg" alt="Home · About" loading="lazy"><span>Home · About</span></a><a href="img/snulion/home-projects.jpg" target="_blank" rel="noopener"><img src="img/snulion/home-projects.jpg" alt="Projects · reviews" loading="lazy"><span>Projects · reviews</span></a><a href="img/snulion/home-recruit.jpg" target="_blank" rel="noopener"><img src="img/snulion/home-recruit.jpg" alt="Recruiting · apply CTA" loading="lazy"><span>Recruiting · apply CTA</span></a></div>']]},
+ {id:'likelion12',date:'2023.12 — 2024.11',title:'LIKELION 12th · Organizer',type:'Leadership',sub:'SNU web programming club',blocks:[['ACTIVITY','Planned and designed (UX/UI) the club website; created and ran planning/design seminars']]},
  {id:'likelion11',date:'2023.03 — 2023.12',title:'LIKELION 11th · Member',type:'Build',sub:'SNU web programming club',blocks:[['ACTIVITY','Completed React.js and Django seminars; planned and built the front end of “Cheetah,” a schedule app for students'],['CHEETAH','<div class="sgrid"><a href="img/cheetah/problem.jpg" target="_blank" rel="noopener"><img src="img/cheetah/problem.jpg" alt="Problems · direction" loading="lazy"><span>Problems · direction</span></a><a href="img/cheetah/today.jpg" target="_blank" rel="noopener"><img src="img/cheetah/today.jpg" alt="Today · goals tab" loading="lazy"><span>Today · goals tab</span></a><a href="img/cheetah/calendar.jpg" target="_blank" rel="noopener"><img src="img/cheetah/calendar.jpg" alt="Calendar · auto-scheduling" loading="lazy"><span>Calendar · auto-scheduling</span></a></div>']]},
  {id:'codeit',date:'2021.03 — 2021.09',title:'Codeit × BruteForce Supporters, 2nd',type:'Content',sub:'Coding education supporters',blocks:[['ACTIVITY','Joined a Python study group; planned and created coding learning content']]},
  {id:'wecand',date:'2021.05 — 2021.12',title:'WECAND Mentor, 1st cohort',type:'Mentoring',sub:'Counseling mentor · live mentor',blocks:[['ACTIVITY','Online career and admissions mentoring for teens (2021.05–09); planned and hosted live mentoring broadcasts (2021.08–12)']]},
@@ -844,8 +848,8 @@ document.querySelectorAll('.lang a[href]').forEach(a=>a.addEventListener('click'
   if(DOCS[h]){e.preventDefault();const[k,n,t,en]=DOCS[h];open('doc',t);N.textContent=n+'p';F.style.display=EMB?'none':'';F.href=h;
     B.innerHTML=(en?`<img class="pg" src="${en}" alt="English summary">`:'')+Array.from({length:n},(_,i)=>`<img class="pg" src="docs/${k}/p${String(i+1).padStart(2,'0')}.jpg" alt="${t} ${i+1}" loading="${i<2?'eager':'lazy'}">`).join('');return}
   if(h==='ax/index.html'){e.preventDefault();open('deck',a.textContent.replace(' ↗',''));N.textContent='';F.style.display='none';B.innerHTML='<iframe src="ax/index.html" title="Presentation"></iframe>';return}
-  const grid=a.closest('.sgrid,.igrid,.poster');
-  if(grid){e.preventDefault();const box=a.closest('.sheet')||document;const links=[...(grid.classList.contains('poster')?[a]:grid.querySelectorAll('a'))];
+  const grid=a.closest('.sgrid,.igrid,.poster,.dev');
+  if(grid){e.preventDefault();const box=a.closest('.sheet')||document;const links=[...(grid.classList.contains('poster')||grid.classList.contains('dev')?[a]:grid.querySelectorAll('a'))];
     G=links.map(x=>({src:x.getAttribute('href'),cap:(x.querySelector('span')||{}).textContent||x.querySelector('img').alt}));
     open('one'+(G.length>1?' many':''),(box.querySelector&&box.querySelector('#mTitle')||{}).textContent||'');F.style.display='none';show(links.indexOf(a))}
  });
