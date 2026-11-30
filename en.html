@@ -495,7 +495,7 @@ html{scrollbar-gutter:stable}
 @media(hover:hover) and (pointer:fine) and (min-width:900px){
   .hero{position:relative}
   .hero>*:not(.hexfx){position:relative;z-index:1}
-  .hexfx{display:block;position:absolute;top:-70px;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+  .hexfx{display:block;position:absolute;top:-70px;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:0;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
 }
 @media (prefers-reduced-motion:reduce){.hexfx{display:none!important}}
 body.split main .it .ds,body.split main .it .res,body.split main .it .meta{display:block;-webkit-line-clamp:unset;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -503,6 +503,8 @@ body.split main .it>div{min-width:0}
 body.split .tg ul{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:24px}
 body.split .tg ul::-webkit-scrollbar{display:none}
 body.split .tg li{flex:none}
+.hexfx i{position:absolute;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:radial-gradient(circle at 38% 40%,#ff2d8e2e 0,#ff2d8e00 55%),radial-gradient(circle at 64% 62%,#e8ff3a3d 0,#e8ff3a00 58%);filter:blur(36px);opacity:0;transition:opacity .5s ease;will-change:transform}
+.hexfx.on i{opacity:1}
 </style>
 </head>
 <body>
@@ -511,7 +513,7 @@ body.split .tg li{flex:none}
 
 <nav class="fidx" id="fidx" aria-label="Jump to section"><a href="#experience">Experience</a><a href="#ax">AX Projects</a><a href="#contests">Contests</a><a href="#certs">Certifications</a><a href="#education">Education</a><a href="#activities">Activities</a></nav>
 <main class="col" id="home">
-  <section class="hero"><canvas class="hexfx" id="hexfx" aria-hidden="true"></canvas>
+  <section class="hero"><div class="hexfx" id="hexfx" aria-hidden="true"><i></i></div>
     <div class="ava" id="ava">HS</div>
     <h1>Heeseon Lee<span>이희선</span></h1>
     <div class="roles"><span>A/B Test Analysis</span><span>AI-driven Efficiency</span><span>Service Planning</span></div>
@@ -992,20 +994,12 @@ document.querySelectorAll('#glance [data-go]').forEach(el=>{const go=()=>{const 
  addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()}}
 
 
-/* hero dot grid */
+/* hero glow */
 {const C=document.getElementById('hexfx');if(C&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
- const H=C.parentElement,X=C.getContext('2d'),G=22,RAD=170;let w=0,h=0,dpr=1,mx=-999,my=-999,cx=-999,cy=-999,a=0,ta=0,raf=0;
- const size=()=>{const r=C.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);w=r.width;h=r.height;C.width=w*dpr;C.height=h*dpr;X.setTransform(dpr,0,0,dpr,0,0);draw(true)};
- const draw=once=>{cx+=(mx-cx)*.5;cy+=(my-cy)*.5;a+=(ta-a)*.22;X.clearRect(0,0,w,h);
-  const ox=(w%G)/2,oy=10;
-  for(let y=oy;y<h;y+=G)for(let x=ox;x<w;x+=G){const d=Math.hypot(x-cx,y-cy),k=d<RAD?(1-d/RAD):0,e=k*k*(3-2*k)*a;
-   const r=.9+e*1.6;X.beginPath();X.arc(x,y,r,0,6.283);
-   X.fillStyle=e>.02?`rgba(255,45,142,${.18+e*.62})`:'rgba(17,17,19,.07)';X.fill()}
-  if(!once&&(a>.01||ta>0))raf=requestAnimationFrame(()=>draw());else raf=0};
- const kick=()=>{if(!raf)raf=requestAnimationFrame(()=>draw())};
- addEventListener('resize',size);size();
- H.addEventListener('pointermove',e=>{const r=C.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;if(cx<-900){cx=mx;cy=my}ta=1;kick()});
- H.addEventListener('pointerleave',()=>{ta=0;kick()});}}
+ const H=C.parentElement,B=C.firstElementChild;let mx=0,my=0,x=-999,y=0,raf=0;
+ const loop=()=>{x+=(mx-x)*.3;y+=(my-y)*.3;B.style.transform=`translate(${x}px,${y}px)`;raf=(Math.abs(mx-x)+Math.abs(my-y)>.3)?requestAnimationFrame(loop):0};
+ H.addEventListener('pointermove',e=>{const r=C.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;if(x<-900){x=mx;y=my}C.classList.add('on');if(!raf)raf=requestAnimationFrame(loop)});
+ H.addEventListener('pointerleave',()=>C.classList.remove('on'));}}
 /* mobile menu */
 {const t=$('#top'),b=$('#mbtn'),IM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',IX='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';const set=o=>{if(o)t.classList.remove('hide');t.classList.toggle('menu',o);document.body.classList.toggle('idx-open',o);document.documentElement.style.setProperty('--th',t.offsetHeight+'px');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');b.innerHTML=o?IX:IM};
  window.setMenu=set;b.onclick=()=>set(!t.classList.contains('menu'));t.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>set(false)));
