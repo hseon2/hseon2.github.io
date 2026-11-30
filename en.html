@@ -115,7 +115,7 @@ section.s{padding:56px 0 0}
 #elist .it.now .d small{color:var(--ink2);font-weight:500}
 #elist .it:after{content:"";position:absolute;left:92px;top:20px;width:11px;height:11px;box-sizing:border-box;border-radius:50%;background:#fff;border:2px solid #c4c5ca;z-index:1}
 #elist .it:before{content:"";position:absolute;left:97px;top:26px;bottom:-26px;width:1px;background:var(--line)}
-#elist .it:last-child:before{display:none}
+#elist .it:last-child:before{display:none}#elist .it:has(+.old[hidden]):before{display:none}
 #elist .it.now:after{background:var(--ink);border-color:var(--ink);box-shadow:0 0 0 4px var(--y)}
 #elist .it:hover:after{border-color:var(--ink)}
 @media(max-width:640px){
@@ -506,6 +506,7 @@ body.split .tg li{flex:none}
 .hexfx i{position:absolute;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:radial-gradient(circle at 38% 40%,#ff2d8e2e 0,#ff2d8e00 55%),radial-gradient(circle at 64% 62%,#e8ff3a3d 0,#e8ff3a00 58%);filter:blur(36px);opacity:0;transition:opacity .5s ease;will-change:transform}
 .hexfx.on i{opacity:.55}.hexfx.hv i{opacity:1}
 @media(hover:hover) and (pointer:fine) and (min-width:900px){.hero .bio{background:radial-gradient(200px circle at var(--lx,-999px) var(--ly,-999px),#fff 0,#fff 30%,#fff0 100%),var(--soft)!important}}
+.rline{margin:8px 0 0;font-size:15px;font-weight:500;color:var(--ink3,#8b8f97);letter-spacing:-.01em}
 </style>
 </head>
 <body>
@@ -517,6 +518,7 @@ body.split .tg li{flex:none}
   <section class="hero"><div class="hexfx" id="hexfx" aria-hidden="true"><i></i></div>
     <div class="ava" id="ava">HS</div>
     <h1>Heeseon Lee<span>이희선</span></h1>
+    <p class="rline">A/B Test Analysis · AI-driven Efficiency · Service Planning</p>
     <p class="lead">I look twice at<br class="mbr"> familiar problems<br>and <mark>build the tools to fix them</mark>.</p>
     <p class="bio">I run <b>A/B tests and personalization</b> for Samsung.com worldwide,<br class="dbr"> and turn the inefficiencies I find along the way into <b>AX products</b> that change how my team works.</p>
     <div class="links" id="links"></div>
