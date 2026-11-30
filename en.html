@@ -364,8 +364,11 @@ a.cpy.done{border-color:var(--ink);color:var(--ink)}
 .vw.deck .vw-b{padding:0 12px 12px;overflow:hidden}
 .vw.one .vw-b{display:flex;align-items:center;justify-content:center;padding:0 56px 24px;overflow:hidden}
 .vw.one .vw-b img{cursor:default;max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;background:#fff}
-.vw-nav{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border:0;border-radius:50%;background:#ffffff1f;color:#fff;font-size:20px;cursor:pointer;display:none}
-.vw.one.many .vw-nav{display:block}
+.vw-tr{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}.vw-tr::-webkit-scrollbar{display:none}
+.vw-sl{flex:0 0 100%;height:100%;display:flex;align-items:center;justify-content:center;scroll-snap-align:center;scroll-snap-stop:always;padding:0 6px}
+.vw-nav{position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;padding:0;border:0;border-radius:50%;background:#ffffff1f;color:#fff;font-size:0;line-height:0;cursor:pointer;display:none;-webkit-appearance:none;appearance:none}
+.vw-nav svg{display:block;margin:auto}
+.vw.one.many .vw-nav{display:grid;place-items:center}
 .vw-nav:hover{background:#ffffff33}
 .vw-prev{left:10px}.vw-next{right:10px}
 .vw-cap{flex:none;text-align:center;font-size:13px;color:#c9cad0;padding:0 16px 18px;display:none}
@@ -479,7 +482,7 @@ a.cpy.done{border-color:var(--ink);color:var(--ink)}
   </div>
 </div>
 
-<div class="vw" id="vw" role="dialog" aria-modal="true" aria-label="Viewer"><div class="vw-h"><b id="vwT"></b><small id="vwN"></small><a id="vwF" href="#" download>Original PDF</a><button class="vw-x" id="vwX" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="vw-b" id="vwB"></div><div class="vw-cap" id="vwC"></div><button class="vw-nav vw-prev" id="vwP" aria-label="Previous">‹</button><button class="vw-nav vw-next" id="vwQ" aria-label="Next">›</button></div>
+<div class="vw" id="vw" role="dialog" aria-modal="true" aria-label="Viewer"><div class="vw-h"><b id="vwT"></b><small id="vwN"></small><a id="vwF" href="#" download>Original PDF</a><button class="vw-x" id="vwX" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="vw-b" id="vwB"></div><div class="vw-cap" id="vwC"></div><button class="vw-nav vw-prev" id="vwP" aria-label="Previous"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button class="vw-nav vw-next" id="vwQ" aria-label="Next"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
 <script>
 {
 /* ===== Public contact ===== */
@@ -851,7 +854,7 @@ document.querySelectorAll('.lang a[href]').forEach(a=>a.addEventListener('click'
  const V=$('#vw'),B=$('#vwB'),T=$('#vwT'),N=$('#vwN'),F=$('#vwF'),C=$('#vwC');let G=[],gi=0,last=null;
  const open=(mode,title)=>{last=document.activeElement;V.className='vw open '+mode;T.textContent=title;V.setAttribute('aria-label',title);B.scrollTop=0;setTimeout(()=>$('#vwX').focus(),30)};
  const close=()=>{V.className='vw';B.innerHTML='';last&&last.focus&&last.focus()};
- const show=i=>{gi=(i+G.length)%G.length;const g=G[gi];B.innerHTML=`<img src="${g.src}" alt="${g.cap}">`;C.textContent=g.cap;N.textContent=G.length>1?`${gi+1} / ${G.length}`:''};
+ const lab=()=>{const g=G[gi];C.textContent=g.cap;N.textContent=G.length>1?`${gi+1} / ${G.length}`:''}; const show=(i,now)=>{gi=(i+G.length)%G.length;let t=B.querySelector('.vw-tr');if(!t||t._g!==G){B.innerHTML='<div class="vw-tr">'+G.map(g=>`<div class="vw-sl"><img src="${g.src}" alt="${g.cap}"></div>`).join('')+'</div>';t=B.querySelector('.vw-tr');t._g=G;now=1;let raf=0;t.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const k=Math.round(t.scrollLeft/t.clientWidth);if(k!==gi&&G[k]){gi=k;lab()}})},{passive:true})}t.scrollTo({left:gi*t.clientWidth,behavior:now?'instant':'smooth'});lab()};
  document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';
   if(DOCS[h]){e.preventDefault();const[k,n,t,en]=DOCS[h];open('doc',t);N.textContent=n+'p';F.style.display=EMB?'none':'';F.href=h;
     B.innerHTML=(en?`<img class="pg" src="${en}" alt="English summary">`:'')+Array.from({length:n},(_,i)=>`<img class="pg" src="docs/${k}/p${String(i+1).padStart(2,'0')}.jpg" alt="${t} ${i+1}" loading="${i<2?'eager':'lazy'}">`).join('');return}
@@ -859,13 +862,13 @@ document.querySelectorAll('.lang a[href]').forEach(a=>a.addEventListener('click'
   const grid=a.closest('.sgrid,.igrid,.poster,.dev');
   if(grid){e.preventDefault();const box=a.closest('.sheet')||document;const links=[...(grid.classList.contains('poster')||grid.classList.contains('dev')?[a]:grid.querySelectorAll('a'))];
     G=links.map(x=>({src:x.getAttribute('href'),cap:(x.querySelector('span')||{}).textContent||x.querySelector('img').alt}));
-    open('one'+(G.length>1?' many':''),(box.querySelector&&box.querySelector('#mTitle')||{}).textContent||'');F.style.display='none';show(links.indexOf(a))}
+    open('one'+(G.length>1?' many':''),(box.querySelector&&box.querySelector('#mTitle')||{}).textContent||'');F.style.display='none';requestAnimationFrame(()=>show(links.indexOf(a),1))}
  });
  $('#vwX').onclick=close;
  document.addEventListener('click',e=>{const t=e.target.closest('.dev-t button');if(!t)return;const d=t.closest('.dev');d.querySelectorAll('.dev-t button').forEach(b=>b.classList.toggle('on',b===t));d.querySelectorAll('.dev-f').forEach(f=>f.hidden=f.dataset.d!==t.dataset.d)});
  V.addEventListener('click',e=>{if(e.target.closest('img,iframe,button,a,.vw-h,.vw-cap'))return;close()});$('#vwP').onclick=()=>show(gi-1);$('#vwQ').onclick=()=>show(gi+1);
  addEventListener('keydown',e=>{if(!V.classList.contains('open'))return;if(e.key==='Escape'){e.stopImmediatePropagation();e.preventDefault();close()}else if(V.classList.contains('one')&&e.key==='ArrowLeft')show(gi-1);else if(V.classList.contains('one')&&e.key==='ArrowRight')show(gi+1)},true);
- let tx=null;B.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});B.addEventListener('touchend',e=>{if(tx==null||!V.classList.contains('many'))return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(gi+(d<0?1:-1));tx=null});
+ addEventListener('resize',()=>{const t=B.querySelector('.vw-tr');if(t&&V.classList.contains('one'))t.scrollTo({left:gi*t.clientWidth,behavior:'instant'})});
 }
 
 /* highlights → anchor to section */
