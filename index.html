@@ -359,7 +359,7 @@ a.cpy.done{border-color:var(--ink);color:var(--ink)}
 .vw-b{cursor:zoom-out;flex:1;min-height:0;overflow:auto;padding:4px 16px 40px;-webkit-overflow-scrolling:touch}
 .vw-b .pg{cursor:default;display:block;width:100%;max-width:1100px;margin:0 auto;border-radius:0;background:#fff}
 .vw-b .pg+.pg{margin-top:2px}
-@media(max-width:640px){.vw.doc .vw-b{padding-left:0;padding-right:0}}
+@media(max-width:640px){.vw.doc .vw-b{padding-left:0;padding-right:0}.vw.deck .vw-b{padding:0!important}.vw-b iframe{border-radius:0!important}}
 .vw-b iframe{display:block;width:100%;height:100%;border:0;border-radius:8px;background:#fff}
 .vw.deck .vw-b{padding:0 12px 12px;overflow:hidden}
 .vw.one .vw-b{display:flex;align-items:center;justify-content:center;padding:0 56px 24px;overflow:hidden}
@@ -498,7 +498,7 @@ const V = {
 
 const PROJECTS = [
   { cat:'ai', vis:'v-black', visual:V.optix, tag:'01 · A/B TEST PLATFORM', meta:['AI · INTERNAL PLATFORM','2025 — 2026'],
-    title:'본사 A/B 테스트 기획·분석 플랫폼 개발', desc:'흩어진 A/B 테스트 운영을 요청부터 리포트까지 하나의 Lifecycle로 통합하고, 반복 분석을 자동화한 사내 플랫폼.',
+    title:'본사 A/B 테스트 기획·분석 플랫폼 구축', desc:'흩어진 A/B 테스트 운영을 요청부터 리포트까지 하나의 Lifecycle로 통합하고, 반복 분석을 자동화한 사내 플랫폼.',
     kpi:[['2명×2일 → 1명×1일↓','테스트 1건 분석·리포트'],['8단계','E2E 워크플로 통합']], chips:['React · TS','Python','Gemini AI'],
     m:{ eyebrow:'01 · AI · INTERNAL PLATFORM', sub:'Optimize + Experience — A/B 테스트 요청부터 리포트까지, E2E 운영 플랫폼',
       kv:[['ROLE','프로세스 분석 · 문제 정의 · 기능 기획 · 분석 로직 정의 · MVP 개발 · QA'],['PERIOD','핵심 기능 1개월 구축 → 4~5개월 고도화'],['STACK','React · TypeScript · Node/Express · Python · Supabase · Gemini AI']],
@@ -526,7 +526,7 @@ const PROJECTS = [
         ['NEXT','로컬 LLM 기반 QA 시나리오 자동 생성으로 고도화하고, 삼성닷컴 외 사이트에도 쓸 수 있는 범용 QA 도구로의 확장을 검토하고 있습니다.']
       ]}},
   { cat:'ai', vis:'v-pink', visual:V.navio, tag:'03 · GOVERNANCE PLATFORM', meta:['AI · GOVERNANCE','2026'],
-    title:'글로벌 법인 A/B 테스트 거버넌스 플랫폼 개발', desc:'Jira 티켓과 Adobe Target 액티비티를 API로 연결해 A/B 테스트 거버넌스의 일일 리뷰·주간 모니터링을 자동화한 플랫폼.',
+    title:'글로벌 법인 A/B 테스트 거버넌스 플랫폼 구축', desc:'Jira 티켓과 Adobe Target 액티비티를 API로 연결해 A/B 테스트 거버넌스의 일일 리뷰·주간 모니터링을 자동화한 플랫폼.',
     kpi:[['×1.5','2년간 거버넌스 티켓 증가'],['Daily 09:00','JIRA·Target 자동 동기화']], chips:['Jira × Target API','Local LLM','RAG'],
     m:{ eyebrow:'03 · AI · GOVERNANCE', sub:'JIRA × Adobe Target 거버넌스 운영 효율화 플랫폼 (구 JIRA AI Assistant)',
       kv:[['ROLE','기획 · 설계 · 개발 · 배포 운영'],['DATA','JIRA REST · Adobe Target · Adobe Analytics API'],['STACK','Python · FastAPI · PostgreSQL · Ollama · 하이브리드 검색']],
@@ -855,7 +855,7 @@ document.querySelectorAll('.lang a[href]').forEach(a=>a.addEventListener('click'
  document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';
   if(DOCS[h]){e.preventDefault();const[k,n,t,en]=DOCS[h];open('doc',t);N.textContent=n+'p';F.style.display=EMB?'none':'';F.href=h;
     B.innerHTML=(en?`<img class="pg" src="${en}" alt="English summary">`:'')+Array.from({length:n},(_,i)=>`<img class="pg" src="docs/${k}/p${String(i+1).padStart(2,'0')}.jpg" alt="${t} ${i+1}" loading="${i<2?'eager':'lazy'}">`).join('');return}
-  if(h==='ax/index.html'){e.preventDefault();open('deck',a.textContent.replace(' ↗',''));N.textContent='';F.style.display='none';B.innerHTML='<iframe src="ax/index.html" title="발표 자료"></iframe>';return}
+  if(h==='ax/index.html'){e.preventDefault();open('deck',a.firstChild.textContent.replace(' ↗',''));N.textContent='';F.style.display='none';B.innerHTML='<iframe src="ax/index.html" title="발표 자료"></iframe>';return}
   const grid=a.closest('.sgrid,.igrid,.poster,.dev');
   if(grid){e.preventDefault();const box=a.closest('.sheet')||document;const links=[...(grid.classList.contains('poster')||grid.classList.contains('dev')?[a]:grid.querySelectorAll('a'))];
     G=links.map(x=>({src:x.getAttribute('href'),cap:(x.querySelector('span')||{}).textContent||x.querySelector('img').alt}));
