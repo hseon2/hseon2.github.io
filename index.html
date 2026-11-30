@@ -164,11 +164,13 @@ footer a:hover{color:var(--ink)}
 .modal.open .sheet{transform:none}
 /* split view: wide screens push content left */
 @media(min-width:1100px){
-  :root{--sw:clamp(460px,44vw,640px)}
+  :root{--sw:clamp(560px,56vw,980px)}
   body{transition:padding-right .45s cubic-bezier(.2,.8,.2,1)}
   .col{transition:width .45s cubic-bezier(.2,.8,.2,1)}
   body.split{padding-right:var(--sw)}
-  body.split .col{width:min(580px,calc(100% - 144px));margin:0 auto}
+  body.split .col{width:min(520px,calc(100% - 96px));margin:0 auto}
+  body.split .glance{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.split:not(.full) .sheet-hero,body.split:not(.full) .sheet-body{max-width:720px;margin-left:auto;margin-right:auto}
   .modal{left:auto;width:var(--sw);background:none;pointer-events:none}
   .modal.open{pointer-events:auto}
   .sheet{width:100%;box-shadow:-18px 0 44px -26px #00000038;border-left:1px solid var(--line);transform:translateX(100%)}
