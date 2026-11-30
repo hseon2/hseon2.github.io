@@ -816,7 +816,7 @@ if(PHOTO)$('#ava').innerHTML=`<img src="${PHOTO}" alt="Profile photo of Heeseon 
 
 /* projects by group */
 const KIND_LB={};
-const G={pAx:['ab-ops','ab-governance','qa-toolkit','ax-infra']};
+const G={pAx:['ab-ops','ab-governance','ax-infra']};
 const pItem=id=>{const p=pr(id);return it('project',id,p.meta[1].replace(/\s/g,''),`${KIND_LB[id]?`<div class="klb">${KIND_LB[id]}</div>`:''}<div class="tt">${p.title}${p.pill?`<em>${p.pill.replace(/^[^A-Za-z0-9가-힣]+/,'')}</em>`:''}</div><div class="ds">${p.desc}</div>${fm(id)?`<div class="res">${fm(id)}</div>`:''}<div class="meta"><b>${ROLE[id]}</b> · ${p.chips.join(' · ')}</div>`)};
 Object.entries(G).forEach(([el,ids])=>$('#'+el).innerHTML=ids.map(pItem).join(''));
 /* experience */
@@ -885,7 +885,7 @@ function block([k,v]){let h='<h4>'+k+'</h4>';
   else if(v.steps)h+='<div class="steps">'+v.steps.map(x=>'<span>'+x+'</span>').join('')+'</div>';
   else if(v.links)h+='<div class="steps">'+v.links.map(id=>{const p=pr(id);return p?`<span class="link" data-open="project:${id}">${p.title} →</span>`:''}).join('')+'</div>';
   return h}
-const ORDER={project:['ab-ops','ab-governance','qa-toolkit','ax-infra','linkareer-recruit-home','linkareer-mentor','ringle'],career:CAREERS.map(c=>c.id)};
+const ORDER={project:['ab-ops','ab-governance','ax-infra','linkareer-recruit-home','linkareer-mentor','ringle'],career:CAREERS.map(c=>c.id)};
 function keepAnchor(el){if(!el||!SPLIT.matches)return;const y0=el.getBoundingClientRect().top,t0=performance.now();const f=()=>{const d=el.getBoundingClientRect().top-y0;if(Math.abs(d)>.5)scrollBy(0,d);if(performance.now()-t0<520)requestAnimationFrame(f)};requestAnimationFrame(f)}
 const MEDIA=new Set(['DEMO','ONE PAGE','SLIDES','SCREENS','CHARACTER','WIREFRAME','AS-IS · TO-BE','출시 화면','LIVE','주요 화면','KEY SCREENS','MyPath 기획','MyPath','학생 관리·업무지원 플랫폼 (NOWZ)','STUDENT MANAGEMENT PLATFORM (NOWZ)','홈 화면 개편','HOME REDESIGN','치타 기획','CHEETAH','홈페이지 디자인','WEBSITE']),FILEB=new Set(['자료','FILES','링크','LINK']);
 function ordered(bl){const r=b=>{const l=b[0],v=b[1];if(l==='RELATED')return 3;if(FILEB.has(l)||(typeof v==='string'&&v.indexOf('class="xlink')>-1))return 2;if(MEDIA.has(l))return 1;return 0};let o=bl.map((b,i)=>[r(b),i,b]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).map(x=>x[2]);const mv=(lab,after)=>{const i=o.findIndex(b=>b[0]===lab);if(i<0)return;const [b]=o.splice(i,1);let j=after();o.splice(j,0,b)};const lastText=()=>{let j=0;o.forEach((b,k)=>{if(r(b)===0)j=k+1});return j};mv('FLOW',()=>{const k=o.findIndex(b=>/^(SOLUTION|APPROACH)/.test(b[0]));return k<0?0:k+1});mv('프로젝트',lastText);mv('PROJECTS',lastText);mv('RESULT',lastText);return o}
