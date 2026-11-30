@@ -806,7 +806,7 @@ $('#aclist').innerHTML=[...ACTS.map(a=>({k:'act',o:a,d:TD.act[a.id],date:a.date,
     L('award','ax','Internal AX Contest','2026','<span class="mk2" style="margin-left:6px;font-size:12px;color:var(--ink)">Top 10</span>'),
     L('project','ringle','Ringle AI Contest','2026','<span class="mk2" style="margin-left:6px;font-size:12px;color:var(--ink)">Top 14</span>'),
     L('award','flink','App Idea Contest','2023','<span class="mk2" style="margin-left:6px;font-size:12px;color:var(--ink)">Grand Prize</span>'),
-    L('award','elect','Electroland Character Contest','2022','<span class="mk2 g" style="margin-left:6px;font-size:12px;color:var(--ink)">Top 6</span>'),L('award','adobe-class','Adobe Class Contest','2020','<span class="mk2 g" style="margin-left:6px;font-size:12px;color:var(--ink)">Honorable Mention</span>')]],
+    '<li class="sub"><a href="#contests">+ See all, including 2 earlier awards</a></li>']],
   ['04','Certifications','#certs',CERTS.length+'',[...CERTS].sort((a,b)=>TD.cert[b.id].localeCompare(TD.cert[a.id])).map(c=>L('cert',c.id,c.title.replace(' Business Practitioner',' BP'),TD.cert[c.id].slice(0,4)))],
   ['05','Education','#education','B.A.',['<li><b>Seoul National University</b><span>2024</span></li>']],
   ['06','Activities','#activities',(ACTS.length+2)+'',[...ACTS].sort((a,b)=>TD.act[b.id].localeCompare(TD.act[a.id])).slice(0,5).map(a=>L('act',a.id,a.title,TD.act[a.id].slice(0,4))).concat([`<li class="sub"><a href="#activities">+ See all, including courses</a></li>`])]
