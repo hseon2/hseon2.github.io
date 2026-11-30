@@ -457,6 +457,14 @@ a.cpy.done{border-color:var(--ink);color:var(--ink)}
   .fidx a.cur{color:var(--ink);font-weight:600}
   .fidx a.cur:before{background:var(--ink);box-shadow:0 0 0 3px var(--y)}
 }
+
+body.split .ib li b,body.split .it .tt,body.split .it .rl,body.split .sp li .t,body.split .glance b,body.split .glance span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+body.split .ib li b{display:block}
+body.split .it .tt{display:block}
+body.split .sp li .t{flex:1}
+body.split .glance br{display:none}
+body.split .ib li b small.rl{display:none}
+body.split .ib h3 a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}body.split .ib h3 span{flex:none;margin-left:8px}
 </style>
 </head>
 <body>
@@ -795,7 +803,7 @@ const BRIEF={
  sling:['ORZO 프리미엄 학습 콘텐츠 기획','개발팀 커뮤니케이션 리드'],
  dreambase:['메타버스 진로 교육 콘텐츠 기획','진로 멘토링 운영 보조']};
 const SUBP={cheil:['ab-ops','ab-governance','qa-toolkit','ax-infra','governance-dashboard'],linkareer:['linkareer-recruit-home','linkareer-mentor'],q:['학생 관리·업무지원 플랫폼 기획'],sling:['‘가벼운 모의고사’ 시리즈','‘ORZO가 알려주는 공부 노하우’'],likelion12:['동아리 홈페이지 기획·디자인'],likelion11:['치타 서비스 기획']};
-const subp=(id,k='career')=>{const a=SUBP[id];if(!a)return'';return '<div class="sp"><b>Projects</b><ul>'+a.map(x=>{const p=pr(x);return `<li class="go" data-open="${p?'project:'+x:k+':'+id}" role="button" tabindex="0">${p?p.title:x}<i>→</i></li>`}).join('')+'</ul></div>'};
+const subp=(id,k='career')=>{const a=SUBP[id];if(!a)return'';return '<div class="sp"><b>Projects</b><ul>'+a.map(x=>{const p=pr(x);return `<li class="go" data-open="${p?'project:'+x:k+':'+id}" role="button" tabindex="0"><span class="t">${p?p.title:x}</span><i>→</i></li>`}).join('')+'</ul></div>'};
 {const EH=CAREERS.map(c=>[c.id,(c=>{const b=BRIEF[c.id]||[];
   const dd=c.date.split(/\s*—\s*/);const h=it('career',c.id,dd.length>1?`${dd[0]}<br><small>~ ${dd[1]}</small>`:c.date,`<div class="tt">${c.title}${c.tag==='NOW'?'<em>Now</em>':''}</div><div class="rl">${c.role}</div><ul>${b.map(x=>`<li>${x.replace(/\s*<i>.*?<\/i>/,'')}</li>`).join('')}</ul>${subp(c.id)}`);return c.tag==='NOW'?h.replace('class="it"','class="it now"'):h})(c)]);
  const OLDX=['dreambase'];$('#elist').innerHTML=EH.filter(x=>!OLDX.includes(x[0])).map(x=>x[1]).join('')+(o=>o.length?`<div class="old" hidden>${o.join('')}</div><button type="button" class="more" aria-expanded="false" data-n="${o.length}">이전 기록 ${o.length}개 더 보기</button>`:'')(EH.filter(x=>OLDX.includes(x[0])).map(x=>x[1]))}
