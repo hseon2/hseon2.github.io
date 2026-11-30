@@ -28,7 +28,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 ::selection{background:var(--y)}
 mark,.mk{background:linear-gradient(transparent 56%,var(--y) 56%);color:inherit;padding:0 1px}
 .num{font-feature-settings:"tnum"}
-.col{width:min(780px,calc(100% - 40px));margin:0 auto}
+.col{width:min(900px,calc(100% - 40px));margin:0 auto}
 
 /* top */
 .top{position:sticky;top:0;z-index:40;background:#ffffffeb;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
@@ -447,8 +447,8 @@ a.cpy.done{border-color:var(--ink);color:var(--ink)}
 .hero .bio mark{font-weight:600;color:var(--ink)}
 
 .fidx{display:none}
-@media(min-width:1200px){
-  .fidx{display:flex;flex-direction:column;gap:2px;position:fixed;top:50%;left:calc(50% + 430px);transform:translate(8px,-50%);z-index:40;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+@media(min-width:1260px){
+  .fidx{display:flex;flex-direction:column;gap:2px;position:fixed;top:50%;left:calc(50% + 490px);transform:translate(8px,-50%);z-index:40;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
   .fidx.on{opacity:1;pointer-events:auto;transform:translate(0,-50%)}
   body.split .fidx{opacity:0;pointer-events:none}
   .fidx a{position:relative;padding:5px 0 5px 14px;font-size:12.5px;color:var(--muted);letter-spacing:-.01em;white-space:nowrap;transition:color .2s}
@@ -478,8 +478,8 @@ a.cpy.done{border-color:var(--ink);color:var(--ink)}
   <div class="glance rv" id="glance">
     <div data-go="career:cheil" role="button" tabindex="0"><b>Samsung.com</b><span><em class="hlm">91 global sites</em><br>A/B tests: plan · run · analyze</span></div>
     <div data-go="project:ab-ops" role="button" tabindex="0"><b>AX Products</b><span><em class="hlm">2 A/B test platforms</em><br>HQ planning · global governance</span></div>
-    <div data-go="award:ax" role="button" tabindex="0"><b>AX Contest</b><span><em class="hlm">Finalist · Top 10 / 93</em><br>S.COM QA Toolkit</span></div>
-    <div data-go="project:ringle" role="button" tabindex="0"><b>Ringle AI Contest</b><span><em class="hlm">Finalist · Top 14 / 181</em><br>AI tutor improvement proposal</span></div>
+    <div data-go="award:ax" role="button" tabindex="0"><b>Cheil AX Champion</b><span><em class="hlm">Finalist · Top 10 / 93</em><br>S.COM QA Toolkit</span></div>
+    <div data-go="project:ringle" role="button" tabindex="0"><b>Ringle Service Planning Contest</b><span><em class="hlm">Finalist · Top 14 / 181</em><br>AI tutor improvement proposal</span></div>
   </div>
   <div class="glance-h rv" style="margin-top:22px">Skills · Tools</div>
   <div class="tchips rv" id="tools" aria-label="Tools"></div>
@@ -829,10 +829,10 @@ $('#aclist').innerHTML=[...ACTS.map(a=>({k:'act',o:a,d:TD.act[a.id],date:a.date,
  const blocks=[
   ['01','Experience','#experience',CAREERS.length+'',CAREERS.map(c=>L('career',c.id,c.title.replace(' Cheil Worldwide','')+`<small class="rl">${RL[c.id]||''}</small>`,c.date.split('—')[0].trim().slice(0,4)+(c.tag==='NOW'?'—':'')))],
   ['02','AX Products','#ax',G.pAx.length+'',
-    G.pAx.map(id=>L('project',id,pr(id).title+'<small class="rl">Cheil</small>',yr(pr(id).meta[1]).slice(0,4)))],
+    G.pAx.map(id=>L('project',id,pr(id).title,yr(pr(id).meta[1]).slice(0,4)))],
   ['03','Contests & Awards','#contests','5',[
-    L('award','ax','Internal AX Contest','2026','<span class="mk2" style="margin-left:6px;font-size:12px;color:var(--ink)">Top 10</span>'),
-    L('project','ringle','Ringle AI Contest','2026','<span class="mk2" style="margin-left:6px;font-size:12px;color:var(--ink)">Top 14</span>'),
+    L('award','ax','Cheil AX Champion','2026','<span class="mk2" style="margin-left:6px;font-size:12px;color:var(--ink)">Top 10</span>'),
+    L('project','ringle','Ringle Contest','2026','<span class="mk2" style="margin-left:6px;font-size:12px;color:var(--ink)">Top 14</span>'),
     L('award','flink','App Idea Contest','2023','<span class="mk2" style="margin-left:6px;font-size:12px;color:var(--ink)">Grand Prize</span>'),
     '<li class="sub"><a href="#contests">+ See all, including 2 earlier awards</a></li>']],
   ['04','Certifications','#certs',CERTS.length+'',[...CERTS].sort((a,b)=>TD.cert[b.id].localeCompare(TD.cert[a.id])).map(c=>L('cert',c.id,c.title.replace(' Business Practitioner',' BP'),TD.cert[c.id].slice(0,4)))],
