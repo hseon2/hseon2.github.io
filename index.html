@@ -806,7 +806,7 @@ $('#aclist').innerHTML=[...ACTS.map(a=>({k:'act',o:a,d:TD.act[a.id],date:a.date,
     L('award','ax','Cheil AX Champion','2026','<span class="mk2" style="margin-left:6px;font-size:12px;color:var(--ink)">Top 10</span>'),
     L('project','ringle','제5회 Ringle 서비스 기획 공모전','2026','<span class="mk2" style="margin-left:6px;font-size:12px;color:var(--ink)">Top 14</span>'),
     L('award','flink','모바일 앱 아이디어 공모전','2023','<span class="mk2" style="margin-left:6px;font-size:12px;color:var(--ink)">대상</span>'),
-    L('award','elect','전자랜드 캐릭터 공모전','2022','<span style="margin-left:6px;font-size:12px;color:var(--muted);font-weight:600">입선</span>'),L('award','adobe-class','이것이 Adobe 클라쓰','2020','<span style="margin-left:6px;font-size:12px;color:var(--muted);font-weight:600">장려상</span>')]],
+    L('award','elect','전자랜드 캐릭터 공모전','2022','<span class="mk2" style="margin-left:6px;font-size:12px;color:var(--ink)">Top 6</span>'),L('award','adobe-class','이것이 Adobe 클라쓰','2020','<span style="margin-left:6px;font-size:12px;color:var(--muted);font-weight:600">장려상</span>')]],
   ['04','Certifications','#certs',CERTS.length+'개',[...CERTS].sort((a,b)=>TD.cert[b.id].localeCompare(TD.cert[a.id])).map(c=>L('cert',c.id,c.title.replace(' Business Practitioner',' BP').replace(' 데이터분석 준전문가','').replace(' SQL 개발자',''),TD.cert[c.id].slice(0,4)))],
   ['05','Education','#education','학사',['<li><b>서울대학교 교육학 · 정보문화학</b><span>2024</span></li>']],
   ['06','Activities','#activities',(ACTS.length+2)+'건',[...ACTS].sort((a,b)=>TD.act[b.id].localeCompare(TD.act[a.id])).slice(0,5).map(a=>L('act',a.id,a.title,TD.act[a.id].slice(0,4))).concat([`<li class="sub"><a href="#activities">+ 교육 수료 포함 전체 보기</a></li>`])]
