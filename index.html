@@ -517,7 +517,6 @@ body.split .tg li{flex:none}
   <section class="hero"><div class="hexfx" id="hexfx" aria-hidden="true"><i></i></div>
     <div class="ava" id="ava">HS</div>
     <h1>이희선<span>Heeseon Lee</span></h1>
-    <div class="roles"><span>A/B 테스트 분석</span><span>AI 기반 효율화</span><span>서비스 기획</span></div>
     <p class="lead">익숙한 문제도 다시 들여다보고,<br><mark>직접 만들어 해결하는</mark> 기획자입니다.</p>
     <p class="bio">글로벌 Samsung.com의 <b>A/B 테스트·개인화</b>를 운영하면서,<br class="dbr"> 그 과정의 비효율을 <b>AX 프로덕트</b>로 해결하며 팀의 일하는 방식을 바꾸고 있어요.</p>
     <div class="links" id="links"></div>
@@ -847,7 +846,7 @@ const SUBP={cheil:['ab-ops','ab-governance','ax-infra','governance-dashboard'],l
 const subp=(id,k='career')=>{const a=SUBP[id];if(!a)return'';return '<div class="sp"><b>Projects</b><ul>'+a.map(x=>{const p=pr(x);return `<li class="go" data-open="${p?'project:'+x:k+':'+id}" role="button" tabindex="0"><span class="t">${p?p.title:x}</span><i>→</i></li>`}).join('')+'</ul></div>'};
 {const EH=CAREERS.map(c=>[c.id,(c=>{const b=BRIEF[c.id]||[];
   const dd=c.date.split(/\s*—\s*/);const h=it('career',c.id,dd.length>1?`${dd[0]}<br><small>~ ${dd[1]}</small>`:c.date,`<div class="tt">${c.title}${c.tag==='NOW'?'<em>Now</em>':''}</div><div class="rl">${c.role}</div><ul>${b.map(x=>`<li>${x.replace(/\s*<i>.*?<\/i>/,'')}</li>`).join('')}</ul>${subp(c.id)}`);return c.tag==='NOW'?h.replace('class="it"','class="it now"'):h})(c)]);
- const OLDX=['dreambase'];$('#elist').innerHTML=EH.filter(x=>!OLDX.includes(x[0])).map(x=>x[1]).join('')+(o=>o.length?`<div class="old" hidden>${o.join('')}</div><button type="button" class="more" aria-expanded="false" data-n="${o.length}">이전 기록 ${o.length}개 더 보기</button>`:'')(EH.filter(x=>OLDX.includes(x[0])).map(x=>x[1]))}
+ const OLDX=['sling','dreambase'];$('#elist').innerHTML=EH.filter(x=>!OLDX.includes(x[0])).map(x=>x[1]).join('')+(o=>o.length?`<div class="old" hidden>${o.join('')}</div><button type="button" class="more" aria-expanded="false" data-n="${o.length}">이전 기록 ${o.length}개 더 보기</button>`:'')(EH.filter(x=>OLDX.includes(x[0])).map(x=>x[1]))}
 /* contests & awards */
 /* fold older records (before 2023) behind a toggle */
 const FOLD=(recent,old)=>recent.join('')+(old.length?`<div class="old" hidden>${old.join('')}</div><button type="button" class="more" aria-expanded="false" data-n="${old.length}">이전 기록 ${old.length}개 더 보기</button>`:'');
@@ -876,7 +875,7 @@ $('#aclist').innerHTML=[...ACTS.map(a=>({k:'act',o:a,d:TD.act[a.id],date:a.date,
  const yr=d=>d.replace(/\s/g,'');
  const RL={cheil:'A/B 테스트·분석',linkareer:'서비스 기획',q:'서비스 기획',sling:'학습콘텐츠 매니저',dreambase:'PM 어시스턴트'};
  const blocks=[
-  ['01','Experience','#experience',CAREERS.length+'곳',CAREERS.map(c=>L('career',c.id,c.title.replace(' Cheil Worldwide','')+`<small class="rl">${RL[c.id]||''}</small>`,c.date.split('—')[0].trim().slice(0,4)+(c.tag==='NOW'?'—':'')))],
+  ['01','Experience','#experience',CAREERS.length+'곳',CAREERS.slice(0,3).map(c=>L('career',c.id,c.title.replace(' Cheil Worldwide','')+`<small class="rl">${RL[c.id]||''}</small>`,c.date.split('—')[0].trim().slice(0,4)+(c.tag==='NOW'?'—':''))).concat([`<li class="sub"><a href="#experience">+ 이전 경력 ${CAREERS.length-3}곳 포함 전체 보기</a></li>`])],
   ['02','AX Projects','#ax',G.pAx.length+'개',
     G.pAx.map(id=>L('project',id,pr(id).title.replace('× Adobe Target','× Target'),yr(pr(id).meta[1]).slice(0,4)))],
   ['03','Contests & Awards','#contests','5건',[
