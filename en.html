@@ -990,21 +990,18 @@ document.querySelectorAll('#glance [data-go]').forEach(el=>{const go=()=>{const 
  addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()}}
 
 
-/* hero honeycomb */
+/* hero dot grid */
 {const C=document.getElementById('hexfx');if(C&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
- const H=C.parentElement,X=C.getContext('2d'),R=17,W3=Math.sqrt(3)*R,RAD=210;let w=0,h=0,dpr=1,mx=-999,my=-999,cx=-999,cy=-999,a=0,ta=0,raf=0;
- const size=()=>{const r=C.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);w=r.width;h=r.height;C.width=w*dpr;C.height=h*dpr;X.setTransform(dpr,0,0,dpr,0,0)};
- const hex=(x,y,r)=>{X.beginPath();for(let i=0;i<6;i++){const t=Math.PI/3*i+Math.PI/6;X.lineTo(x+r*Math.cos(t),y+r*Math.sin(t))}X.closePath()};
- const draw=()=>{cx+=(mx-cx)*.45;cy+=(my-cy)*.45;a+=(ta-a)*.2;X.clearRect(0,0,w,h);
-  if(a>.01){const rows=Math.ceil(h/(R*1.5))+1,cols=Math.ceil(w/W3)+1,t=performance.now()/1000;
-   for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const x=i*W3+(j%2?W3/2:0),y=j*R*1.5,d=Math.hypot(x-cx,y-cy);if(d>RAD)continue;
-    const k=1-d/RAD,f=k*k*a,mix=Math.min(1,d/RAD*1.6);
-    const col=`rgba(${Math.round(255-(255-232)*mix)},${Math.round(45+(255-45)*mix)},${Math.round(142-(142-58)*mix)},`;
-    hex(x,y,R-1.5);X.strokeStyle=col+(f*.85)+')';X.lineWidth=1;X.stroke();
-    if(k>.72&&Math.sin(t*3+i*1.7+j*2.3)>.55){X.fillStyle=col+(f*.16)+')';X.fill()}}}
-  if(a>.01||ta>0)raf=requestAnimationFrame(draw);else raf=0};
- const kick=()=>{if(!raf)raf=requestAnimationFrame(draw)};
- size();addEventListener('resize',size);
+ const H=C.parentElement,X=C.getContext('2d'),G=22,RAD=170;let w=0,h=0,dpr=1,mx=-999,my=-999,cx=-999,cy=-999,a=0,ta=0,raf=0;
+ const size=()=>{const r=C.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);w=r.width;h=r.height;C.width=w*dpr;C.height=h*dpr;X.setTransform(dpr,0,0,dpr,0,0);draw(true)};
+ const draw=once=>{cx+=(mx-cx)*.5;cy+=(my-cy)*.5;a+=(ta-a)*.22;X.clearRect(0,0,w,h);
+  const ox=(w%G)/2,oy=10;
+  for(let y=oy;y<h;y+=G)for(let x=ox;x<w;x+=G){const d=Math.hypot(x-cx,y-cy),k=d<RAD?(1-d/RAD):0,e=k*k*(3-2*k)*a;
+   const r=.9+e*1.6;X.beginPath();X.arc(x,y,r,0,6.283);
+   X.fillStyle=e>.02?`rgba(255,45,142,${.18+e*.62})`:'rgba(17,17,19,.07)';X.fill()}
+  if(!once&&(a>.01||ta>0))raf=requestAnimationFrame(()=>draw());else raf=0};
+ const kick=()=>{if(!raf)raf=requestAnimationFrame(()=>draw())};
+ addEventListener('resize',size);size();
  H.addEventListener('pointermove',e=>{const r=C.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;if(cx<-900){cx=mx;cy=my}ta=1;kick()});
  H.addEventListener('pointerleave',()=>{ta=0;kick()});}}
 /* mobile menu */
