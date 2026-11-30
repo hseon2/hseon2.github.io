@@ -214,6 +214,7 @@ footer a:hover{color:var(--ink)}
 .steps span{font-size:13px;padding:5px 12px;border-radius:30px;background:var(--soft);color:var(--ink2)}
 .steps span.link{cursor:pointer;background:#f7ffc2;color:var(--ink);font-weight:600}
 .steps span.link:hover{background:var(--y)}
+.prj{display:flex;flex-direction:column;gap:8px}.prj-i{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff}.prj-i>div{flex:1;min-width:0}.prj-i b{font-size:15px;font-weight:650;letter-spacing:-.02em;line-height:1.4}.prj-i small{margin-left:8px;font-size:12px;color:var(--muted);white-space:nowrap}.prj-i span{display:block;margin-top:4px;font-size:13.5px;line-height:1.6;color:var(--ink2)}.prj-i i{flex:none;font-style:normal;color:var(--muted);font-size:16px}.prj-i.go{cursor:pointer;transition:border-color .2s,background .2s}.prj-i.go:hover{border-color:var(--ink);background:var(--soft)}
 .rel{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.rel span{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;line-height:1.3;padding:5px 10px;border-radius:8px;background:#f7ffc2;color:var(--ink);font-weight:600;cursor:pointer}.rel span:hover{background:var(--y)}.rel i{font-style:normal;color:var(--muted)}
 .sheet-nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}
 .sheet-nav button{font-size:15px;font-weight:600;line-height:1.4}
@@ -435,7 +436,7 @@ a.cpy.done{border-color:var(--ink);color:var(--ink)}
 </head>
 <body>
 <header class="top" id="top"><div class="col"><a class="logo" href="#home">HEESEON<i>.</i></a>
-  <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="gnb" aria-label="메뉴 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav aria-label="섹션 이동" id="gnb"><a href="#index">Index</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contests">Contests</a></nav><div class="lang" role="group" aria-label="언어 선택"><a class="on" aria-current="true">KO</a><a href="en.html">EN</a></div></div></header>
+  <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="gnb" aria-label="메뉴 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav aria-label="섹션 이동" id="gnb"><a href="#index">Index</a><a href="#experience">Experience</a><a href="#ax">AX Products</a><a href="#projects">Projects</a><a href="#contests">Contests</a></nav><div class="lang" role="group" aria-label="언어 선택"><a class="on" aria-current="true">KO</a><a href="en.html">EN</a></div></div></header>
 
 <main class="col" id="home">
   <section class="hero">
@@ -464,8 +465,11 @@ a.cpy.done{border-color:var(--ink);color:var(--ink)}
 
   <section class="s rv" id="experience"><h2>Experience<small>경력</small></h2><div id="elist"></div></section>
 
-  <section class="s rv" id="projects"><h2>Projects<small>회사 프로젝트</small></h2>
+  <section class="s rv" id="ax"><h2>AX Products<small>사내 AX 솔루션</small></h2>
     <div class="grp-h"><b>제일기획</b><span>현업에서 반복되던 문제를 직접 만든 AX 프로덕트로 해결</span></div><div id="pAx"></div>
+  </section>
+
+  <section class="s rv" id="projects"><h2>Projects<small>서비스 기획 프로젝트</small></h2>
     <div class="grp-h"><b>링커리어</b><span>대학생 커리어 플랫폼의 신규 홈과 기능 개선</span></div><div id="pPrev"></div>
   </section>
 
@@ -508,7 +512,7 @@ const PROJECTS = [
     kpi:[['2명×2일 → 1명×1일↓','테스트 1건 분석·리포트'],['8단계','E2E 워크플로 통합']], chips:['React · TS','Python','Gemini AI'],
     m:{ eyebrow:'01 · AI · INTERNAL PLATFORM', sub:'Optimize + Experience — A/B 테스트 요청부터 리포트까지, E2E 운영 플랫폼',
       kv:[['ROLE','프로세스 분석 · 문제 정의 · 기능 기획 · 분석 로직 정의 · MVP 개발 · QA'],['PERIOD','핵심 기능 1개월 구축 → 4~5개월 고도화'],['STACK','React · TypeScript · Node/Express · Python · Supabase · Gemini AI']],
-      impact:[['2명 × 약 2일','기존 · 테스트 1건 기간 산정 및 분석·리포트'],['1명 × 1일 미만','플랫폼 적용 후 동일 업무'],['8 Stages','Request부터 Report까지 하나의 Pipeline']],
+      impact:[['2명 × 약 2일','기존 · 테스트 1건 기간 산정 및 분석·리포트'],['1명 × 1일 미만','플랫폼 적용 후 동일 업무']],
       blocks:[
         ['FLOW','<div class="fx"><div class="fleg"><span class="lg a">자동화</span><span class="lg i">AI 보조</span><span class="lg h">사람이 판단 · 기록은 한곳에</span></div><div class="f8"><div class="fn h"><i>01</i><b>Request</b><small>요건 접수</small></div><div class="fn h"><i>02</i><b>Review</b><small>개발 가능성 확인</small></div><div class="fn a"><i>03</i><b>Sample Size</b><small>테스트 기간 자동 계산</small></div><div class="fn i"><i>04</i><b>Scenario</b><small>AI 초안 · PPTX 자동 생성</small></div><div class="fn h"><i>05</i><b>Development</b><small>사이트별 개발 카드</small></div><div class="fn i"><i>06</i><b>QA</b><small>QA URL 자동 생성</small></div><div class="fn a"><i>07</i><b>Analysis</b><small>z-test 유의성 자동 판정</small></div><div class="fn a"><i>08</i><b>Report</b><small>AI 인사이트 · Excel/PDF</small></div></div><div class="ba"><div><em>Before</em>이메일 · Excel · PPT · Jira · AA Workspace를 오가며 수작업</div><span class="ar">→</span><div class="on"><em>After</em>하나의 Workflow에서 요청부터 리포트까지</div></div></div>'],
         ['SCREENS','<div class="sgrid"><a href="img/ab-ops/overview.jpg" target="_blank" rel="noopener"><img src="img/ab-ops/overview.jpg" alt="Overview · 전체 테스트 현황" loading="lazy"><span>Overview · 전체 테스트 현황</span></a><a href="img/ab-ops/ss1.jpg" target="_blank" rel="noopener"><img src="img/ab-ops/ss1.jpg" alt="Sample Size · 데이터 입력" loading="lazy"><span>Sample Size · 데이터 입력</span></a><a href="img/ab-ops/ss2.jpg" target="_blank" rel="noopener"><img src="img/ab-ops/ss2.jpg" alt="Sample Size · 국가별 예상 기간" loading="lazy"><span>Sample Size · 국가별 예상 기간</span></a><a href="img/ab-ops/ms1.jpg" target="_blank" rel="noopener"><img src="img/ab-ops/ms1.jpg" alt="Milestone · 일정 자동 계산" loading="lazy"><span>Milestone · 일정 자동 계산</span></a><a href="img/ab-ops/ms2.jpg" target="_blank" rel="noopener"><img src="img/ab-ops/ms2.jpg" alt="Milestone · 테스트별 저장" loading="lazy"><span>Milestone · 테스트별 저장</span></a><a href="img/ab-ops/scen.jpg" target="_blank" rel="noopener"><img src="img/ab-ops/scen.jpg" alt="Scenario · AI 초안" loading="lazy"><span>Scenario · AI 초안</span></a><a href="img/ab-ops/dev.jpg" target="_blank" rel="noopener"><img src="img/ab-ops/dev.jpg" alt="Activity Development" loading="lazy"><span>Activity Development</span></a><a href="img/ab-ops/qa.jpg" target="_blank" rel="noopener"><img src="img/ab-ops/qa.jpg" alt="QA & Activation · URL 자동 생성" loading="lazy"><span>QA & Activation · URL 자동 생성</span></a><a href="img/ab-ops/ana.jpg" target="_blank" rel="noopener"><img src="img/ab-ops/ana.jpg" alt="Analysis · 유의성 판정·AI 인사이트" loading="lazy"><span>Analysis · 유의성 판정·AI 인사이트</span></a></div><p class="note">실제 데이터·테스트명은 흐리게 처리했어요.</p>'],
@@ -524,7 +528,7 @@ const PROJECTS = [
     chips:['Chrome Extension','Local LLM','Claude Code'],
     m:{ eyebrow:'02 · AI · QA ENABLEMENT', sub:'사내 AX 공모전 93개 팀 중 본선 10팀(AX Champion) 선정 · 2026.11 본선 발표',
       kv:[['ROLE','Pain Point 정의 · 기능/UX 설계 · 프로토타이핑 · 구현'],['FORM','설치형 Chrome Extension (사이드 패널)'],['STACK','Claude Code · Local LLM']],
-      impact:[['Top 10 / 93','사내 AX 공모전 본선'],['3 Tabs','QA 모드 · 태깅 확인 · 태깅 사전'],['0 DevTools','클릭 중심의 QA 흐름']],
+      impact:[['Top 10 / 93','사내 AX 공모전 본선']],
       blocks:[
         ['PROBLEM','A/B 테스트 QA에서 디자인 검수, 태깅 확인, 테스트 액티비티 문의 대응을 위해 개발자 도구를 오가며 요소를 찾고 값을 확인하는 수작업이 반복되었습니다. 개발 지식이 없으면 QA 자체가 어려운 구조였습니다.'],
         ['SOLUTION','반복 탐색과 수작업을 브라우저 사이드 패널의 <b>QA 모드 · 태깅 확인 · 태깅 사전</b> 3개 탭으로 통합해, 누구나 클릭만으로 확인할 수 있게 설계했습니다.'],
@@ -536,7 +540,7 @@ const PROJECTS = [
     kpi:[['×1.5','2년간 거버넌스 티켓 증가'],['Daily 09:00','JIRA·Target 자동 동기화']], chips:['Jira × Target API','Local LLM','RAG'],
     m:{ eyebrow:'03 · AI · GOVERNANCE', sub:'JIRA × Adobe Target 거버넌스 운영 효율화 플랫폼 (구 JIRA AI Assistant)',
       kv:[['ROLE','기획 · 설계 · 개발 · 배포 운영'],['DATA','JIRA REST · Adobe Target · Adobe Analytics API'],['STACK','Python · FastAPI · PostgreSQL · Ollama · 하이브리드 검색']],
-      impact:[['약 1.5배','2년간 거버넌스 티켓 증가 (인력은 유지·축소)'],['자동 매핑','공통 키 없는 티켓 ↔ 액티비티 연결'],['사내망 운영','외부 SaaS 없이 보안 환경 내 AI 적용']],
+      impact:[['약 1.5배','2년간 거버넌스 티켓 증가 (인력은 유지·축소)']],
       blocks:[
         ['FLOW','<div class="nx"><div class="nc"><em>데이터</em><ul><li>JIRA 티켓 · 코멘트</li><li>Adobe Target 액티비티</li><li>Adobe Analytics (A4T)</li></ul></div><span class="ar">→</span><div class="nc core"><em>플랫폼 · 사내망 서버</em><ul><li>매일 09:00 자동 동기화</li><li>공통 키 없이 티켓 ↔ 액티비티 자동 매핑</li><li>개인정보 마스킹 후 저장</li></ul></div><span class="ar">→</span><div class="nc"><em>결과</em><ul class="o"><li><b>Daily Review</b>최신 코멘트 AI 요약 · 상태 불일치 확인</li><li><b>AT Activities</b>액티비티 · 연결 티켓 · 결과를 한 화면에</li><li><b>Weekly Monitoring</b>Tableau 대체 · 보고 엑셀·메일 초안</li><li><b>AI Q&A</b>RAG로 티켓 근거와 함께 답변</li></ul></div></div>'],
         ['BACKGROUND','거버넌스 티켓은 매년 늘어나는데 인력은 그대로인 상황에서, 수작업 중심 운영으로는 대응에 한계가 있었습니다.'],
@@ -560,7 +564,7 @@ const PROJECTS = [
     kpi:[['100%','거버넌스 준수율 달성'],['2일','본부 Tableau 공유회']], chips:['Tableau','Jira','Adobe Target'],
     m:{ eyebrow:'05 · DATA · MONITORING', sub:'JIRA × Adobe Target 데이터 기반 거버넌스 모니터링',
       kv:[['ROLE','대시보드 운영 · 개선 · 사내 발표'],['PERIOD','2024 수동 업데이트 → 2025 자동화'],['TOOLS','Tableau · Jira · Adobe Target']],
-      impact:[['100%','JIRA 티켓 네이밍·승인 규칙 준수율'],['5 Views','하나의 스토리로 묶은 대시보드'],['2일 × 2시간','본부 대상 Tableau 공유회']],
+      impact:[['100%','JIRA 티켓 네이밍·승인 규칙 준수율'],['2일 × 2시간','본부 대상 Tableau 공유회']],
       blocks:[
         ['CONTEXT','A/B 테스트와 개인화 시나리오는 Jira 티켓으로 관리되고, 실제 실행은 Adobe Target 액티비티로 생성됩니다. 각 티켓의 네이밍·승인 규칙 준수 여부를 지속적으로 확인해야 했습니다.'],
         ['WHAT I DID',{list:['Jira와 Target 데이터를 연동한 Tableau 대시보드로 거버넌스 모니터링 운영','2024년 수동 업데이트 버전에서 2025년 Target 자동화 대시보드로 개선','Weekly Governance · AT Activity Status · AT & JIRA · Raw Data 등 여러 대시보드를 하나의 Story로 구성']}],
@@ -572,7 +576,7 @@ const PROJECTS = [
     kpi:[['3종','PC · MO · CMS 화면설계서'],['10+','와이어프레임 이터레이션']], chips:['Desk Research','User Interview','Storyboard'],
     m:{ eyebrow:'06 · SERVICE PLANNING', sub:'대기업 신입 공채·인턴을 준비하는 취준생을 위한 채용홈 기획',
       kv:[['ROLE','문제 정의 · 리서치 · 화면 기획 · 화면설계서 작성'],['PERIOD','2024.04 — 2024.06'],['OUTPUT','PC v1.1.1 · MO v1.1.0 · CMS v0.2 화면설계서']],
-      impact:[['25세+','유입 정체 타깃 재정의'],['6명','타깃 사용자 인터뷰'],['3종','PC · MO · CMS 설계서 완성']],
+      impact:[['6명','타깃 사용자 인터뷰'],['3종','PC · MO · CMS 설계서 완성']],
       blocks:[
         ['RESULT','리서치와 인터뷰에서 찾은 핵심 니즈 <b>“놓치지 않는 것”</b>을 바탕으로, 합격 콘텐츠를 전면에 둔 신입/인턴 홈을 기획했습니다. <b>PC·MO·CMS 화면설계서</b>를 전담 작성했고, 아래 화면으로 실제 출시되었습니다.'],['주요 화면','<div class="sgrid top"><a href="img/linkareer/sec-usp.jpg" target="_blank" rel="noopener"><img src="img/linkareer/sec-usp.jpg" alt="USP 문구 · 실시간 인기 공고 큐레이션" loading="lazy"><span>USP 문구 · 실시간 인기 공고 큐레이션</span></a><a href="img/linkareer/sec-content.jpg" target="_blank" rel="noopener"><img src="img/linkareer/sec-content.jpg" alt="합격 콘텐츠 · 자소서·인적성·면접 후기" loading="lazy"><span>합격 콘텐츠 · 자소서·인적성·면접 후기</span></a><a href="img/linkareer/sec-guide.jpg" target="_blank" rel="noopener"><img src="img/linkareer/sec-guide.jpg" alt="기업별 합격 가이드" loading="lazy"><span>기업별 합격 가이드</span></a><a href="img/linkareer/sec-qa.jpg" target="_blank" rel="noopener"><img src="img/linkareer/sec-qa.jpg" alt="현직자 Q&A · 멘토 답변" loading="lazy"><span>현직자 Q&A · 멘토 답변</span></a><a href="img/linkareer/sec-jobs.jpg" target="_blank" rel="noopener"><img src="img/linkareer/sec-jobs.jpg" alt="나에게 딱! 맞는 공고 · 직무·기업 형태별" loading="lazy"><span>나에게 딱! 맞는 공고 · 직무·기업 형태별</span></a></div>'],['출시 화면','<div class="dev"><div class="dev-t" role="tablist"><button type="button" class="on" data-d="pc">PC</button><button type="button" data-d="mo">MO</button></div><div class="dev-f pc" data-d="pc"><a href="img/linkareer/live-pc.jpg" target="_blank" rel="noopener"><img src="img/linkareer/live-pc.jpg" alt="신입/인턴 홈 · PC" loading="lazy"></a></div><div class="dev-f mo" data-d="mo" hidden><a href="img/linkareer/live-mo.jpg" target="_blank" rel="noopener"><img src="img/linkareer/live-mo.jpg" alt="신입/인턴 홈 · MO" loading="lazy"></a></div></div><p class="note">실제 출시된 신입/인턴 홈 화면이에요. 계정 정보는 흐리게 처리했어요. 스크롤해서 볼 수 있어요.</p>'],
         ['PROBLEM','‘채용’ 키워드 검색 시 공고가 상위 노출되지 않고, <b>25세 이상 사용자가 유입되지 않는</b> 문제가 있었습니다. 대학생 커리어 관리에서 구직자 커리어 플랫폼으로 확장하려면 25세 이상 유저의 재방문을 만드는 것이 우선이라고 판단했습니다.'],
@@ -627,13 +631,15 @@ const CAREERS=[
   sub:'글로벌 Samsung.com UX A/B 테스트·개인화 운영과 AI 기반 업무 효율화',
   kv:[['TEAM','Samsung.com Analytics UX'],['PERIOD','2024.07.15 — 재직 중'],['TOOLS','Adobe Target · Adobe Analytics · Contentsquare · Jira · Confluence · Tableau']],
   impact:[['2명×2일 → 1명×1일↓','분석 자동화 플랫폼 · 테스트 1건 분석·리포트'],['Top 10 / 93','사내 AX 공모전 본선'],['100%','A/B 테스트 거버넌스 준수율']],
-  blocks:[['주요 업무',{list:['<b>A/B 테스트·개인화 기획</b> — Samsung.com의 UX/UI Pain Point와 사용자 그룹을 파악해 가설을 세우고, 테스트 시나리오와 KPI·Guardrail 지표 설계','<b>A/B 테스트 운영</b> — Adobe Target 기반 A/B 테스트·개인화(PZN) 운영과 QA','<b>성과 분석·리포팅</b> — Adobe Analytics로 주요 KPI·Guardrail 지표 성과 분석과 결과 리포트, Contentsquare 행동·히트맵 분석',['<b>A/B 테스트 거버넌스</b> — JIRA × Adobe Target 데이터를 연동한 Tableau 대시보드로 네이밍 규칙 준수율 100% 모니터링, 본부 Tableau 공유회 발표 (2025.05)',['governance-dashboard']],'<b>글로벌 협업</b> — JIRA·Confluence 기반 클라이언트·본사·해외 법인 커뮤니케이션, Adobe Target 거버넌스 영어 온보딩 세션 진행',['<b>AI 업무 효율화</b> — A/B 테스트 업무 통합·분석 자동화 플랫폼, 글로벌 거버넌스 효율화 시스템, S.COM QA Toolkit 기획·개발, 사내망 서버·로컬 LLM PoC 등 보안 환경에서 운영',['ab-ops','ab-governance','qa-toolkit']]]}],
+  blocks:[['주요 업무',{list:['<b>A/B 테스트·개인화 기획</b> — Samsung.com의 UX/UI Pain Point와 사용자 그룹을 파악해 가설을 세우고, 테스트 시나리오와 KPI·Guardrail 지표 설계','<b>A/B 테스트 운영</b> — Adobe Target 기반 A/B 테스트·개인화(PZN) 운영과 QA','<b>성과 분석·리포팅</b> — Adobe Analytics로 주요 KPI·Guardrail 지표 성과 분석과 결과 리포트, Contentsquare 행동·히트맵 분석','<b>A/B 테스트 거버넌스</b> — 네이밍 규칙 준수율 100% 모니터링, 본부 Tableau 공유회 발표 (2025.05)','<b>글로벌 협업</b> — JIRA·Confluence 기반 클라이언트·본사·해외 법인 커뮤니케이션, Adobe Target 거버넌스 영어 온보딩 세션 진행']}],
+   ['프로젝트',{projects:[['ab-ops','요청부터 리포트까지 8단계를 하나로 묶고, 반복 분석을 자동화','2025—2026'],['ab-governance','Jira × Adobe Target 연동으로 해외 법인 테스트 현황 리뷰·모니터링 자동화','2026'],['qa-toolkit','클릭만으로 끝나는 QA 크롬 확장 프로그램, 사내 AX 공모전 본선 Top 10','2026'],['governance-dashboard','JIRA × Adobe Target 데이터를 연동한 거버넌스 Tableau 대시보드','2025']]}],
    ['LIFECYCLE',{steps:['Test Idea','Hypothesis · KPI','Target 운영','Analytics 분석','Report']}]
    ]},
  {id:'linkareer',f:1,date:'2024.01 — 2024.06',title:'링커리어',role:'기획팀 · 인턴 → 팀원',tag:'PLATFORM',start:24,len:6,color:'var(--yellow)',
   sub:'대학생 커리어관리 플랫폼 ‘링커리어(App/Web)’ 서비스 기획',
   kv:[['TEAM','기획팀'],['PERIOD','인턴 2024.01.30 — 04.29 · 팀원 04.30 — 06.25'],['COLLAB','개발 · 디자인 · QA · 마케팅']],
-  blocks:[['주요 업무',{list:[['<b>멘토 게시판 개선</b> — CMS 데이터·정책 분석으로 신규 멘토 온보딩 문제 정의, 프로필·답변하기 UX 개선',['linkareer-mentor']],['<b>신입/인턴 홈 기획</b> — 25세 이상 유저 유입 문제에서 출발해 리서치부터 PC·MO·CMS 화면설계서까지 전담',['linkareer-recruit-home']],'서비스 메뉴 UX/UI 개선, 신규 기능 일정 관리 및 이슈 파악','데일리 스크럼 기반 유관 부서 협업 리드 (Slack)']}],
+  blocks:[['주요 업무',{list:['서비스 메뉴 UX/UI 개선, 신규 기능 일정 관리 및 이슈 파악','데일리 스크럼 기반 유관 부서 협업 리드 (Slack)']}],
+   ['프로젝트',{projects:[['linkareer-mentor','CMS 데이터·정책 분석으로 신규 멘토 온보딩 문제 정의, 프로필·답변하기 UX 개선','2024.01—04'],['linkareer-recruit-home','리서치부터 PC·MO·CMS 화면설계서까지 전담한 신규 홈 기획','2024.04—06']]}],
    ['RESULT','인턴 기간 멘토 게시판 기능 개선을 마치고 팀원으로 전환되어 신입/인턴 홈을 기획했습니다. 신입/인턴 홈 화면설계서 PC v1.1.1 · MO v1.1.0 · CMS v0.2를 완성했습니다.']
    ]},
  {id:'q',f:0,date:'2023.03 — 2023.09',title:'지원센터큐',role:'온라인사업팀 · 서비스 기획',tag:'WEB',start:14,len:7,color:'var(--ink)',fg:'var(--yellow)',
@@ -643,8 +649,9 @@ const CAREERS=[
  {id:'sling',f:1,date:'2022.12 — 2023.02',title:'슬링',role:'ORZO Squad · 학습콘텐츠 매니저 인턴',tag:'EDTECH',start:11,len:3,color:'var(--pink)',fg:'#fff',
   sub:'태블릿 학습 앱 ‘ORZO’ 프리미엄 콘텐츠 및 신규 기능 기획',
   kv:[['TEAM','ORZO Squad'],['PERIOD','2022.12.26 — 2023.02.28'],['PRODUCT','ORZO (App)']],
-  impact:[['32권','‘가벼운 모의고사’ 시리즈 출시'],['자동화','콘텐츠 업데이트 방안 구축'],['2종','신규 콘텐츠·기능 출시']],
-  blocks:[['홈 화면 개편','<div class="sgrid tall"><a href="img/orzo/before.jpg" target="_blank" rel="noopener"><img src="img/orzo/before.jpg" alt="AS-IS · 개편 전 홈" loading="lazy"><span>AS-IS · 개편 전 홈</span></a><a href="img/orzo/after.jpg" target="_blank" rel="noopener"><img src="img/orzo/after.jpg" alt="TO-BE · 공부 노하우·가벼운 모의고사 추가" loading="lazy"><span>TO-BE · 공부 노하우·가벼운 모의고사 추가</span></a></div><p class="note">ORZO 태블릿 앱 홈 화면 개편 전후예요.</p>'],['주요 업무',{list:['서비스 홈 화면 내 프리미엄 콘텐츠 기획','기출 문제 데이터 기반 ‘가벼운 모의고사’ 콘텐츠 기획','서비스 이용 가이드 ‘ORZO가 알려주는 공부 노하우’ 기획','개발팀 커뮤니케이션 리드']}],['RESULT','‘가벼운 모의고사’ 고3 국·영·수 22권, 고2 국·영 10권 출시 및 콘텐츠 업데이트 자동화 방안 구축, ‘ORZO가 알려주는 공부 노하우’ 출시']]},
+  impact:[['32권','‘가벼운 모의고사’ 시리즈 출시'],['2종','신규 콘텐츠·기능 출시']],
+  blocks:[['홈 화면 개편','<div class="sgrid tall"><a href="img/orzo/before.jpg" target="_blank" rel="noopener"><img src="img/orzo/before.jpg" alt="AS-IS · 개편 전 홈" loading="lazy"><span>AS-IS · 개편 전 홈</span></a><a href="img/orzo/after.jpg" target="_blank" rel="noopener"><img src="img/orzo/after.jpg" alt="TO-BE · 공부 노하우·가벼운 모의고사 추가" loading="lazy"><span>TO-BE · 공부 노하우·가벼운 모의고사 추가</span></a></div><p class="note">ORZO 태블릿 앱 홈 화면 개편 전후예요.</p>'],['주요 업무',{list:['서비스 홈 화면 내 프리미엄 콘텐츠 기획','개발팀 커뮤니케이션 리드']}],
+   ['프로젝트',{projects:[['','기출 문제 데이터 기반 학습 콘텐츠, 고3 국어·영어·수학 22권 · 고2 국어·영어 10권 출시','','‘가벼운 모의고사’ 시리즈'],['','공부 노하우·학습 콘텐츠·앱 기능을 추천하는 서비스 이용 가이드','','‘ORZO가 알려주는 공부 노하우’']]}],['RESULT','‘가벼운 모의고사’ 고3 국·영·수 22권, 고2 국·영 10권 출시 및 콘텐츠 업데이트 자동화 방안 구축, ‘ORZO가 알려주는 공부 노하우’ 출시']]},
  {id:'dreambase',f:0,date:'2022.01 — 2022.03',title:'드림베이스',role:'PM 어시스턴트',tag:'EDU',start:0,len:3,color:'var(--yellow)',
   sub:'학교 단체 대상 메타버스 진로·진학 프로그램 기획 및 운영',
   kv:[['ROLE','PM 어시스턴트'],['PERIOD','2022.01.01 — 2022.03.31'],['TARGET','중학교 단체']],
@@ -743,7 +750,7 @@ if(PHOTO)$('#ava').innerHTML=`<img src="${PHOTO}" alt="이희선 프로필 사�
 
 /* projects by group */
 const KIND_LB={};
-const G={pAx:['ab-governance','ab-ops'],pPrev:['linkareer-recruit-home','linkareer-mentor']};
+const G={pAx:['ab-ops','ab-governance','qa-toolkit'],pPrev:['linkareer-recruit-home','linkareer-mentor']};
 const pItem=id=>{const p=pr(id);return it('project',id,p.meta[1].replace(/\s/g,''),`${KIND_LB[id]?`<div class="klb">${KIND_LB[id]}</div>`:''}<div class="tt">${p.title}${p.pill?`<em>${p.pill.replace(/^[^A-Za-z0-9가-힣]+/,'')}</em>`:''}</div><div class="ds">${p.desc}</div>${fm(id)?`<div class="res">${fm(id)}</div>`:''}<div class="meta"><b>${ROLE[id]}</b> · ${p.chips.join(' · ')}</div>`)};
 Object.entries(G).forEach(([el,ids])=>$('#'+el).innerHTML=ids.map(pItem).join(''));
 /* experience */
@@ -784,17 +791,18 @@ $('#aclist').innerHTML=[...ACTS.map(a=>({k:'act',o:a,d:TD.act[a.id],date:a.date,
  const RL={cheil:'A/B 테스트·분석',linkareer:'서비스 기획',q:'서비스 기획',sling:'학습콘텐츠 매니저',dreambase:'PM 어시스턴트'};
  const blocks=[
   ['01','Experience','#experience',CAREERS.length+'곳',CAREERS.map(c=>L('career',c.id,c.title.replace(' Cheil Worldwide','')+`<small class="rl">${RL[c.id]||''}</small>`,c.date.split('—')[0].trim().slice(0,4)+(c.tag==='NOW'?'—':'')))],
-  ['02','Projects','#projects',(G.pAx.length+G.pPrev.length)+'개',[
-    ...G.pAx.map(id=>L('project',id,pr(id).title+'<small class="rl">제일기획</small>',yr(pr(id).meta[1]).slice(0,4))),
+  ['02','AX Products','#ax',G.pAx.length+'개',
+    G.pAx.map(id=>L('project',id,pr(id).title+'<small class="rl">제일기획</small>',yr(pr(id).meta[1]).slice(0,4)))],
+  ['03','Projects','#projects',G.pPrev.length+'개',[
     ...G.pPrev.map(id=>L('project',id,pr(id).title.replace('링커리어 ','')+'<small class="rl">링커리어</small>','2024'))]],
-  ['03','Contests & Awards','#contests','5건',[
+  ['04','Contests & Awards','#contests','5건',[
     L('award','ax','사내 AX 공모전','2026','<span class="mk2" style="margin-left:6px;font-size:12px;color:var(--ink)">Top 10</span>'),
     L('project','ringle','링글 AI 공모전','2026','<span class="mk2" style="margin-left:6px;font-size:12px;color:var(--ink)">Top 14</span>'),
     L('award','flink','모바일 앱 아이디어 공모전','2023','<span class="mk2" style="margin-left:6px;font-size:12px;color:var(--ink)">대상</span>'),
     L('award','elect','전자랜드 캐릭터 공모전','2022'),L('award','adobe-class','이것이 어도비 클라쓰','2020')]],
-  ['04','Certifications','#certs',CERTS.length+'개',[...CERTS].sort((a,b)=>TD.cert[b.id].localeCompare(TD.cert[a.id])).map(c=>L('cert',c.id,c.title.replace(' Business Practitioner',' BP').replace(' 데이터분석 준전문가','').replace(' SQL 개발자',''),TD.cert[c.id].slice(0,4)))],
-  ['05','Education','#education','학사',['<li><b>서울대학교 교육학 · 정보문화학</b><span>2024</span></li>','<li><b>GPA 4.12 / 4.3</b><span></span></li>']],
-  ['06','Activities','#activities',(ACTS.length+2)+'건',[...ACTS].sort((a,b)=>TD.act[b.id].localeCompare(TD.act[a.id])).slice(0,5).map(a=>L('act',a.id,a.title,TD.act[a.id].slice(0,4))).concat([`<li class="sub"><a href="#activities">+ 교육 수료 포함 전체 보기</a></li>`])]
+  ['05','Certifications','#certs',CERTS.length+'개',[...CERTS].sort((a,b)=>TD.cert[b.id].localeCompare(TD.cert[a.id])).map(c=>L('cert',c.id,c.title.replace(' Business Practitioner',' BP').replace(' 데이터분석 준전문가','').replace(' SQL 개발자',''),TD.cert[c.id].slice(0,4)))],
+  ['06','Education','#education','학사',['<li><b>서울대학교 교육학 · 정보문화학</b><span>2024</span></li>','<li><b>GPA 4.12 / 4.3</b><span></span></li>']],
+  ['07','Activities','#activities',(ACTS.length+2)+'건',[...ACTS].sort((a,b)=>TD.act[b.id].localeCompare(TD.act[a.id])).slice(0,5).map(a=>L('act',a.id,a.title,TD.act[a.id].slice(0,4))).concat([`<li class="sub"><a href="#activities">+ 교육 수료 포함 전체 보기</a></li>`])]
  ];
  $('#idx').innerHTML=blocks.map(([n,t,h,c,items])=>`<div class="ib"><h3><a href="${h}"><i>${n}</i>${t}</a><span>${c}</span></h3><ul>${items.join('')}</ul></div>`).join('')}
 
@@ -806,13 +814,14 @@ const CAT={project:'Project',career:'Experience',edu:'Education',cert:'Certifica
 function block([k,v]){let h='<h4>'+k+'</h4>';
   if(typeof v==='string')h+='<p>'+v+'</p>';
   else if(v.list)h+='<ul>'+v.list.map(x=>Array.isArray(x)?'<li>'+x[0]+'<div class="rel">'+x[1].map(id=>{const p=pr(id);return p?`<span data-open="project:${id}" role="button" tabindex="0">${p.title}<i>→</i></span>`:''}).join('')+'</div></li>':'<li>'+x+'</li>').join('')+'</ul>';
+  else if(v.projects)h+='<div class="prj">'+v.projects.map(([id,d,per,t])=>{const p=id&&pr(id);const tt=t||(p&&p.title)||'';return `<div class="prj-i${p?' go':''}"${p?` data-open="project:${id}" role="button" tabindex="0"`:''}><div><b>${tt}</b>${per?`<small>${per}</small>`:''}<span>${d}</span></div>${p?'<i>→</i>':''}</div>`}).join('')+'</div>';
   else if(v.steps)h+='<div class="steps">'+v.steps.map(x=>'<span>'+x+'</span>').join('')+'</div>';
   else if(v.links)h+='<div class="steps">'+v.links.map(id=>{const p=pr(id);return p?`<span class="link" data-open="project:${id}">${p.title} →</span>`:''}).join('')+'</div>';
   return h}
-const ORDER={project:['ab-governance','ab-ops','linkareer-recruit-home','linkareer-mentor','ringle'],career:CAREERS.map(c=>c.id)};
+const ORDER={project:['ab-ops','ab-governance','qa-toolkit','linkareer-recruit-home','linkareer-mentor','ringle'],career:CAREERS.map(c=>c.id)};
 function keepAnchor(el){if(!el||!SPLIT.matches)return;const y0=el.getBoundingClientRect().top,t0=performance.now();const f=()=>{const d=el.getBoundingClientRect().top-y0;if(Math.abs(d)>.5)scrollBy(0,d);if(performance.now()-t0<520)requestAnimationFrame(f)};requestAnimationFrame(f)}
 const MEDIA=new Set(['DEMO','ONE PAGE','SLIDES','SCREENS','CHARACTER','WIREFRAME','AS-IS · TO-BE','출시 화면','LIVE','주요 화면','KEY SCREENS','MyPath 기획','MyPath','NOWZ 나우즈 기획','NOWZ','홈 화면 개편','HOME REDESIGN','치타 기획','CHEETAH','홈페이지 디자인','WEBSITE']),FILEB=new Set(['자료','FILES','링크','LINK']);
-function ordered(bl){const r=b=>{const l=b[0],v=b[1];if(l==='RELATED')return 3;if(FILEB.has(l)||(typeof v==='string'&&v.indexOf('class="xlink')>-1))return 2;if(MEDIA.has(l))return 1;return 0};let o=bl.map((b,i)=>[r(b),i,b]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).map(x=>x[2]);const mv=(lab,after)=>{const i=o.findIndex(b=>b[0]===lab);if(i<0)return;const [b]=o.splice(i,1);let j=after();o.splice(j,0,b)};const lastText=()=>{let j=0;o.forEach((b,k)=>{if(r(b)===0)j=k+1});return j};mv('FLOW',()=>{const k=o.findIndex(b=>/^(SOLUTION|APPROACH)/.test(b[0]));return k<0?0:k+1});mv('RESULT',lastText);return o}
+function ordered(bl){const r=b=>{const l=b[0],v=b[1];if(l==='RELATED')return 3;if(FILEB.has(l)||(typeof v==='string'&&v.indexOf('class="xlink')>-1))return 2;if(MEDIA.has(l))return 1;return 0};let o=bl.map((b,i)=>[r(b),i,b]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).map(x=>x[2]);const mv=(lab,after)=>{const i=o.findIndex(b=>b[0]===lab);if(i<0)return;const [b]=o.splice(i,1);let j=after();o.splice(j,0,b)};const lastText=()=>{let j=0;o.forEach((b,k)=>{if(r(b)===0)j=k+1});return j};mv('FLOW',()=>{const k=o.findIndex(b=>/^(SOLUTION|APPROACH)/.test(b[0]));return k<0?0:k+1});mv('프로젝트',lastText);mv('PROJECTS',lastText);mv('RESULT',lastText);return o}
 function openItem(k,id,fromHash){const o=find(k,id);if(!o)return;
   if(!modal.classList.contains('open'))lastFocus=document.activeElement;
   const d=k==='project'?{...o.m,title:o.title}:o;
