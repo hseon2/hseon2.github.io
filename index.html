@@ -251,11 +251,13 @@ footer a:hover{color:var(--ink)}
   .sheet{width:100%;height:auto;max-height:86vh;max-height:86svh;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-radius:20px 20px 0 0;box-shadow:0 -20px 50px -30px #0000004d;transform:translateY(100%);transition:transform .38s cubic-bezier(.2,.8,.2,1)}
   .sheet.drag{transition:none}
   #mFull{display:grid}
-  .sheet{transition:transform .38s cubic-bezier(.2,.8,.2,1),max-height .3s ease}
-  body.full .modal{background:#fff}
-  body.full .sheet{max-height:none;height:100vh;height:max(100svh,calc(100dvh - 52px),calc(var(--vvh,0px) - 52px));border-radius:0;box-shadow:none}
-  body.full .sheet-top{border-radius:0;height:56px;padding-top:0}
+  /* mobile full view = a real page (no fixed overlay), so Safari's toolbars behave like on any page */
+  body.full>.top,body.full>main,body.full>footer{display:none!important}
+  body.full .modal{position:static!important;display:block!important;opacity:1!important;background:#fff!important;pointer-events:auto}
+  body.full .sheet{position:static!important;transform:none!important;height:auto!important;max-height:none!important;overflow:visible!important;border-radius:0!important;box-shadow:none!important;min-height:100vh}
+  body.full .sheet-top{position:sticky;top:0;border-radius:0;height:56px;padding-top:0}
   body.full .sheet-top:before{display:none}
+  .sheet{transition:transform .38s cubic-bezier(.2,.8,.2,1),max-height .3s ease}
   .sheet-top{height:64px;padding-top:8px;border-radius:20px 20px 0 0}
   .sheet-top:before{content:"";position:absolute;left:50%;top:8px;width:36px;height:4px;margin-left:-18px;border-radius:4px;background:#d9d9de}
   .sheet-hero h3{font-size:24px}
@@ -811,7 +813,8 @@ function openItem(k,id,fromHash){const o=find(k,id);if(!o)return;
   if(!fromHash)setURL(location.pathname+location.search+'#'+k+'-'+id);
   bind(modal);$('#mClose').focus({preventScroll:true})}
 (()=>{const v=window.visualViewport;if(!v)return;const f=()=>document.documentElement.style.setProperty('--vvh',v.height+'px');f();v.addEventListener('resize',f)})();
-function setFull(on){document.body.classList.toggle('full',on);const v=$('#mFull');v.querySelector('.ex').style.display=on?'none':'';v.querySelector('.co').style.display=on?'':'none';v.setAttribute('aria-pressed',on)}
+let fullY=0;const MOB=()=>matchMedia('(max-width:640px)').matches;
+function setFull(on){const was=document.body.classList.contains('full');if(MOB()&&on&&!was){fullY=scrollY;document.body.style.overflow='';document.body.classList.add('full');scrollTo({top:0,behavior:'instant'})}else if(MOB()&&!on&&was){document.body.classList.remove('full');if(modal.classList.contains('open'))document.body.style.overflow='hidden';scrollTo({top:fullY,behavior:'instant'})}document.body.classList.toggle('full',on);const v=$('#mFull');v.querySelector('.ex').style.display=on?'none':'';v.querySelector('.co').style.display=on?'':'none';v.setAttribute('aria-pressed',on)}
 $('#mFull').onclick=()=>setFull(!document.body.classList.contains('full'));
 function closeModal(){keepAnchor(document.querySelector('main [data-open].cur'));setFull(false);modal.classList.remove('open');document.body.classList.remove('split');document.querySelectorAll('[data-open].cur').forEach(e=>e.classList.remove('cur'));modal.setAttribute('aria-hidden','true');document.body.style.overflow='';setURL(location.pathname+location.search);lastFocus&&lastFocus.focus()}
 function bind(root=document){root.querySelectorAll('[data-open]').forEach(el=>{if(el._b)return;el._b=1;const go=()=>{const[k,i]=el.dataset.open.split(':');openItem(k,i)};el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})})}
