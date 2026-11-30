@@ -445,12 +445,25 @@ a.cpy.done{border-color:var(--ink);color:var(--ink)}
 .links:empty{display:none}
 .glance .hlm{font-style:normal;font-weight:600;color:var(--ink)}
 .hero .bio mark{font-weight:600;color:var(--ink)}
+
+.fidx{display:none}
+@media(min-width:1200px){
+  .fidx{display:flex;flex-direction:column;gap:2px;position:fixed;top:50%;left:calc(50% + 430px);transform:translate(8px,-50%);z-index:40;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+  .fidx.on{opacity:1;pointer-events:auto;transform:translate(0,-50%)}
+  body.split .fidx{opacity:0;pointer-events:none}
+  .fidx a{position:relative;padding:5px 0 5px 14px;font-size:12.5px;color:var(--muted);letter-spacing:-.01em;white-space:nowrap;transition:color .2s}
+  .fidx a:before{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--line);transition:background .2s,box-shadow .2s}
+  .fidx a:hover{color:var(--ink)}
+  .fidx a.cur{color:var(--ink);font-weight:600}
+  .fidx a.cur:before{background:var(--ink);box-shadow:0 0 0 3px var(--y)}
+}
 </style>
 </head>
 <body>
 <header class="top" id="top"><div class="col"><a class="logo" href="#home">HEESEON<i>.</i></a>
   <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="gnb" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav aria-label="Sections" id="gnb"><a href="#index">Index</a><a href="#experience">Experience</a><a href="#ax">AX Products</a><a href="#contests">Contests</a></nav><div class="lang" role="group" aria-label="Language"><a href="index.html">KO</a><a class="on" aria-current="true">EN</a></div></div></header>
 
+<nav class="fidx" id="fidx" aria-label="Jump to section"><a href="#index">Index</a><a href="#experience">Experience</a><a href="#ax">AX Products</a><a href="#contests">Contests</a><a href="#certs">Certifications</a><a href="#education">Education</a><a href="#activities">Activities</a></nav>
 <main class="col" id="home">
   <section class="hero">
     <div class="ava" id="ava">HS</div>
@@ -823,7 +836,7 @@ $('#aclist').innerHTML=[...ACTS.map(a=>({k:'act',o:a,d:TD.act[a.id],date:a.date,
     L('award','flink','App Idea Contest','2023','<span class="mk2" style="margin-left:6px;font-size:12px;color:var(--ink)">Grand Prize</span>'),
     '<li class="sub"><a href="#contests">+ See all, including 2 earlier awards</a></li>']],
   ['04','Certifications','#certs',CERTS.length+'',[...CERTS].sort((a,b)=>TD.cert[b.id].localeCompare(TD.cert[a.id])).map(c=>L('cert',c.id,c.title.replace(' Business Practitioner',' BP'),TD.cert[c.id].slice(0,4)))],
-  ['05','Education','#education','B.A.',['<li><b>Seoul National University</b><span>2024</span></li>']],
+  ['05','Education','#education','B.A.',['<li><b>Seoul National University</b><span>2019—2024</span></li>','<li><b>Education<small class="rl">Major</small></b><span></span></li>','<li><b>Information Science & Culture<small class="rl">Interdisciplinary major</small></b><span></span></li>']],
   ['06','Activities','#activities',(ACTS.length+2)+'',[...ACTS].sort((a,b)=>TD.act[b.id].localeCompare(TD.act[a.id])).slice(0,5).map(a=>L('act',a.id,a.title,TD.act[a.id].slice(0,4))).concat([`<li class="sub"><a href="#activities">+ See all, including courses</a></li>`])]
  ];
  ($('#idx')||{}).innerHTML=blocks.map(([n,t,h,c,items])=>`<div class="ib"><h3><a href="${h}"><i>${n}</i>${t}</a><span>${c}</span></h3><ul>${items.join('')}</ul></div>`).join('')}
@@ -912,6 +925,11 @@ document.querySelectorAll('#glance [data-go]').forEach(el=>{const go=()=>{const 
   const top=t[0].getBoundingClientRect().top+scrollY-(v==='project:ab-ops'?140:Math.max(120,innerHeight*.3));
   scrollTo({top,behavior:'smooth'});t.forEach(x=>{x.classList.remove('flash');void x.offsetWidth;setTimeout(()=>x.classList.add('flash'),350)})};
   el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+
+/* floating index */
+{const F=document.getElementById('fidx');if(F){const L=[...F.querySelectorAll('a')],S=L.map(a=>document.querySelector(a.getAttribute('href')));
+ const up=()=>{const ix=document.getElementById('index');F.classList.toggle('on',!!ix&&ix.getBoundingClientRect().bottom<innerHeight*.35);let k=0;S.forEach((el,i)=>{if(el&&el.getBoundingClientRect().top<innerHeight*.4)k=i});L.forEach((a,i)=>a.classList.toggle('cur',i===k))};
+ addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()}}
 /* mobile menu */
 {const t=$('#top'),b=$('#mbtn'),IM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',IX='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';const set=o=>{t.classList.toggle('menu',o);document.body.classList.toggle('idx-open',o&&matchMedia('(max-width:640px)').matches);document.documentElement.style.setProperty('--th',t.getBoundingClientRect().bottom+'px');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');b.innerHTML=o?IX:IM};
  b.onclick=()=>set(!t.classList.contains('menu'));t.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>set(false)));
