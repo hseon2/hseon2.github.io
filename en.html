@@ -215,7 +215,7 @@ footer a:hover{color:var(--ink)}
 .steps span.link{cursor:pointer;background:#f7ffc2;color:var(--ink);font-weight:600}
 .steps span.link:hover{background:var(--y)}
 .prj{display:flex;flex-direction:column;gap:8px}.prj-i{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff}.prj-i>div{flex:1;min-width:0}.prj-i b{font-size:15px;font-weight:650;letter-spacing:-.02em;line-height:1.4}.prj-i small{margin-left:8px;font-size:12px;color:var(--muted);white-space:nowrap}.prj-i span{display:block;margin-top:4px;font-size:13.5px;line-height:1.6;color:var(--ink2)}.prj-i i{flex:none;font-style:normal;color:var(--muted);font-size:16px}.prj-i.go{cursor:pointer;transition:border-color .2s,background .2s}.prj-i.go:hover{border-color:var(--ink);background:var(--soft)}
-.sp{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}.sp b{font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--muted);margin-right:2px}.sp span{font-size:12.5px;line-height:1.35;padding:4px 9px;border-radius:7px;background:var(--soft);color:var(--ink2)}.sp span.go{background:#f7ffc2;color:var(--ink);font-weight:600;cursor:pointer}.sp span.go:hover{background:var(--y)}
+.sp{margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--bg2,#f6f7f9)}.sp b{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}.sp ul{list-style:none;margin:0;padding:0}main .sp li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0;font-size:13.5px;line-height:1.45;color:var(--ink2)}main .sp li:before{display:none}.it .sp li{padding-left:0}#elist .sp li i,#aclist .sp li i{border:0;background:none;padding:0;margin:0;font-size:13px;color:var(--muted)}main .sp li+li{border-top:1px solid #0000000d}.sp li.go{color:var(--ink);font-weight:550;cursor:pointer}.sp li.go:hover{text-decoration:underline;text-underline-offset:3px}.sp li i{font-style:normal;color:var(--muted);font-size:13px;flex:none}
 .rel{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.rel span{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;line-height:1.3;padding:5px 10px;border-radius:8px;background:#f7ffc2;color:var(--ink);font-weight:600;cursor:pointer}.rel span:hover{background:var(--y)}.rel i{font-style:normal;color:var(--muted)}
 .sheet-nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}
 .sheet-nav button{font-size:15px;font-weight:600;line-height:1.4}
@@ -762,13 +762,13 @@ const pItem=id=>{const p=pr(id);return it('project',id,p.meta[1].replace(/\s/g,'
 Object.entries(G).forEach(([el,ids])=>$('#'+el).innerHTML=ids.map(pItem).join(''));
 /* experience */
 const BRIEF={
- cheil:['A/B tests & personalization across 91 global sites <i>Adobe Target</i>','A/B test analysis & reporting <i>Adobe Analytics · Contentsquare</i>','A/B test governance monitoring <i>Tableau</i>','Collaboration with HQ & global subsidiaries <i>Jira · Confluence</i>','AI efficiency tools, planned & built <i>2 in-house platforms</i>'],
- linkareer:['Planned a new home for new grads & interns','Improved mentor board UX','Requirements & storyboards'],
+ cheil:['A/B tests & personalization across 91 global sites <i>Adobe Target</i>','A/B test analysis & reporting <i>Adobe Analytics · Contentsquare</i>','A/B test governance monitoring <i>Tableau</i>','Collaboration with HQ & global subsidiaries <i>Jira · Confluence</i>'],
+ linkareer:['Improved service menu UX/UI','Requirements & storyboards','Led daily-scrum collaboration'],
  q:['Planned a student management web service','IA & storyboards, vendor communication'],
- sling:['Premium study content for ORZO','Launched the “Light Mock Exam” series'],
+ sling:['Premium study content for ORZO','Led communication with developers'],
  dreambase:['Metaverse career education content','Supported career mentoring']};
 const SUBP={cheil:['ab-ops','ab-governance','qa-toolkit','ax-infra','governance-dashboard'],linkareer:['linkareer-recruit-home','linkareer-mentor'],q:['NOWZ'],sling:['“Light Mock Exam” series','“Study Tips from ORZO”'],likelion12:['Club website planning & design'],likelion11:['Cheetah service planning']};
-const subp=id=>{const a=SUBP[id];if(!a)return'';return '<div class="sp"><b>Projects</b>'+a.map(x=>{const p=pr(x);return p?`<span class="go" data-open="project:${x}" role="button" tabindex="0">${p.title}</span>`:`<span>${x}</span>`}).join('')+'</div>'};
+const subp=id=>{const a=SUBP[id];if(!a)return'';return '<div class="sp"><b>Projects</b><ul>'+a.map(x=>{const p=pr(x);return p?`<li class="go" data-open="project:${x}" role="button" tabindex="0">${p.title}<i>→</i></li>`:`<li>${x}</li>`}).join('')+'</ul></div>'};
 $('#elist').innerHTML=CAREERS.map(c=>{const b=BRIEF[c.id]||[];
   const dd=c.date.split(/\s*—\s*/);const h=it('career',c.id,dd.length>1?`${dd[0]}<br><small>~ ${dd[1]}</small>`:c.date,`<div class="tt">${c.title}${c.tag==='NOW'?'<em>Now</em>':''}</div><div class="rl">${c.role}</div><ul>${b.map(x=>`<li>${x.replace(/\s*<i>.*?<\/i>/,'')}</li>`).join('')}</ul>${subp(c.id)}`);return c.tag==='NOW'?h.replace('class="it"','class="it now"'):h}).join('');
 /* contests & awards */
