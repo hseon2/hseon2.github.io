@@ -308,7 +308,8 @@ footer a:hover{color:var(--ink)}
 .tchips .wl{height:9px;width:auto;flex:none}
 .sk .lv,.tchips .lv{font-style:normal;font-size:10.5px;font-weight:600;color:var(--ink);background:var(--y);border-radius:4px;padding:1px 5px;margin-left:5px;vertical-align:1px}
 .tchips svg{width:14px;height:14px;fill:var(--ink);flex:none}
-#elist li i{font-style:normal;margin-left:6px;font-size:.9em;color:var(--muted)}
+#elist li i{display:inline-block;font-style:normal;font-size:11.5px;line-height:1.55;padding:0 6px;margin-left:5px;border:1px solid var(--line);border-radius:5px;color:var(--ink2);background:#fff;vertical-align:1px;white-space:nowrap}
+#elist li i+i{margin-left:3px}
 .klb{font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:2px}
 a.cpy.done{border-color:var(--ink);color:var(--ink)}
 .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -341,7 +342,7 @@ a.cpy.done{border-color:var(--ink);color:var(--ink)}
 .vw-cap{flex:none;text-align:center;font-size:13px;color:#c9cad0;padding:0 16px 18px;display:none}
 .vw.one .vw-cap{display:block}
 @media(max-width:560px){.vw.one .vw-b{padding:0 8px 16px}.vw-nav{top:auto;bottom:14px;margin:0}.vw-prev{left:calc(50% - 56px)}.vw-next{right:calc(50% - 56px)}.vw.one.many .vw-cap{padding-bottom:70px}}
-.more{display:block;margin:14px 0 0;padding:10px 0;width:100%;border:1px dashed var(--line);border-radius:10px;background:none;font:inherit;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer}
+.more{display:block;margin:14px 0 0;padding:10px 16px;text-align:center;width:100%;border:1px dashed var(--line);border-radius:10px;background:none;font:inherit;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer}
 .more:hover{color:var(--ink);border-color:var(--ink)}
 /* flow diagrams */
 .fx,.nx{font-size:12.5px;line-height:1.45}
@@ -380,7 +381,15 @@ a.cpy.done{border-color:var(--ink);color:var(--ink)}
 .vgrid figcaption b{display:block;color:var(--ink);font-weight:600}
 .sheet .vnote,.vnote{margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
 @media(max-width:560px){.vgrid{grid-template-columns:1fr}}
-.xlink{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:1px solid var(--line);border-radius:10px;font-weight:500;color:var(--ink)}
+.xlink{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:6px 12px 6px 10px;border:1px solid var(--line);border-radius:10px;font-size:13px;font-weight:600;color:var(--ink);line-height:1.3;background:#fff}
+.xlink small{font-size:11.5px;font-weight:500;color:var(--muted)}
+.xlink:before{content:"";flex:none;width:18px;height:18px;background:var(--ink2);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.xlink[href$=".pdf"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5'/%3E%3Cpath d='M9 13h6M9 17h4'/%3E%3C/svg%3E")}
+.xlink[href$=".pdf"]:before{background:#d93a3a}
+.xlink[href$=".html"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='12' rx='2'/%3E%3Cpath d='M12 16v4M8 20h8M10 8.5v4l3.5-2z'/%3E%3C/svg%3E")}
+.xlink[href$=".html"]:before{background:#e07a00}
+.xlink[href*="youtu"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z'/%3E%3C/svg%3E")}
+.xlink[href*="youtu"]:before{background:#ff0033}
 .xlink:hover{border-color:var(--ink)}
 .links:empty{display:none}
 .glance .hlm{font-style:normal;font-weight:600;color:var(--ink)}
@@ -389,7 +398,7 @@ a.cpy.done{border-color:var(--ink);color:var(--ink)}
 </head>
 <body>
 <header class="top" id="top"><div class="col"><a class="logo" href="#home">HEESEON<i>.</i></a>
-  <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="gnb" aria-label="메뉴 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav aria-label="섹션 이동" id="gnb"><a href="#index">Index</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contests">Contests</a></nav><div class="lang" role="group" aria-label="언어 선택"><a class="on" aria-current="true">KO</a><a href="en.html">EN</a></div></div></header>
+  <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="gnb" aria-label="메뉴 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav aria-label="섹션 이동" id="gnb"><a href="#index">Index</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contests">Contests</a></nav><div class="lang" role="group" aria-label="언어 선택"><a class="on" aria-current="true">KO</a><a href="en.html">EN</a></div></div></header>
 
 <main class="col" id="home">
   <section class="hero">
@@ -403,12 +412,12 @@ a.cpy.done{border-color:var(--ink);color:var(--ink)}
 
   <div class="glance-h hl rv">Recent highlights · 2025 — 2026</div>
   <div class="glance rv" id="glance">
-    <div data-open="career:cheil" role="button" tabindex="0"><b>Samsung.com</b><span><em class="hlm">글로벌 91개 사이트</em><br>UX 실험 기획·운영·분석</span></div>
-    <div data-open="project:optix" role="button" tabindex="0"><b>AX 프로덕트 개발</b><span><em class="hlm">OptiX · Navio</em><br>실험 운영·거버넌스 플랫폼</span></div>
+    <div data-open="career:cheil" role="button" tabindex="0"><b>Samsung.com</b><span><em class="hlm">글로벌 91개 사이트</em><br>A/B 테스트 기획·운영·분석</span></div>
+    <div data-open="project:optix" role="button" tabindex="0"><b>AX 프로덕트 개발</b><span><em class="hlm">OptiX · Navio</em><br>A/B 테스트 운영·거버넌스 플랫폼</span></div>
     <div data-open="award:ax" role="button" tabindex="0"><b>사내 AX 공모전</b><span><em class="hlm">본선 Top 10 / 93팀</em><br>S.COM QA Toolkit</span></div>
-    <div data-open="project:ringle" role="button" tabindex="0"><b>링글 AI 공모전</b><span><em class="hlm">본선 Top 14 / 181팀</em><br>AI 튜터 학습 저니 재설계</span></div>
+    <div data-open="project:ringle" role="button" tabindex="0"><b>링글 AI 공모전</b><span><em class="hlm">본선 Top 14 / 181팀</em><br>AI 튜터 서비스 개선안</span></div>
   </div>
-  <div class="glance-h rv" style="margin-top:22px"><a class="gl-a" href="#skills">Skills · Tools</a></div>
+  <div class="glance-h rv" style="margin-top:22px">Skills · Tools</div>
   <div class="tchips rv" id="tools" aria-label="사용 도구"></div>
 
   <section class="idx rv" id="index" aria-label="목차">
@@ -423,21 +432,10 @@ a.cpy.done{border-color:var(--ink);color:var(--ink)}
     <div class="grp-h"><b>링커리어</b><span>대학생 커리어 플랫폼의 신규 홈과 기능 개선</span></div><div id="pPrev"></div>
   </section>
 
-  <section class="s rv" id="skills"><h2>Skills<small>도구 · 역량</small></h2>
-    <div class="sk"><b>Experimentation</b><span>Adobe Target · A/B Testing · Personalization · KPI · Guardrail 설계</span></div>
-    <div class="sk"><b>Analytics</b><span>Adobe Analytics · Contentsquare · Tableau · SQL · z-test</span></div>
-    <div class="sk"><b>Planning</b><span>사용자·데스크 리서치 · 경쟁사 분석 · IA · 화면설계서 · 요구사항 정의</span></div>
-    <div class="sk"><b>AI & Build</b><span>Claude Code · React · Python · GitHub · Local LLM · RAG</span></div>
-    <div class="sk"><b>Collaboration</b><span>Jira · Confluence · Slack · 글로벌 HQ·법인 영어 커뮤니케이션</span></div>
-  </section>
-
   <section class="s rv" id="contests"><h2>Contests &amp; Awards<small>공모전 · 수상</small></h2><div id="alist"></div></section>
   <section class="s rv" id="certs"><h2>Certifications<small>자격 · 어학</small></h2><div id="clist"></div></section>
   <section class="s rv" id="education"><h2>Education<small>학력</small></h2><div id="edlist"></div></section>
   <section class="s rv" id="activities"><h2>Activities<small>대외활동 · 교육</small></h2><div id="aclist"></div></section>
-  <section class="s rv" id="beyond">
-    <p class="goals"><b>Beyond work</b> — 영어 회화 루틴, 독서와 기록, 필라테스로 꾸준히 성장하고 있어요.</p>
-  </section>
 </main>
 
 <footer><div class="col"><span>© 2026 Heeseon Lee · Last updated 2026.11</span><div id="flinks"><a href="#home">Top ↑</a></div></div></footer>
@@ -464,7 +462,7 @@ const V = {
   dash:'<div class="dash"><div><div class="lines"><i style="height:40%"></i><i style="height:60%"></i><i style="height:52%"></i><i style="height:75%"></i><i style="height:68%"></i><i style="height:90%"></i></div></div><div><div class="donut"></div></div></div>',
   home:'<div class="home"><div class="hb">BEST 취업 자료 · 상반기 채용 일정</div><div class="cards"><i></i><i></i><i></i></div><div class="l"></div><div class="l" style="width:60%"></div></div>',
   mentor:'<div class="chat"><div class="badge2">✓ MENTOR VERIFIED</div><div>답변 가능한 질문 12개</div><div class="me">멘토 답변하기 →</div></div>',
-  ringle:'<div class="journey"><span>BEFORE</span><span class="on">REHEARSE</span><span>SAVE</span><span>REPEAT</span></div>'
+  ringle:'<div class="journey"><span>LISTEN</span><span>TALK</span><span class="on">UPGRADE</span><span>GROW</span></div>'
 };
 
 const PROJECTS = [
@@ -497,7 +495,7 @@ const PROJECTS = [
         ['NEXT','로컬 LLM 기반 QA 시나리오 자동 생성으로 고도화하고, 삼성닷컴 외 사이트에도 쓸 수 있는 범용 QA 도구로의 확장을 검토하고 있습니다.']
       ]}},
   { cat:'ai', vis:'v-pink', visual:V.navio, tag:'03 · GOVERNANCE PLATFORM', meta:['AI · GOVERNANCE','2026'],
-    title:'Navio', desc:'Jira 티켓과 Adobe Target 액티비티를 API로 연결해 실험 거버넌스의 일일 리뷰·주간 모니터링을 자동화한 플랫폼.',
+    title:'Navio', desc:'Jira 티켓과 Adobe Target 액티비티를 API로 연결해 A/B 테스트 거버넌스의 일일 리뷰·주간 모니터링을 자동화한 플랫폼.',
     kpi:[['×1.5','2년간 거버넌스 티켓 증가'],['Daily 09:00','JIRA·Target 자동 동기화']], chips:['Jira × Target API','Local LLM','RAG'],
     m:{ eyebrow:'03 · AI · GOVERNANCE', sub:'JIRA × Adobe Target 거버넌스 운영 효율화 플랫폼 (구 JIRA AI Assistant)',
       kv:[['ROLE','기획 · 설계 · 개발 · 배포 운영'],['DATA','JIRA REST · Adobe Target · Adobe Analytics API'],['STACK','Python · FastAPI · PostgreSQL · Ollama · 하이브리드 검색']],
@@ -509,19 +507,19 @@ const PROJECTS = [
         ['SOLUTION',{list:['<b>Daily Review</b> — 접수 현황, 리뷰 티켓의 마지막 코멘트 AI 요약, JIRA↔Target 상태 불일치 확인 및 즉시 변경','<b>AT Activities</b> — 액티비티·연결 티켓·A4T 성과를 한 화면에서 관리','<b>Weekly Monitoring</b> — Tableau 대체, 보고용 엑셀·메일 본문 자동 작성','<b>AI 질문/분석</b> — 티켓·코멘트를 근거로 답하는 RAG 검색, 근거 티켓 링크 제공']}],
         ['PRINCIPLE','저장 전 개인정보 마스킹, 사내 IP 접근 제어, 테스트/운영 서버 분리와 자동 배포로 <b>보안 환경 안에서 안정적으로 운영</b>할 수 있게 설계했습니다. 향후 사내 AWS로 LLM 처리를 이전해 응답 품질을 높일 예정입니다.']
       ]}},
-  { cat:'ux', vis:'v-soft', visual:V.ab, tag:'04 · GLOBAL E-COMMERCE', meta:['UX EXPERIMENTATION','2024 — NOW'],
-    title:'Samsung.com Experimentation & Personalization', desc:'글로벌 삼성닷컴의 UX Pain Point와 세그먼트를 바탕으로 A/B 테스트·개인화를 설계하고 개선 효과를 검증합니다.',
+  { cat:'ux', vis:'v-soft', visual:V.ab, tag:'04 · GLOBAL E-COMMERCE', meta:['UX A/B TESTING','2024 — NOW'],
+    title:'Samsung.com A/B Testing & Personalization', desc:'글로벌 삼성닷컴의 UX Pain Point와 세그먼트를 바탕으로 A/B 테스트·개인화를 설계하고 개선 효과를 검증합니다.',
     chips:['Adobe Target','Adobe Analytics','Contentsquare'],
-    m:{ eyebrow:'04 · UX EXPERIMENTATION', sub:'글로벌 삼성닷컴의 UX 개선 기회를 실험으로 검증합니다.',
+    m:{ eyebrow:'04 · UX A/B TESTING', sub:'글로벌 삼성닷컴의 UX 개선 기회를 A/B 테스트로 검증합니다.',
       kv:[['ROLE','테스트 기획 · KPI 설계 · 운영 · 분석 · 리포팅'],['PERIOD','2024.07 — 현재'],['TOOLS','Adobe Target · Analytics · Contentsquare · Jira']],
       blocks:[
         ['PROBLEM','국가·디바이스·사용자 세그먼트마다 구매 여정의 행동이 다르고, 직관에 의존한 UX 변경은 효과를 확신하기 어렵습니다.'],
-        ['APPROACH',{list:['<b>Plan</b> — UX 문제와 고객 여정에서 실험 기회를 발굴하고 가설·시나리오 정의','<b>Measure</b> — Primary/Secondary KPI, Guardrail 지표와 성공 기준 설계','<b>Optimize</b> — Adobe Target으로 A/B 테스트·개인화 운영 및 QA','<b>Analyze</b> — uplift·confidence·세그먼트별 성과 분석, 히트맵으로 행동 해석','<b>Collaborate</b> — 글로벌 HQ·해외 법인·개발 조직과 실험 라이프사이클 조율, 거버넌스 영어 온보딩 진행']}],
+        ['APPROACH',{list:['<b>Plan</b> — UX 문제와 고객 여정에서 A/B 테스트 기회를 발굴하고 가설·시나리오 정의','<b>Measure</b> — Primary/Secondary KPI, Guardrail 지표와 성공 기준 설계','<b>Optimize</b> — Adobe Target으로 A/B 테스트·개인화 운영 및 QA','<b>Analyze</b> — uplift·confidence·세그먼트별 성과 분석, 히트맵으로 행동 해석','<b>Collaborate</b> — 글로벌 HQ·해외 법인·개발 조직과 A/B 테스트 Lifecycle 조율, 거버넌스 영어 온보딩 진행']}],
         ['SELECTED THEMES','Buy Page · 제품 상세 페이지 UX 개선, 추천 및 개인화 모듈, Trade-in · Cart 전환 퍼널, Cart/Order CVR·Attachment Rate·Exit Rate 기반 성과 검증'],
         ['LIFECYCLE',{steps:['Test Idea','Hypothesis · KPI','Target Setup','QA','Launch','Analytics','Report']}]
       ]}},
   { cat:'ux', vis:'v-yellow', visual:V.dash, tag:'05 · GOVERNANCE DASHBOARD', meta:['DATA · MONITORING','2024 — 2025'],
-    title:'AUX Governance Dashboard', desc:'Jira와 Adobe Target 데이터를 연동한 Tableau 대시보드로 실험 거버넌스를 모니터링하고, 본부에 공유했습니다.',
+    title:'AUX Governance Dashboard', desc:'Jira와 Adobe Target 데이터를 연동한 Tableau 대시보드로 A/B 테스트 거버넌스를 모니터링하고, 본부에 공유했습니다.',
     kpi:[['100%','거버넌스 준수율 달성'],['2일','본부 Tableau 공유회']], chips:['Tableau','Jira','Adobe Target'],
     m:{ eyebrow:'05 · DATA · MONITORING', sub:'JIRA × Adobe Target 데이터 기반 거버넌스 모니터링',
       kv:[['ROLE','대시보드 운영 · 개선 · 사내 발표'],['PERIOD','2024 수동 업데이트 → 2025 자동화'],['TOOLS','Tableau · Jira · Adobe Target']],
@@ -554,21 +552,22 @@ const PROJECTS = [
         ['SOLUTION (우선순위순)',{list:['<b>프로필</b> — 멘토 인증 완료 마크, ‘멘토 답변하기’ 버튼 강조, 답변 가능 질문 수·적립 가능 리워드 노출','<b>멘토 답변하기</b> — 답변 가능 조건 안내 문구 추가','<b>멘토에게 질문하기</b> — 현직자 다중 선택, 기업 게시판 질문 시 기업 조건 자동 선택','<b>질문 상세</b> — 댓글 하단에 답변 가능한 질문 목록 노출']}],
         ['RESULT','멘토 프로필·온보딩 화면설계서를 작성하고 유관 부서 협업을 리드해 서비스 기능 개선에 반영했습니다. 인턴 이후 팀원으로 전환되어 채용홈 기획을 맡게 되었습니다.']
       ]}},
-  { cat:'plan', vis:'v-black', visual:V.ringle, tag:'08 · RINGLE CONTEST', meta:['CONTEST · AI EDTECH','2025.12 — 2026.01'], pill:'🏆 본선 진출 · Top 14 / 181', pillY:true,
-    title:'링글 AI 튜터 학습 저니 재설계', desc:'비즈니스 스피킹 학습자의 “말문이 막히는 순간”에 주목해, AI 튜터를 실전 리허설 경험으로 재정의한 개선안.',
-    kpi:[['181팀 중 14팀','본선 진출'],['105명','서베이 응답 분석']], chips:['User Interview','Survey','Market Sizing'],
+  { cat:'plan', vis:'v-black', visual:V.ringle, tag:'08 · RINGLE CONTEST', meta:['CONTEST · AI EDTECH','2025.12 — 2026.03'], pill:'🏆 본선 진출 · Top 14 / 181', pillY:true,
+    title:'링글 AI 튜터 서비스 개선안', desc:'실전 목적 학습자가 표현을 확장·체화하지 못해 머무는 ‘실력 정체 구간’에 주목해, 표현 확장과 복습 중심으로 링글 AI를 재설계한 개선안.',
+    kpi:[['181팀 중 14팀','본선 진출'],['105명 · 11명','서베이 · 심층 인터뷰']], chips:['Desk Research','Survey','User Interview'],
     m:{ eyebrow:'08 · CONTEST · AI EDTECH', sub:'제5회 링글 서비스 기획 & 마케팅 전략 공모전 — 181팀 중 본선 14팀',
-      kv:[['ROLE','팀 프로젝트 · 리서치 설계 · 인터뷰 · 문제 정의 · 솔루션 기획'],['PERIOD','2025.12 — 2026.01'],['METHOD','데스크 리서치 · 경쟁사 분석 · 인터뷰 · 서베이']],
-      impact:[['Top 14 / 181','본선 진출'],['105명','학습 목적별 3그룹 서베이 분석'],['~1,200억','비즈니스 스피킹 SOM 추정']],
+      kv:[['ROLE','2인 팀(티에프원) · 데스크 리서치 · 서베이·인터뷰 · 문제 정의 · 서비스 기획'],['PERIOD','2025.12 — 2026.03'],['METHOD','경쟁사 리뷰 분석 · 서베이 105명 · 심층 인터뷰 11명']],
+      impact:[['Top 14 / 181','본선 진출'],['105명','학습 목적별 3그룹 서베이'],['11명','실전 목적 학습자 심층 인터뷰']],
       blocks:[
+        ['BACKGROUND','국내 AI 튜터 시장은 2030년까지 연평균 약 34% 성장이 전망되지만, 주요 AI 스피킹 서비스는 일상 대화·가벼운 학습에 집중되어 있습니다. 링글 AI의 <b>핵심 타겟을 다시 정의하고</b>, AI 스피킹 시장 점유율 20%를 위한 개선 전략을 제안하는 것이 과제였습니다.'],
+        ['RESEARCH',{list:['<b>경쟁사 분석</b> — AI 스피킹 서비스 6곳 비교, 주요 앱 리뷰 300건 키워드 분석 → 음성 인식·콘텐츠 다양성·복습 경험이 공통 한계','<b>서베이</b> — 스피킹 학습 경험이 있는 성인 105명을 실전형·혼합형·일상형으로 나눠 분석 → 실전형일수록 실력 향상 체감과 성과 확인에 불만이 큼','<b>타겟 결정</b> — 링글의 비즈니스 학습 강점과 맞닿은 <b>실전 목적 학습자</b>(비즈니스·시험·취업)를 핵심 타겟으로 결정','<b>심층 인터뷰</b> — 실전 목적 학습자 11명(직장인 7 · 대학생/취준생 4), 1인 약 50분 · 링글 AI 자유 사용 후 인터뷰','<b>시장 추정</b> — 국내 실전 목적 영어 스피킹 시장(SOM) 약 1,200억 원 추정']}],
+        ['PROBLEM','실전 목적 학습자는 기존 AI 스피킹 서비스에서 <b>표현을 충분히 확장하고 체화하지 못해 ‘실력 정체 구간’</b>에 머물러 있었습니다. 링글 AI 역시 문장 단위로 쪼개진 표현 학습, 복잡한 진입 구조, 점수만 보여주고 다음 학습으로 이어지지 않는 리포트가 한계로 확인됐습니다.'],
+        ['SOLUTION','<b>“말하기를 넘어, 실력을 Upgrade 하다”</b> — 더 많이 말하게 하는 데서 멈추지 않고, 맞춤형 표현 확장과 복습으로 실제 실력 향상을 이끄는 구조로 개선했습니다. 코스·토픽 탐색 Depth를 줄이는 UX 간소화도 함께 제안했습니다.'],
+        ['KEY FEATURES',{steps:['리스닝 기반 표현 학습','맞춤 코스 생성','대화 중 표현 추천','Upgrade 표현 복습','표현 성장 리포트']}],
+        ['KPI DESIGN','<b>유료 결제 전환율</b>을 Primary, <b>리텐션</b>을 Secondary KPI로 두고, 기능별로 “2회 사용 후 7일 내 결제 전환”과 주간 재사용률·복습 재사용률 같은 선행 지표를 설계했습니다.'],
         ['ONE PAGE','<a class="poster" href="img/ringle/poster.jpg" target="_blank" rel="noopener"><img src="img/ringle/poster.jpg" alt="링글 공모전 한 장 요약" loading="lazy"></a>'],
         ['SLIDES','<div class="sgrid"><a href="img/ringle/goal.jpg" target="_blank" rel="noopener"><img src="img/ringle/goal.jpg" alt="프로젝트 목표 · 진행 과정" loading="lazy"><span>프로젝트 목표 · 진행 과정</span></a><a href="img/ringle/target.jpg" target="_blank" rel="noopener"><img src="img/ringle/target.jpg" alt="타깃 세그먼트 결정" loading="lazy"><span>타깃 세그먼트 결정</span></a><a href="img/ringle/journey.jpg" target="_blank" rel="noopener"><img src="img/ringle/journey.jpg" alt="사용자 여정" loading="lazy"><span>사용자 여정</span></a><a href="img/ringle/problem.jpg" target="_blank" rel="noopener"><img src="img/ringle/problem.jpg" alt="문제 정의 · 개선 방향" loading="lazy"><span>문제 정의 · 개선 방향</span></a><a href="img/ringle/concept.jpg" target="_blank" rel="noopener"><img src="img/ringle/concept.jpg" alt="서비스 콘셉트" loading="lazy"><span>서비스 콘셉트</span></a><a href="img/ringle/kpi.jpg" target="_blank" rel="noopener"><img src="img/ringle/kpi.jpg" alt="Main KPI" loading="lazy"><span>Main KPI</span></a></div>'],
-        ['자료','<div class="xlinks"><a class="xlink" href="files/Ringle_proposal.pdf" target="_blank" rel="noopener">기획서 PDF (58p) ↗</a><a class="xlink" href="files/Ringle_presentation.pdf" target="_blank" rel="noopener">본선 발표 자료 PDF (75p) ↗</a></div>'],
-        ['RESEARCH',{list:['<b>시장 정의</b> — 디지털 영어 교육 TAM 약 6,300억 → 성인 SAM → 비즈니스 스피킹 SOM 약 1,200억 원 추정','<b>경쟁사 분석</b> — AI 스피킹 서비스를 Input / Hybrid / Output 중심으로 분류, 미해결 Pain Point 도출','<b>사용자 인터뷰</b> — 비즈니스 스피킹 학습 경험이 있는 직장인 대상 심층 인터뷰','<b>서베이</b> — 실전형·혼합형·일상형 학습자 105명 분석: 실전형일수록 실력 향상 체감 부족과 업무 상황 대응력 니즈가 큼']}],
-        ['INSIGHT','비즈니스 영어 학습자의 가장 큰 문제는 영어를 몰라서가 아니라 <b>말을 시작·유지·반복할 수 있는 구조가 없다는 것</b>. 특히 링글은 롤플레잉에서 AI 발화가 길고 힌트가 텍스트 나열이라 첫 마디를 떼기 어려웠습니다.'],
-        ['SOLUTION','비즈니스 스피킹을 ‘연습’이 아닌 <b>“내일 쓰기 전, 한 번 말해보는 Pre-Rehearsal”</b> 경험으로 재정의했습니다.',],
-        ['JOURNEY',{steps:['상황 선택','가벼운 말문 열기','업무 상대 롤플레이','핵심 표현 자동 저장','다음 행동 미션','짧은 복습 루프']}],
-        ['KPI DESIGN','세션 시작률·첫 발화까지 시간 → 평균 발화 길이·연속 발화 → 저장 표현 수·복습 미션 수행률 → 7/30일 리텐션 등 저니 단계별 성공 지표를 설계했습니다.']
+        ['자료','<div class="xlinks"><a class="xlink" href="files/Ringle_proposal.pdf" target="_blank" rel="noopener">기획서<small>PDF · 58p</small></a><a class="xlink" href="files/Ringle_presentation.pdf" target="_blank" rel="noopener">본선 발표 자료<small>PDF · 75p</small></a></div>']
       ]}}
 ];
 
@@ -578,19 +577,19 @@ const PROJECTS = [
 PROJECTS.forEach((p,i)=>{p.id=['optix','qa-toolkit','navio','samsung-experimentation','governance-dashboard','linkareer-recruit-home','linkareer-mentor','ringle'][i];p.f=[1,1,1,1,0,1,0,1][i];p.bigA=[1,1,0,1,0,0,0,1][i];p.bigP=[1,1,0,0,0,0,0,0][i]});
 
 const ABOUT=[{id:'about',title:'About & 핵심 역량',sub:'관찰하고, 가설을 세우고, 데이터로 확인한 뒤, 반복 가능한 구조로 만듭니다.',
-  kv:[['NOW','제일기획 · Samsung.com Analytics UX'],['FOCUS','UX 실험 · 데이터 분석 · AI 업무 도구'],['BASE','서울대 교육학 · 정보문화학']],
+  kv:[['NOW','제일기획 · Samsung.com Analytics UX'],['FOCUS','A/B 테스트 · 데이터 분석 · AI 업무 도구'],['BASE','서울대 교육학 · 정보문화학']],
   blocks:[
     ['STATEMENT','좋은 기획은 멋진 아이디어보다 <b>문제를 정확히 정의하는 것</b>에서 시작한다고 믿습니다. 서비스·콘텐츠 기획으로 사용자를 이해하는 법을 익혔고, 지금은 데이터로 UX를 검증하고 그 검증 과정 자체를 제품으로 만드는 일을 합니다.'],
-    ['CORE STRENGTHS',{list:['<b>Discover</b> — 데스크·사용자 리서치, 경쟁사 분석으로 문제를 좁히고 요구사항·IA·화면설계서로 구체화','<b>Experiment</b> — 가설·시나리오·Primary/Secondary KPI·Guardrail 설계, Adobe Target 운영','<b>Analyze</b> — Adobe Analytics·Contentsquare·Tableau로 성과와 행동을 해석해 다음 액션으로 연결','<b>Build</b> — 반복 업무의 Pain Point를 찾아 직접 프로토타입을 만들고 팀이 쓰는 도구로 고도화']}],
+    ['CORE STRENGTHS',{list:['<b>Discover</b> — 데스크·사용자 리서치, 경쟁사 분석으로 문제를 좁히고 요구사항·IA·화면설계서로 구체화','<b>A/B Test</b> — 가설·시나리오·Primary/Secondary KPI·Guardrail 설계, Adobe Target 운영','<b>Analyze</b> — Adobe Analytics·Contentsquare·Tableau로 성과와 행동을 해석해 다음 액션으로 연결','<b>Build</b> — 반복 업무의 Pain Point를 찾아 직접 프로토타입을 만들고 팀이 쓰는 도구로 고도화']}],
     ['TOOLKIT',{steps:['Adobe Target','Adobe Analytics','Contentsquare','Tableau','SQL','Jira · Confluence','Claude Code','React · TypeScript','Python · FastAPI','Local LLM · RAG']}]
   ]}];
 
 const CAREERS=[
  {id:'cheil',f:1,date:'2024.07 — 현재',title:'제일기획 Cheil Worldwide',role:'Samsung.com Analytics UX (AUX)',tag:'NOW',tagc:'now',start:30,len:29,color:'var(--pink)',fg:'#fff',
-  sub:'글로벌 삼성닷컴 UX A/B 테스트·개인화 운영과 AI 기반 업무 혁신',
-  kv:[['TEAM','Samsung.com Analytics UX'],['PERIOD','2024.07.15 — 재직 중'],['TOOLS','Adobe Target · Analytics · Contentsquare · Jira · Tableau']],
-  impact:[['2명×2일 → 1명×1일↓','OptiX · 테스트 1건 분석·리포트'],['Top 10 / 93','사내 AX 공모전 본선'],['100%','거버넌스 준수율 모니터링']],
-  blocks:[['주요 업무',{list:['<b>UX 실험 기획</b> — UX/UI Pain Point와 사용자 세그먼트 기반 A/B 테스트 기회 발굴, 가설·시나리오·Primary/Secondary KPI·Guardrail 설계','<b>테스트·개인화 운영</b> — Adobe Target 기반 A/B 테스트 및 개인화 운영과 QA (Buy Page·제품 상세·추천 모듈·Trade-in·Cart 퍼널 등)','<b>성과 분석</b> — Adobe Analytics 기반 uplift·confidence·세그먼트 성과 분석과 리포팅, Contentsquare 행동·히트맵 분석','<b>실험 거버넌스</b> — Jira × Adobe Target 데이터를 연동한 Tableau 대시보드로 네이밍·승인 규칙 준수율 100% 모니터링, 본부 Tableau 공유회 발표 (2025.05)','<b>글로벌 협업</b> — 글로벌 HQ·해외 법인과 Jira·Confluence 기반 협업, Adobe Target 거버넌스 영어 온보딩 세션 진행','<b>AX 프로덕트 기획·개발</b> — 반복 업무를 줄이는 AX 프로덕트 OptiX · Navio · S.COM QA Toolkit 기획·개발']}],
+  sub:'글로벌 Samsung.com UX A/B 테스트·개인화 운영과 AI 기반 업무 효율화',
+  kv:[['TEAM','Samsung.com Analytics UX'],['PERIOD','2024.07.15 — 재직 중'],['TOOLS','Adobe Target · Adobe Analytics · Contentsquare · Jira · Confluence · Tableau']],
+  impact:[['2명×2일 → 1명×1일↓','OptiX · 테스트 1건 분석·리포트'],['Top 10 / 93','사내 AX 공모전 본선'],['100%','A/B 테스트 거버넌스 준수율']],
+  blocks:[['주요 업무',{list:['<b>A/B 테스트·개인화 기획</b> — Samsung.com의 UX/UI Pain Point와 사용자 그룹을 파악해 가설을 세우고, 테스트 시나리오와 KPI·Guardrail 지표 설계','<b>A/B 테스트 운영</b> — Adobe Target 기반 A/B 테스트·개인화(PZN) 운영과 QA','<b>성과 분석·리포팅</b> — Adobe Analytics로 주요 KPI·Guardrail 지표 성과 분석과 결과 리포트, Contentsquare 행동·히트맵 분석','<b>A/B 테스트 거버넌스</b> — JIRA × Adobe Target 데이터를 연동한 Tableau 대시보드로 네이밍 규칙 준수율 100% 모니터링, 본부 Tableau 공유회 발표 (2025.05)','<b>글로벌 협업</b> — JIRA·Confluence 기반 클라이언트·본사·해외 법인 커뮤니케이션, Adobe Target 거버넌스 영어 온보딩 세션 진행','<b>AI 업무 효율화</b> — OptiX · Navio · S.COM QA Toolkit 기획·개발, 사내망 서버·로컬 LLM PoC 등 보안 환경에서 운영']}],
    ['LIFECYCLE',{steps:['Test Idea','Hypothesis · KPI','Target 운영','Analytics 분석','Report']}],
    ['RELATED',{links:['navio','optix']}]]},
  {id:'linkareer',f:1,date:'2024.01 — 2024.06',title:'링커리어',role:'기획팀 · 인턴 → 팀원',tag:'PLATFORM',start:24,len:6,color:'var(--yellow)',
@@ -630,11 +629,11 @@ const CERTS=[
 
 const AWARDS=[
  {id:'ax',f:1,top:'dark',rank:'AX Champion',date:'2026.11',title:'사내 AX 공모전 본선',org:'Cheil Worldwide',big:'Top 10',bigs:'/ 93팀',sub:'S.COM QA Toolkit으로 본선 진출',kv:[['결과','93팀 중 본선 10팀 (AX Champion)'],['일자','2026.11.18 본선 발표'],['출품작','S.COM QA Toolkit']],blocks:[['내용','A/B 테스트 QA의 반복 수작업을 줄이는 Chrome Extension을 출품해 본선에 진출하고, 본사에서 최종 발표를 진행했습니다.'],['RELATED',{links:['qa-toolkit']}]]},
- {id:'ringle-award',f:1,top:'yel',rank:'본선 진출',date:'2026.01',title:'제5회 링글 서비스 기획 & 마케팅 전략 공모전',org:'Ringle',big:'Top 14',bigs:'/ 181팀',sub:'AI 튜터 학습 저니 재설계안',kv:[['결과','181팀 중 본선 14팀'],['기간','2025.12 — 2026.01'],['형태','팀 프로젝트']],blocks:[['내용','비즈니스 스피킹 학습자의 “말문이 막히는 순간”에 주목해 링글 AI 튜터를 실전 리허설 경험으로 재정의한 개선안을 제안했습니다.'],['RELATED',{links:['ringle']}]]},
- {id:'flink',f:1,rank:'대상',rc:'y',date:'2023.07',title:'모바일 앱 아이디어 공모전',org:'영림원소프트랩',sub:'일반부문 대상 · ‘F:Link’',kv:[['수상','일반부문 대상'],['일자','2023.07.06'],['주제','기업문화 혁신 모바일 앱']],blocks:[['SLIDES','<div class="sgrid"><a href="img/flink/cover.jpg" target="_blank" rel="noopener"><img src="img/flink/cover.jpg" alt="F:Link 표지" loading="lazy"><span>표지</span></a><a href="img/flink/solution.jpg" target="_blank" rel="noopener"><img src="img/flink/solution.jpg" alt="F:Link As-is → To-be 솔루션" loading="lazy"><span>As-is → To-be 솔루션</span></a><a href="img/flink/ia.jpg" target="_blank" rel="noopener"><img src="img/flink/ia.jpg" alt="F:Link 정보구조도(IA)" loading="lazy"><span>정보구조도(IA)</span></a><a href="img/flink/praise.jpg" target="_blank" rel="noopener"><img src="img/flink/praise.jpg" alt="F:Link 프레이즈 · 공개 칭찬" loading="lazy"><span>프레이즈 · 공개 칭찬</span></a><a href="img/flink/feedback.jpg" target="_blank" rel="noopener"><img src="img/flink/feedback.jpg" alt="F:Link 일정·구성원 기반 피드백" loading="lazy"><span>일정·구성원 기반 피드백</span></a><a href="img/flink/report.jpg" target="_blank" rel="noopener"><img src="img/flink/report.jpg" alt="F:Link 피드백 리포트" loading="lazy"><span>피드백 리포트</span></a></div>'],['기획서','<a class="xlink" href="files/FLink_proposal.pdf" target="_blank" rel="noopener">기획서 PDF 전체 보기 (19p) ↗</a>'],['내용','조직 구성원 간 건설적인 피드백과 칭찬을 활성화하는 기업문화 앱 ‘F:Link(피드백으로 연결되는 우리)’를 팀 ‘도르마무’로 기획했습니다.'],['RESEARCH',{list:['<b>설문</b> — 수시 피드백이 업무 몰입에 ‘매우 도움이 된다’ 92.0%, 동료·상사와 피드백을 주고받기 ‘약간 어렵다’ 72.3%','<b>인터뷰</b> — 칭찬은 공개적으로, 개선 피드백은 업무 맥락과 함께 간편하게 주고받고 싶다는 니즈 확인','<b>경쟁사 분석</b> — 리더 중심 성과 관리 툴이 아닌, 구성원 개인의 성장과 관계를 위한 포지셔닝 도출']}],['SOLUTION',{list:['<b>프레이즈</b> — 동료에게 공개적으로 칭찬·격려를 보내는 Today’s Flink','<b>일정·구성원 기반 피드백</b> — 캘린더와 연동해 함께한 업무를 기준으로 피드백 요청·작성','<b>키워드·템플릿</b> — 역량 키워드와 문장 템플릿으로 건설적인 피드백을 쉽게 작성','<b>피드백 리포트</b> — 받은 피드백을 모아 강점·성장 포인트와 변화 추이를 확인']}]]},
+ {id:'ringle-award',f:1,top:'yel',rank:'본선 진출',date:'2026.03',title:'제5회 링글 서비스 기획 & 마케팅 전략 공모전',org:'Ringle',big:'Top 14',bigs:'/ 181팀',sub:'AI 튜터 서비스 개선안',kv:[['결과','181팀 중 본선 14팀'],['기간','2025.12 — 2026.03'],['형태','2인 팀 (티에프원)']],blocks:[['내용','실전 목적 학습자가 표현을 확장·체화하지 못해 겪는 ‘실력 정체 구간’에 주목해, 표현 확장과 복습 중심으로 링글 AI를 재설계한 개선안을 제안했습니다.'],['RELATED',{links:['ringle']}]]},
+ {id:'flink',f:1,rank:'대상',rc:'y',date:'2023.07',title:'모바일 앱 아이디어 공모전',org:'영림원소프트랩',sub:'일반부문 대상 · ‘F:Link’',kv:[['수상','일반부문 대상'],['일자','2023.07.06'],['주제','기업문화 혁신 모바일 앱']],blocks:[['SLIDES','<div class="sgrid"><a href="img/flink/cover.jpg" target="_blank" rel="noopener"><img src="img/flink/cover.jpg" alt="F:Link 표지" loading="lazy"><span>표지</span></a><a href="img/flink/solution.jpg" target="_blank" rel="noopener"><img src="img/flink/solution.jpg" alt="F:Link As-is → To-be 솔루션" loading="lazy"><span>As-is → To-be 솔루션</span></a><a href="img/flink/ia.jpg" target="_blank" rel="noopener"><img src="img/flink/ia.jpg" alt="F:Link 정보구조도(IA)" loading="lazy"><span>정보구조도(IA)</span></a><a href="img/flink/praise.jpg" target="_blank" rel="noopener"><img src="img/flink/praise.jpg" alt="F:Link 프레이즈 · 공개 칭찬" loading="lazy"><span>프레이즈 · 공개 칭찬</span></a><a href="img/flink/feedback.jpg" target="_blank" rel="noopener"><img src="img/flink/feedback.jpg" alt="F:Link 일정·구성원 기반 피드백" loading="lazy"><span>일정·구성원 기반 피드백</span></a><a href="img/flink/report.jpg" target="_blank" rel="noopener"><img src="img/flink/report.jpg" alt="F:Link 피드백 리포트" loading="lazy"><span>피드백 리포트</span></a></div>'],['기획서','<a class="xlink" href="files/FLink_proposal.pdf" target="_blank" rel="noopener">기획서<small>PDF · 19p</small></a>'],['내용','조직 구성원 간 건설적인 피드백과 칭찬을 활성화하는 기업문화 앱 ‘F:Link(피드백으로 연결되는 우리)’를 팀 ‘도르마무’로 기획했습니다.'],['RESEARCH',{list:['<b>설문</b> — 수시 피드백이 업무 몰입에 ‘매우 도움이 된다’ 92.0%, 동료·상사와 피드백을 주고받기 ‘약간 어렵다’ 72.3%','<b>인터뷰</b> — 칭찬은 공개적으로, 개선 피드백은 업무 맥락과 함께 간편하게 주고받고 싶다는 니즈 확인','<b>경쟁사 분석</b> — 리더 중심 성과 관리 툴이 아닌, 구성원 개인의 성장과 관계를 위한 포지셔닝 도출']}],['SOLUTION',{list:['<b>프레이즈</b> — 동료에게 공개적으로 칭찬·격려를 보내는 Today’s Flink','<b>일정·구성원 기반 피드백</b> — 캘린더와 연동해 함께한 업무를 기준으로 피드백 요청·작성','<b>키워드·템플릿</b> — 역량 키워드와 문장 템플릿으로 건설적인 피드백을 쉽게 작성','<b>피드백 리포트</b> — 받은 피드백을 모아 강점·성장 포인트와 변화 추이를 확인']}]]},
  {id:'tableau',f:0,rank:'발표',date:'2025.05',title:'본부 Tableau 공유회',org:'Cheil Worldwide',sub:'AUX 거버넌스 대시보드 활용 사례 공유',kv:[['형태','본부 과제 발표'],['일정','2025.05.28 — 29'],['분량','2일 × 약 2시간']],blocks:[['내용','데이터 시각화의 중요성, Tableau 핵심 기능, AUX 거버넌스 대시보드 활용 사례와 라이브 데모를 발표했습니다.'],['RELATED',{links:['governance-dashboard']}]]},
  {id:'elect',f:0,rank:'입선',date:'2022.10',title:'전자랜드 캐릭터 공모전',org:'전자랜드',sub:'‘깜이’ 캐릭터',kv:[['수상','최종 6팀 선정 · 입선'],['일자','2022.10.14'],['주제','대표 캐릭터 디자인']],blocks:[['CHARACTER','<div class="igrid"><a href="img/ggame/front.jpg" target="_blank" rel="noopener"><img src="img/ggame/front.jpg" alt="깜이 정면" loading="lazy"></a><a href="img/ggame/side.jpg" target="_blank" rel="noopener"><img src="img/ggame/side.jpg" alt="깜이 측면" loading="lazy"></a><a href="img/ggame/back.jpg" target="_blank" rel="noopener"><img src="img/ggame/back.jpg" alt="깜이 후면" loading="lazy"></a><a href="img/ggame/hero.jpg" target="_blank" rel="noopener"><img src="img/ggame/hero.jpg" alt="깜이 히어로 포즈" loading="lazy"></a></div>'],['내용','우주에서 온 전자 고양이 <b>깜이(Ggam E)</b>를 기획·디자인했습니다. 까만 털, 산봉우리 모양의 귀, 반달 같은 눈, 플러그 달린 꼬리가 특징이에요.'],['STORY',{list:['<b>성격</b> — 무심해 보이지만 주변을 세심하게 챙기는 츤데레','<b>에너지</b> — 고향에서는 숨만 쉬어도 충전됐지만, 지구에서는 꼬리 플러그로 전기를 충전 (엉덩이로 무선 충전된다는 소문도)','<b>꿈</b> — 문제가 생기면 그림자처럼 나타나 해결하고 사라지는 히어로. 자신감이 필요할 땐 빨간 망토를 두르지만, 쑥스러워서 자주는 안 둘러요']}]]},
- {id:'adobe-class',f:0,rank:'장려상',date:'2020.06',title:'이것이 어도비 클라쓰',org:'Adobe',sub:'‘청춘의 공감대’ 영상',kv:[['수상','장려상'],['일자','2020.06.30'],['도구','Premiere Pro']],blocks:[['내용','Adobe Creative Cloud를 활용한 학내 작업물 공모에서 Premiere Pro로 영상 ‘청춘의 공감대’를 제작했습니다.'],['영상','<a class="xlink" href="https://youtu.be/Pd17YiBODKs" target="_blank" rel="noopener">YouTube에서 ‘청춘의 공감대’ 보기 ↗</a>']]}
+ {id:'adobe-class',f:0,rank:'장려상',date:'2020.06',title:'이것이 어도비 클라쓰',org:'Adobe',sub:'‘청춘의 공감대’ 영상',kv:[['수상','장려상'],['일자','2020.06.30'],['도구','Premiere Pro']],blocks:[['내용','Adobe Creative Cloud를 활용한 학내 작업물 공모에서 Premiere Pro로 영상 ‘청춘의 공감대’를 제작했습니다.'],['영상','<a class="xlink" href="https://youtu.be/Pd17YiBODKs" target="_blank" rel="noopener">‘청춘의 공감대’ 영상<small>YouTube ↗</small></a>']]}
 ];
 
 const ACTS=[
@@ -660,17 +659,17 @@ const FEATURE=[
 ];
 const CAPS=[
  ['Strategy & Planning','리서치와 데이터로 문제를 정의하고, 요구사항·IA·화면설계서로 구체화합니다. 교육·커리어 플랫폼에서 신규 홈과 기능 개선을 기획했습니다.','User Research · Competitor Analysis · IA · Storyboard'],
- ['Experimentation & Personalization','가설과 시나리오, Primary/Secondary KPI와 Guardrail을 설계하고 Adobe Target으로 A/B 테스트와 개인화를 운영합니다.','Adobe Target · A/B Testing · Personalization · QA'],
+ ['A/B Testing & Personalization','가설과 시나리오, Primary/Secondary KPI와 Guardrail을 설계하고 Adobe Target으로 A/B 테스트와 개인화를 운영합니다.','Adobe Target · A/B Testing · Personalization · QA'],
  ['Data & Analytics','Adobe Analytics와 Contentsquare로 성과와 사용자 행동을 해석하고, Tableau로 거버넌스를 모니터링합니다.','Adobe Analytics · Contentsquare · Tableau · SQL · z-test'],
  ['AI & Tool Building','반복 업무의 Pain Point를 찾아 직접 프로토타입을 만들고, 팀이 실제로 쓰는 사내 도구로 고도화합니다.','Claude Code · React · Python · FastAPI · Local LLM · RAG'],
- ['Global Collaboration','글로벌 HQ와 해외 법인, 개발·디자인·QA 조직과 협업하며 실험 거버넌스와 운영 기준을 정리합니다.','Jira · Confluence · Slack · English Onboarding Session']
+ ['Global Collaboration','글로벌 HQ와 해외 법인, 개발·디자인·QA 조직과 협업하며 A/B 테스트 거버넌스와 운영 기준을 정리합니다.','Jira · Confluence · Slack · English Onboarding Session']
 ];
 
 
 const TD={project:{'optix':'2026.10','qa-toolkit':'2026.11','navio':'2026.11','samsung-experimentation':'2024.07','governance-dashboard':'2025.05','linkareer-recruit-home':'2024.04','linkareer-mentor':'2024.01','ringle':'2026.01'},
  career:{cheil:'2024.07',linkareer:'2024.01',q:'2023.03',sling:'2022.12',dreambase:'2022.01'},
  cert:{'adobe-aa':'2025.10',adsp:'2026.08',sqld:'2024.04','toeic-s':'2023.11',cos1:'2022.08',itq:'2013.03'},
- award:{ax:'2026.11','ringle-award':'2026.01',flink:'2023.07',tableau:'2025.05',elect:'2022.10','adobe-class':'2020.06'},
+ award:{ax:'2026.11','ringle-award':'2026.03',flink:'2023.07',tableau:'2025.05',elect:'2022.10','adobe-class':'2020.06'},
  act:{likelion12:'2023.12',likelion11:'2023.03',codeit:'2021.03',wecand:'2021.05',neulpum:'2021.09',nanum:'2021.08'},
  edu:{ahnlab:'2022.10',swpm:'2022.12'}};
 
@@ -688,7 +687,7 @@ const pr=id=>PROJECTS.find(p=>p.id===id);
   ax.sub='출품작 · S.COM QA Toolkit — '+(q.m.sub||q.desc||'');
   const DEMO=[['intro','솔루션 소개','삼성닷컴 옆에 사이드 패널을 열어 쓰는 모습',1],['demo1','태깅 확인','클릭 시 콜 자동 기록 · 표 복사'],['demo2','디자인 검수','클릭한 요소의 CSS 값 확인'],['demo3','액티비티 모니터링','적용 액티비티 자동 검출 · AI 요약'],['demo5','체크리스트 영문 변환','AI로 개발팀 전달용 영문 정리']];
   const demo='<div class="vgrid">'+DEMO.map(([f,t,d,w])=>`<figure${w?' class="wide"':''}><video src="ax/videos/${f}.mp4" poster="ax/videos/${f}.jpg" controls muted playsinline preload="none"></video><figcaption><b>${t}</b>${d}</figcaption></figure>`).join('')+'</div><p class="vnote">기능 시연 영상은 예시 데이터를 사용했고, 소개 영상의 액티비티 정보는 가렸어요.</p>';
-  ax.blocks=[['DEMO',demo],['자료','<div class="xlinks"><a class="xlink" href="ax/index.html" target="_blank" rel="noopener">본선 발표 자료 ↗</a><a class="xlink" href="files/QAToolkit_plan.pdf" target="_blank" rel="noopener">기획 및 설계서 PDF (27p) ↗</a><a class="xlink" href="files/QAToolkit_E2E_review.pdf" target="_blank" rel="noopener">E2E 프로세스 재설계 리뷰 PDF ↗</a></div>'],...(q.m.blocks||[]).filter(([k,v])=>!(v&&v.links))];}}
+  ax.blocks=[['DEMO',demo],['자료','<div class="xlinks"><a class="xlink" href="ax/index.html" target="_blank" rel="noopener">본선 발표 자료<small>HTML 슬라이드</small></a><a class="xlink" href="files/QAToolkit_plan.pdf" target="_blank" rel="noopener">기획 및 설계서<small>PDF · 27p</small></a><a class="xlink" href="files/QAToolkit_E2E_review.pdf" target="_blank" rel="noopener">E2E 프로세스 재설계 리뷰<small>PDF · 2p</small></a></div>'],...(q.m.blocks||[]).filter(([k,v])=>!(v&&v.links))];}}
 const ROLE={'optix':'기획 · 개발','qa-toolkit':'기획 · 개발','navio':'기획 · 개발','samsung-experimentation':'기획 · 운영 · 분석','governance-dashboard':'운영 · 발표','linkareer-recruit-home':'서비스 기획','linkareer-mentor':'서비스 기획','ringle':'팀 · 리서치 · 기획'};
 
 const fm=id=>(FEATURE.find(f=>f.id===id)||{}).metric;
@@ -705,26 +704,26 @@ if(PHOTO)$('#ava').innerHTML=`<img src="${PHOTO}" alt="이희선 프로필 사�
    .catch(()=>{location.href=a.href})}));}
 
 /* projects by group */
-const KIND_LB={optix:'A/B 테스트 운영 플랫폼',navio:'실험 거버넌스 효율화 플랫폼'};
+const KIND_LB={optix:'A/B 테스트 운영 플랫폼',navio:'A/B 테스트 거버넌스 효율화 플랫폼'};
 const G={pAx:['navio','optix'],pPrev:['linkareer-recruit-home','linkareer-mentor']};
 const pItem=id=>{const p=pr(id);return it('project',id,p.meta[1].replace(/\s/g,''),`${KIND_LB[id]?`<div class="klb">${KIND_LB[id]}</div>`:''}<div class="tt">${p.title}${p.pill?`<em>${p.pill.replace(/^[^A-Za-z0-9가-힣]+/,'')}</em>`:''}</div><div class="ds">${p.desc}</div>${fm(id)?`<div class="res">${fm(id)}</div>`:''}<div class="meta"><b>${ROLE[id]}</b> · ${p.chips.join(' · ')}</div>`)};
 Object.entries(G).forEach(([el,ids])=>$('#'+el).innerHTML=ids.map(pItem).join(''));
 /* experience */
 const BRIEF={
- cheil:['글로벌 91개 사이트 A/B 테스트·개인화 기획·운영 <i>Adobe Target</i>','실험 성과 분석·리포팅 <i>Adobe Analytics · Contentsquare</i>','실험 거버넌스 대시보드 운영 <i>Tableau</i>','글로벌 HQ·해외 법인 협업 <i>Jira · Confluence</i>','사내 AX 프로덕트 기획·개발 <i>OptiX · Navio</i>'],
+ cheil:['글로벌 91개 사이트 A/B 테스트·개인화 기획·운영 <i>Adobe Target</i>','A/B 테스트 성과 분석·리포팅 <i>Adobe Analytics · Contentsquare</i>','A/B 테스트 거버넌스 모니터링 <i>Tableau</i>','본사·해외 법인 글로벌 협업 <i>Jira · Confluence</i>','AI 업무 효율화 솔루션 기획·개발 <i>OptiX · Navio</i>'],
  linkareer:['신입/인턴 홈 신규 기획','멘토 게시판 UX 개선','요구사항 정의·화면설계서 작성'],
  q:['학생 관리 웹 서비스 기획','IA·화면설계서 작성, 외주 커뮤니케이션'],
  sling:['ORZO 프리미엄 학습 콘텐츠 기획','‘가벼운 모의고사’ 시리즈 출시'],
  dreambase:['메타버스 진로 교육 콘텐츠 기획','진로 멘토링 운영 보조']};
 $('#elist').innerHTML=CAREERS.map(c=>{const b=BRIEF[c.id]||[];
-  const dd=c.date.split(/\s*—\s*/);const h=it('career',c.id,dd.length>1?`${dd[0]}<br><small>~ ${dd[1]}</small>`:c.date,`<div class="tt">${c.title}${c.tag==='NOW'?'<em>Now</em>':''}</div><div class="rl">${c.role}</div><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul>`);return c.tag==='NOW'?h.replace('class="it"','class="it now"'):h}).join('');
+  const dd=c.date.split(/\s*—\s*/);const h=it('career',c.id,dd.length>1?`${dd[0]}<br><small>~ ${dd[1]}</small>`:c.date,`<div class="tt">${c.title}${c.tag==='NOW'?'<em>Now</em>':''}</div><div class="rl">${c.role}</div><ul>${b.map(x=>`<li>${x.replace(/<i>(.*?)<\/i>/,(m,t)=>t.split(' · ').map(v=>`<i>${v}</i>`).join(''))}</li>`).join('')}</ul>`);return c.tag==='NOW'?h.replace('class="it"','class="it now"'):h}).join('');
 /* contests & awards */
 /* fold older records (before 2023) behind a toggle */
 const FOLD=(recent,old)=>recent.join('')+(old.length?`<div class="old" hidden>${old.join('')}</div><button type="button" class="more" aria-expanded="false" data-n="${old.length}">이전 기록 ${old.length}개 더 보기</button>`:'');
 document.addEventListener('click',e=>{const b=e.target.closest('button.more');if(!b)return;const o=b.previousElementSibling,open=o.hidden;o.hidden=!open;b.setAttribute('aria-expanded',open);b.textContent=open?'접기':`이전 기록 ${b.dataset.n}개 더 보기`});
 {const C=[
  ['award','ax','2026.11','사내 AX 공모전 본선','Cheil Worldwide · <span class="mk">Top 10 / 93팀</span>','A/B 테스트 QA의 반복 수작업을 줄이는 Chrome Extension <b>S.COM QA Toolkit</b>으로 본선 진출, 본사 최종 발표'],
- ['project','ringle','2026.01','링글 AI 튜터 학습 저니 재설계','제5회 링글 서비스 기획 & 마케팅 전략 공모전 · <span class="mk">Top 14 / 181팀</span>','비즈니스 스피킹 학습자의 “말문이 막히는 순간”에 주목해 AI 튜터를 실전 리허설 경험으로 재정의 · 팀 프로젝트 · 서베이 105명 분석'],
+ ['project','ringle','2026.03','링글 AI 튜터 서비스 개선안','제5회 링글 서비스 기획 & 마케팅 전략 공모전 · <span class="mk">Top 14 / 181팀</span>','실전 목적 학습자의 ‘실력 정체 구간’에 주목해 표현 확장·복습 중심으로 링글 AI를 재설계 · 2인 팀 · 서베이 105명 · 인터뷰 11명'],
  ['award','flink','2023.07','F:Link — 모바일 앱 아이디어 공모전','영림원소프트랩 · <span class="mk">일반부문 대상</span>','조직 구성원 간 건설적인 피드백과 칭찬을 활성화하는 기업문화 앱 기획'],
  ['award','elect','2022.10','깜이 — 전자랜드 캐릭터 공모전','전자랜드 · <span class="mk">최종 6팀 · 입선</span>','우주에서 온 전자 고양이 캐릭터 기획 및 디자인'],
  ['award','adobe-class','2020.06','청춘의 공감대 — 이것이 어도비 클라쓰','Adobe · <span class="mk">장려상</span>','Premiere Pro를 활용한 영상 제작']];
@@ -740,11 +739,11 @@ $('#aclist').innerHTML=[...ACTS.map(a=>({k:'act',o:a,d:TD.act[a.id],date:a.date,
 /* tools */
 {const T=[{"n": "Adobe Target", "p": "M13.966 22.624l-1.69-4.281H8.122l3.892-9.144 5.662 13.425zM8.884 1.376H0v21.248zm15.116 0h-8.884L24 22.624Z", "m": "At", "g": 0}, {"n": "Adobe Analytics", "p": "M13.966 22.624l-1.69-4.281H8.122l3.892-9.144 5.662 13.425zM8.884 1.376H0v21.248zm15.116 0h-8.884L24 22.624Z", "m": "Aa", "g": 0}, {"n": "Contentsquare", "p": "", "m": "Cs", "g": 0, "img": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAAAoCAYAAAB6tz31AAAJ20lEQVR42sWbe4wdVR3HPzNzt6W0tF0XKLZ1hWp9tBQEtTYRra/4KJJiREQUQTRKNaJGxSoxCKIIMT6IKTFgCdYEFJC4lqA8rCgGqQqlWmolIqBVWsW1dkt3e++d8Y/5nvrjl5l7Z+8d15Oc3L13Z86Z8z2/8/09JxocHKJLi4AYaJvfjgReCQwDRwHzgAGgCewCdgMPAz8DRnVPDGTqfvwISM33RcDLgcPVjwTm6N5/A/8A/gX8GbgPeMTcH+szLVhLbH5PgKXAS7WOeZojBvZoHY8CvwT+CIyXPG/H1ujy/0TAtoH5wCnA64GTtOhu7W/ArcDVwOaSRbYF3DLgZPVlWmyVNgrsAG4Hbga2FswTGdAHgbOAdwEvBGZ1Gf8pYCdwo/oWPW9cBeSogwSHxQ8C5wKfkLTalhZIpJX60DLga8BnJAmJfm8DQ8CFwHnADHdPVjK+lcjIfG8D3wUuEeh2HoB3A5e7dXSap2j8m4EvAg8WbGQlgC0lvAr4KvAi96B+4rKW6Z5wUu4E3gs8ru/LgWsksWH8yHQqzpFpkQ0j1R+QxAFM0wav6WGeovH3Al8BLu4mzcmMGYcWAZwCHwXWA8/qceE47m0Bi4HXAfcK3O+L/1pm3MmOj3uuNjATWA2MAfuAK4GzDR1Ndh2R4/ZDJHzLgbvF2XHRKfASHGjh0zoGdrdj+m8tScG4pCrsfB1jY8DLDDD7RT1tQxn9tLYRwgbwELAKeKxIki3AAdwPAd/QhZE5AuHo7de1Sdmu6b6WWTBa5GEO0MxJ0k79b5oDqgqwTeCZJYCHOceBJ/T7HEcBUZfxDwBHyFry9Hcv8FpjaWQe4ID8CcAmAREuTIBfSEFt1URVucse+WHgO5qjbXg8LHANsKFHKQtzfMzwYvg9SO4O4HTgD5o77uF0LBLVfETAWpDXSTifJsXR4OBQZLjyHmCFsyl/IJNmrIbj9XHgy2bR4XM7sKSG8WdICJ5rpDbMcQlw0SRPRlk7A7hOwIYTkgBvA24yazu4k5nMpBXGUojEL2cJ3IZTdJPpjS4SM2ZoKuqjj8tBKGpNPUM/6wj33yCJ9RR5sezqQK8Hd3g28CnHWREwIpOkYTi1154CExWUU689jDPN86CzjvpdQzgZV4suY0MLS+SMHdRbQareInMsdTbuQz2aTWVtl3Nnizi739YsAadVo6WSKhywp8BePlcnMbULXV2imNo1LTyMsVV2qefByFBE3OOmhvFm6f7EfdYpKMEebjsTNwJeDRwXDIRYCmGlucgPQo0A7wT+anY7cNhS9aY5xol56MlYErs1RlN9XNK7s+aTkhXgE5TdG22wZwXwjBJbsF3TQ2Waax/wY3l0qQH4UOB7UhybZFK1nTcYOw4ta+8U3bWckDxcs9CMFwTLwnOtBC4D0oYxj9KaPJ1ORyoTiO8RqFa5LZGDMyaA79Jm3KeNSd1x9MGmzEjw7gqnqa5TWXSKFgHTgYkYeAlT04LEbhfIkZGyyHDaLODFwAUCeZvMovNEIw0TQs2MGRi5uIHv0RSsMcxxjECmoUAzNcYDuu16AnxWgZKVAjkpCJSHE/Vs9bfLLNoO/EjB/HsUgG9VCLYzRQAHOlwAbI+nCFhvykzI6xkx0mcl0joEmZHYacDxstlvldt7k9zshc5O/V9LbDfcpoeLZk7xLgcn5u/AW+U6HzAWQ+q4NTIWRdDcwemZpzHWAb+W8X+is0TqOPK9tOlMsfQWeW4t4JPk+bfrpeASFwhqGcCsdOOkex7wPgWm1pGnuNp9rDGuEGXrqgRjaej/J8ixpO9MKdwPSrntdXEMqwht0NxKd0vB8DXi6eU9WkdxSbh2Mm0/JkZap/nSi7EeANwBXEWe9VgsD/NKeYAtXZcY6ffS3TBAL9NGrZikJAdwn0eeUT7NpYs6ORpW4keDFfHkFAIcFUhT5JRTLIB2SQkGRXicbOVVopThEq8zNsGpWcC15Fnwf1bIBIf/Pwe4Q3Osl44YMSYiFTLdj4cBt0yh9GZG8kJvmodOTX7OHv8WcL8C9mfKHj4FuAL4FXlqPXbhwwDyC4DPV1hjAHe+wBwWsIdJP5xsUl7dnI/HQmCrAfyuxpxbN/twtlzZ2Q6I+8WZkXOF2y6pGcKrY8BG9Vh0shw4B3iN8/hS8nT910VBZVIc7NfrdFJa5OmhtrzODcCpsr/L0mXh+5bA/Q3yrOhu8kISrzUbNZgrNu58mjS8b78XwFmF1LnP8rYF3A5J2u2KaKUGzJkC+cIOAAdb/C7pgMht0iB5GcBqcXPTxLd9pvrOMGZMXn50tzF57E7UHZsIHHZAEhI+x3ugmrbLeE/XWDcUeHOZ7ONOXl5Y85fI00uJi/qlEsIR8uqm1cYLtonVXcBtYa7YZC6KaKJRM3UEk6nheh2WSODuvSU1E0slhWmHgH8A8yLyCqC4ILR6hE7b9fy3EsnGtzdahRpu2gj8yaVVkFtap1+fVCgc6Rfsdok3NgTMrThGDKwlrw2JXWo/K7CGwj1N8kqop3Fjg7xS8TIzQLj5dAVaAuHHffSkQ05u3Dxkv72sHTC2dJX7E3H25SUgZwX277cU/Yttyijw2LeB3zjuma9gyrDJNvTSgyk2pyQ1tcAc337mSE1hSBn/p8ZBKeqZSwetBT5XUDEUOen9C/AFfxJ94cnxwE/cUYpFH5cCvxW/ZBVKkVLjXaUypa4Cjjb/s8rhWgV+JkyZVTJJU3CuFNQqlzEJIGzQEd7jEqJFdXdNPXuiTbtNp9lzeMBhraS9YROsRaVT7we+adxL64sH02TADJx10cphjEMK3En/sPtMWDLtMr4HtylLYqAgyO9r1SZCtKtDrKHl3O/I3FOUSHgQeLMk+SBFlBX/XaDdKCp2o8/CucRslt2ouooAM1cytcdQU9NlP+rO1jwAvEGh2INWRFHl4BXA+coWJM5M6bU3NdZTwDuAl5FXvSfmSGU19QDuDxW3+LB+G+ijgKaKI3WCnJGjAuhl9cGJvJVNwLFSclEJZ3XqGKpJyFPnZwO3kFc53qLc1bGONiKnTLrN4YM9sZT2OeRlApul3U8ST/t3QiYzTzeQj5EnOALsLQLYa8YNigwtI0/vxwWFKb68KDPXhc+NyqttNr78Pu34owXj++xG1Xm26fRd6vJ925RmWkD+bkbswEtrKK0KNLSQ/OWaO6IubxlZv32u3MNTFRhfWGFXH1FwZD3w8w4vpwQl+CbN8QqNP41qRd1Pktfo3kheNT/uxrb6BcWIz1Bg6GhTDVR3uybq8TWuw3XcFuvv8BrXBPkrVqPkdW0/NfVbZa8/RY6H0YJPVFRrSEpqgamOH5NLPCoqe0D6ggIwi9JAAfQBjbsUeL4BOusT8EzWypb/AFlrxKqNZWvmAAAAAElFTkSuQmCC"}, {"n": "Tableau", "p": "M11.654.174V2.377H9.682v.58h1.972V5.16h.696V2.957h1.97v-.58h-1.97V.174h-.348zm6.03 2.262l-.002 1.623v1.623h-2.957v.927h2.957v3.188H18.725l.011-1.582.02-1.576 1.465-.02 1.46-.01v-.927H18.728V2.436h-.522zm-12.407.06V5.686H2.291v.925H5.277V9.801h.985V6.61h3.013v-.925H6.262V2.496H5.77zm6.086 5.27v3.593H8.06v1.188h3.304v3.596h1.28v-3.596H15.953v-1.188H12.643V7.766h-.637zm9.721 1.55v2.221h-2.012v.811h2.012v2.261h.887v-2.261H24v-.811h-2.029V9.317h-.422zm-19.111.131V11.621H0v.621H1.973v2.194H2.64v-2.194h2v-.62H2.609V9.446h-.318zm15.709 4.516v3.254h-3.016v.927h3.016v3.217h1.072v-3.216H21.74v-.928H18.754v-3.254h-.533zm-12.463.008v3.246H2.262v.928h2.957v3.189H6.32v-3.189h2.955v-.928H6.32V13.97h-.55zm6.316 4.578l.002 1.103v1.1H9.566v.812h1.971v2.262h.928l.012-1.119.017-1.143H14.463v-.812h-2V18.549h-.465z", "m": "Tb", "g": 0}, {"n": "Claude Code", "p": "m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z", "m": "", "g": 1}, {"n": "Python", "p": "M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088", "m": "", "g": 1}, {"n": "React", "p": "M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z", "m": "", "g": 1}, {"n": "GitHub", "p": "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12", "m": "", "g": 1}, {"n": "Local LLM", "p": "M8 2v2H6a2 2 0 0 0-2 2v2H2v2h2v4H2v2h2v2a2 2 0 0 0 2 2h2v2h2v-2h4v2h2v-2h2a2 2 0 0 0 2-2v-2h2v-2h-2v-4h2V8h-2V6a2 2 0 0 0-2-2h-2V2h-2v2h-4V2zm-2 4h12v12H6zm3 3v6h6V9z", "m": "", "g": 1}, {"n": "RAG", "p": "M10 3a7 7 0 0 1 5.6 11.2l5.6 5.6-1.4 1.4-5.6-5.6A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm-2.5 3h5v1.5h-5zm0 3h3.5v1.5H7.5z", "m": "", "g": 1}, {"n": "Jira", "p": "M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0Z", "m": "", "g": 2}, {"n": "Confluence", "p": "M.87 18.257c-.248.382-.53.875-.763 1.245a.764.764 0 0 0 .255 1.04l4.965 3.054a.764.764 0 0 0 1.058-.26c.199-.332.454-.763.733-1.221 1.967-3.247 3.945-2.853 7.508-1.146l4.957 2.337a.764.764 0 0 0 1.028-.382l2.364-5.346a.764.764 0 0 0-.382-1 599.851 599.851 0 0 1-4.965-2.361C10.911 10.97 5.224 11.185.87 18.257zM23.131 5.743c.249-.405.531-.875.764-1.25a.764.764 0 0 0-.256-1.034L18.675.404a.764.764 0 0 0-1.058.26c-.195.335-.451.763-.734 1.225-1.966 3.246-3.945 2.85-7.508 1.146L4.437.694a.764.764 0 0 0-1.027.382L1.046 6.422a.764.764 0 0 0 .382 1c1.039.49 3.105 1.467 4.965 2.361 6.698 3.246 12.392 3.029 16.738-4.04z", "m": "", "g": 2}, {"n": "Slack", "p": "M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z", "m": "Sl", "g": 2}];
  const chip=t=>`<li>${t.img?`<img src="${t.img}" alt="" class="wl">`:t.p?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${t.p}"/></svg>`:""}${t.n}${t.lv?`<em class="lv">${t.lv}</em>`:""}</li>`;
- document.getElementById("tools").innerHTML=["실험 · 분석","AI · 개발","협업"].map((g,i)=>`<div class="tg"><b>${g}</b><ul>${T.filter(t=>t.g===i).map(chip).join("")}</ul></div>`).join("");}
+ document.getElementById("tools").innerHTML=["A/B 테스트 · 분석","AI · 개발","협업"].map((g,i)=>`<div class="tg"><b>${g}</b><ul>${T.filter(t=>t.g===i).map(chip).join("")}</ul></div>`).join("");}
 /* index page */
 {const L=(k,id,t,d,extra='')=>`<li data-open="${k}:${id}" role="button" tabindex="0"><b>${t}${extra}</b><span>${d}</span></li>`;
  const yr=d=>d.replace(/\s/g,'');
- const RL={cheil:'UX 실험·분석',linkareer:'서비스 기획',q:'서비스 기획',sling:'학습콘텐츠 매니저',dreambase:'PM 어시스턴트'};
+ const RL={cheil:'A/B 테스트·분석',linkareer:'서비스 기획',q:'서비스 기획',sling:'학습콘텐츠 매니저',dreambase:'PM 어시스턴트'};
  const blocks=[
   ['01','Experience','#experience',CAREERS.length+'곳',CAREERS.map(c=>L('career',c.id,c.title.replace(' Cheil Worldwide','')+`<small class="rl">${RL[c.id]||''}</small>`,c.date.split('—')[0].trim().slice(0,4)+(c.tag==='NOW'?'—':'')))],
   ['02','Projects','#projects',(G.pAx.length+G.pPrev.length)+'개',[
@@ -774,6 +773,8 @@ function block([k,v]){let h='<h4>'+k+'</h4>';
   return h}
 const ORDER={project:['navio','optix','linkareer-recruit-home','linkareer-mentor','ringle'],career:CAREERS.map(c=>c.id)};
 function keepAnchor(el){if(!el||!SPLIT.matches)return;const y0=el.getBoundingClientRect().top,t0=performance.now();const f=()=>{const d=el.getBoundingClientRect().top-y0;if(Math.abs(d)>.5)scrollBy(0,d);if(performance.now()-t0<520)requestAnimationFrame(f)};requestAnimationFrame(f)}
+const MEDIA=new Set(['DEMO','ONE PAGE','SLIDES','SCREENS','CHARACTER']),FILEB=new Set(['자료','FILES']);
+function ordered(bl){const r=b=>{const l=b[0],v=b[1];if(l==='RELATED')return 3;if(FILEB.has(l)||(typeof v==='string'&&v.indexOf('class="xlink')>-1))return 2;if(MEDIA.has(l))return 1;return 0};return bl.map((b,i)=>[r(b),i,b]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).map(x=>x[2])}
 function openItem(k,id,fromHash){const o=find(k,id);if(!o)return;
   if(!modal.classList.contains('open'))lastFocus=document.activeElement;
   const d=k==='project'?{...o.m,title:o.title}:o;
@@ -785,7 +786,7 @@ function openItem(k,id,fromHash){const o=find(k,id);if(!o)return;
     nav=`<div class="sheet-nav">${a?`<button data-open="${k}:${a.id}"><small>← 이전</small>${a.title}</button>`:'<span></span>'}${b?`<button data-open="${k}:${b.id}"><small>다음 →</small>${b.title}</button>`:'<span></span>'}</div>`}
   $('#mBody').innerHTML=(d.kv?'<div class="kv">'+d.kv.map(([a,b])=>'<div><b>'+a+'</b><span>'+b+'</span></div>').join('')+'</div>':'')
     +(d.impact?'<div class="impact">'+d.impact.map(([a,b])=>'<div><b>'+a+'</b><span>'+b+'</span></div>').join('')+'</div>':'')
-    +(d.blocks||[]).map(block).join('')+nav;
+    +ordered(d.blocks||[]).map(block).join('')+nav;
   const wasSplit=document.body.classList.contains('split');if(!wasSplit)keepAnchor(document.querySelector(`main [data-open="${k}:${id}"]`));
   modal.classList.add('open');modal.setAttribute('aria-hidden','false');
   const sp=SPLIT.matches;document.body.classList.toggle('split',sp);modal.querySelector('.sheet').setAttribute('aria-modal',sp?'false':'true');if(!sp)document.body.style.overflow='hidden';
@@ -810,7 +811,7 @@ addEventListener('hashchange',fromHash);
 /* language toggle: keep the current hash */
 document.querySelectorAll('.lang a[href]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();location.href=a.getAttribute('href')+(location.hash||'')}));
 /* in-page viewer: artifacts can't open new tabs, so files open here */
-{const DOCS={'files/FLink_proposal.pdf':['flink',19,'F:Link 기획서'],'files/Ringle_proposal.pdf':['ringle-proposal',58,'링글 AI 튜터 학습 저니 재설계 · 기획서'],'files/Ringle_presentation.pdf':['ringle-deck',75,'링글 공모전 · 본선 발표 자료'],'files/QAToolkit_plan.pdf':['qa-plan',27,'S.COM QA Toolkit · 기획 및 설계서'],'files/QAToolkit_E2E_review.pdf':['qa-e2e',2,'S.COM QA Toolkit · E2E 프로세스 재설계 리뷰']};
+{const DOCS={'files/FLink_proposal.pdf':['flink',19,'F:Link 기획서'],'files/Ringle_proposal.pdf':['ringle-proposal',58,'링글 AI 튜터 서비스 개선안 · 기획서'],'files/Ringle_presentation.pdf':['ringle-deck',75,'링글 공모전 · 본선 발표 자료'],'files/QAToolkit_plan.pdf':['qa-plan',27,'S.COM QA Toolkit · 기획 및 설계서'],'files/QAToolkit_E2E_review.pdf':['qa-e2e',2,'S.COM QA Toolkit · E2E 프로세스 재설계 리뷰']};
  let EMB=false;try{EMB=window.top!==window.self}catch(e){EMB=true}
  const V=$('#vw'),B=$('#vwB'),T=$('#vwT'),N=$('#vwN'),F=$('#vwF'),C=$('#vwC');let G=[],gi=0,last=null;
  const open=(mode,title)=>{last=document.activeElement;V.className='vw open '+mode;T.textContent=title;V.setAttribute('aria-label',title);B.scrollTop=0;setTimeout(()=>$('#vwX').focus(),30)};
