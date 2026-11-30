@@ -716,7 +716,7 @@ const BRIEF={
  sling:['Premium study content for ORZO','Launched the “Light Mock Exam” series'],
  dreambase:['Metaverse career education content','Supported career mentoring']};
 $('#elist').innerHTML=CAREERS.map(c=>{const b=BRIEF[c.id]||[];
-  const dd=c.date.split(/\s*—\s*/);const h=it('career',c.id,dd.length>1?`${dd[0]}<br><small>~ ${dd[1]}</small>`:c.date,`<div class="tt">${c.title}${c.tag==='NOW'?'<em>Now</em>':''}</div><div class="rl">${c.role}</div><ul>${b.map(x=>`<li>${x.replace(/<i>(.*?)<\/i>/,(m,t)=>t.split(' · ').map(v=>`<i>${v}</i>`).join(''))}</li>`).join('')}</ul>`);return c.tag==='NOW'?h.replace('class="it"','class="it now"'):h}).join('');
+  const dd=c.date.split(/\s*—\s*/);const h=it('career',c.id,dd.length>1?`${dd[0]}<br><small>~ ${dd[1]}</small>`:c.date,`<div class="tt">${c.title}${c.tag==='NOW'?'<em>Now</em>':''}</div><div class="rl">${c.role}</div><ul>${b.map(x=>`<li>${x.replace(/\s*<i>.*?<\/i>/,'')}</li>`).join('')}</ul>`);return c.tag==='NOW'?h.replace('class="it"','class="it now"'):h}).join('');
 /* contests & awards */
 /* fold older records (before 2023) behind a toggle */
 const FOLD=(recent,old)=>recent.join('')+(old.length?`<div class="old" hidden>${old.join('')}</div><button type="button" class="more" aria-expanded="false" data-n="${old.length}">Show ${old.length} earlier records</button>`:'');
