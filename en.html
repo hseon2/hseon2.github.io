@@ -280,7 +280,7 @@ footer a:hover{color:var(--ink)}
 .glance div{cursor:pointer;transition:background .15s}
 .glance div:hover{background:var(--soft)}
 .glance [data-go]{cursor:pointer}
-@keyframes flash{0%,60%{background:#fff7b8;box-shadow:-14px 0 0 #fff7b8,14px 0 0 #fff7b8}100%{background:transparent;box-shadow:-14px 0 0 transparent,14px 0 0 transparent}}
+@keyframes flash{0%,60%{background:#e8ff3a2e;box-shadow:-14px 0 0 #e8ff3a2e,14px 0 0 #e8ff3a2e}100%{background:transparent;box-shadow:-14px 0 0 transparent,14px 0 0 transparent}}
 .it.flash{animation:flash 1.8s ease-out}
 .roles{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}
 .roles span{font-size:12px;font-weight:500;padding:4px 10px;border-radius:30px;background:var(--soft);color:#3a3b40}
@@ -467,6 +467,15 @@ body.split .glance br{display:none}
 body.split .ib li b small.rl{display:none}
 body.split .ib h3 a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}body.split .ib h3 span{flex:none;margin-left:8px}
 @media(min-width:641px){#tools{padding-left:16px}}
+
+#index{display:none}
+@media(min-width:641px){
+  body.idx-open #index{display:block;position:fixed;left:0;right:0;top:var(--th,61px);z-index:95;margin:0;max-height:calc(100vh - var(--th,61px));overflow-y:auto;overscroll-behavior:contain;border:0;border-bottom:1px solid var(--line);border-radius:0;background:#fff;padding:28px max(24px,calc(50% - 420px)) 36px;box-shadow:0 24px 48px -28px #0000004d;opacity:1;transform:none;animation:idxIn .22s ease}
+  body.idx-open:before{content:"";position:fixed;inset:var(--th,61px) 0 0;background:#11111329;z-index:94}
+  body.idx-open{overflow:hidden}
+  .top nav a.on{color:var(--ink);font-weight:600}
+}
+@keyframes idxIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -491,7 +500,7 @@ body.split .ib h3 a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;mi
     <div data-go="award:ax" role="button" tabindex="0"><b>Cheil AX Champion</b><span><em class="hlm">Finalist · Top 10 / 93</em><br>S.COM QA Toolkit</span></div>
     <div data-go="project:ringle" role="button" tabindex="0"><b>Ringle Service Planning Contest</b><span><em class="hlm">Finalist · Top 14 / 181</em><br>AI tutor improvement proposal</span></div>
   </div>
-  <div class="glance-h hl st rv" style="margin-top:22px">Skills · Tools</div>
+  <div class="glance-h rv" style="margin-top:22px">Skills · Tools</div>
   <div class="tchips rv" id="tools" aria-label="Tools"></div>
 
 
@@ -936,9 +945,16 @@ document.querySelectorAll('#glance [data-go]').forEach(el=>{const go=()=>{const 
   scrollTo({top,behavior:'smooth'});t.forEach(x=>{x.classList.remove('flash');void x.offsetWidth;setTimeout(()=>x.classList.add('flash'),350)})};
   el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 
+
+/* index overlay (PC) */
+{const T=document.getElementById('top'),X=document.getElementById('index');const tog=o=>{if(o===undefined)o=!document.body.classList.contains('idx-open');document.documentElement.style.setProperty('--th',T.getBoundingClientRect().bottom+'px');document.body.classList.toggle('idx-open',o);document.querySelectorAll('a[href="#index"]').forEach(a=>a.classList.toggle('on',o))};
+ window.toggleIdx=tog;
+ document.querySelectorAll('#gnb a[href="#index"],#fidx a[href="#index"]').forEach(a=>a.addEventListener('click',e=>{if(matchMedia('(max-width:640px)').matches)return;e.preventDefault();e.stopPropagation();tog()},true));
+ document.addEventListener('click',e=>{if(!document.body.classList.contains('idx-open')||matchMedia('(max-width:640px)').matches)return;if(e.target.closest('#index [data-open],#index a')){tog(false);return}if(!e.target.closest('#index,#top'))tog(false)},true);
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('idx-open'))tog(false)});}
 /* floating index */
 {const F=document.getElementById('fidx');if(F){const L=[...F.querySelectorAll('a')],S=L.map(a=>document.querySelector(a.getAttribute('href')));
- const up=()=>{const ix=document.getElementById('index');F.classList.toggle('on',!!ix&&ix.getBoundingClientRect().bottom<innerHeight*.35);let k=0;S.forEach((el,i)=>{if(el&&el.getBoundingClientRect().top<innerHeight*.4)k=i});L.forEach((a,i)=>a.classList.toggle('cur',i===k))};
+ const up=()=>{const ix=document.getElementById('index');const ex=document.getElementById('experience');F.classList.toggle('on',!!ex&&ex.getBoundingClientRect().top<innerHeight*.6);let k=0;S.forEach((el,i)=>{if(el&&el.getBoundingClientRect().top<innerHeight*.4)k=i});L.forEach((a,i)=>a.classList.toggle('cur',i===k))};
  addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()}}
 /* mobile menu */
 {const t=$('#top'),b=$('#mbtn'),IM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',IX='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';const set=o=>{t.classList.toggle('menu',o);document.body.classList.toggle('idx-open',o&&matchMedia('(max-width:640px)').matches);document.documentElement.style.setProperty('--th',t.getBoundingClientRect().bottom+'px');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');b.innerHTML=o?IX:IM};
