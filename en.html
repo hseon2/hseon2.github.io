@@ -710,7 +710,7 @@ const PROJECTS = [
 PROJECTS.forEach((p,i)=>{p.id=['ab-ops','qa-toolkit','ab-governance','samsung-experimentation','governance-dashboard','linkareer-recruit-home','linkareer-mentor','ringle','ax-infra'][i];p.f=[1,1,1,1,0,1,0,1,0][i];p.bigA=[1,1,0,1,0,0,0,1,0][i];p.bigP=[1,1,0,0,0,0,0,0,0][i]});
 
 const ABOUT=[{id:'about',title:'About & Core Strengths',sub:'I observe, form hypotheses, check them with data, and turn what works into repeatable structures.',
-  kv:[['NOW','Cheil Worldwide · Samsung.com Analytics UX'],['FOCUS','A/B testing · data analysis · AI work tools'],['BASE','SNU · Education · Information Science & Culture']],
+  kv:[['NOW','Cheil Worldwide · Samsung.com Analytics UX'],['FOCUS','A/B testing · data analysis · AI work tools'],['BASE','SNU · Education · Information Science & Culture (HCI)']],
   blocks:[
     ['STATEMENT','I believe good planning starts with <b>defining the problem precisely</b>, not with a clever idea. Service and content planning taught me to understand users; now I validate UX with data and turn that validation process itself into products.'],
     ['CORE STRENGTHS',{list:['<b>Discover</b> — narrow problems with desk/user research and competitor analysis; shape them into requirements, IA and storyboards','<b>A/B Test</b> — hypotheses, scenarios, primary/secondary KPIs and guardrails; Adobe Target operation','<b>Analyze</b> — read results and behavior with Adobe Analytics, Contentsquare and Tableau, and turn them into next actions','<b>Build</b> — find pain points in repetitive work, prototype myself, and grow prototypes into tools the team uses']}],
@@ -873,7 +873,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button.more');if
 /* certs */
 {const cs=[...CERTS].sort((a,b)=>TD.cert[b.id].localeCompare(TD.cert[a.id])),ci=c=>it('cert',c.id,c.date,`<div class="tt">${c.title}${c.lvl?' — '+c.lvl.join(' · '):''}</div><div class="rl">${c.by}</div>`);$('#clist').innerHTML=FOLD(cs.slice(0,3).map(ci),cs.slice(3).map(ci))}
 /* education */
-$('#edlist').innerHTML=`<div class="it plain"><span class="d num">2019.03 — 2024.08</span><div><div class="tt">Seoul National University</div><div class="rl">B.A. in Education · Interdisciplinary major in Information Science & Culture</div><div class="res">GPA <b>4.12 / 4.3</b></div></div><span></span></div>`;
+$('#edlist').innerHTML=`<div class="it plain"><span class="d num">2019.03 — 2024.08</span><div><div class="tt">Seoul National University</div><div class="rl">B.A. in Education · Interdisciplinary major in Information Science & Culture<span style="display:block;color:var(--muted);font-size:13px">Combines HCI, design & computer science</span></div><div class="res">GPA <b>4.12 / 4.3</b></div></div><span></span></div>`;
 /* activities */
 $('#aclist').innerHTML=[...ACTS.map(a=>({k:'act',o:a,d:TD.act[a.id],date:a.date,rl:a.blocks[0]?a.blocks[0][1]:a.sub,tag:a.type})),...EDU.map(e=>({k:'edu',o:e,d:TD.edu[e.id]||'2023.03',date:e.date.split('·')[0].trim(),rl:e.sub,tag:'Course'}))].filter(x=>!(x.k==='edu'&&x.o.id==='likelion-edu')).sort((a,b)=>b.d.localeCompare(a.d)).map(x=>[x.d,it(x.k,x.o.id,x.date,`<div class="tt">${x.o.title}${x.k==='edu'?'<span class="tg2">Course</span>':''}</div><div class="rl">${x.rl}</div>${x.k==='act'?subp(x.o.id,'act'):''}`)]).reduce((o,[d,h],i)=>(o[i<3?0:1].push(h),o),[[],[]]).reduce((r,v,i,arr)=>i?FOLD(arr[0],arr[1]):r,'');
 
