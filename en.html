@@ -1016,7 +1016,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.vtab .dev-t but
   tip.addEventListener('click',e=>{e.stopPropagation();hide();window.toggleIdx?window.toggleIdx(true):B.click()});
   setTimeout(()=>{if(acted||scrollY>40||document.body.classList.contains('idx-open')||document.body.classList.contains('split'))return;const r=B.getBoundingClientRect();if(!r.width)return;
    tip.style.top=(r.bottom+10)+'px';tip.style.right=Math.max(8,innerWidth-r.right-4)+'px';tip.style.setProperty('--ar',Math.max(8,r.width/2-1)+'px');tip.classList.add('on');try{localStorage.setItem('mtip','1')}catch(e){}
-   T=setTimeout(hide,5000)},3500)}}
+   T=setTimeout(hide,5000)},1500)}}
 /* hero glow */
 {const C=document.getElementById('hexfx');if(C&&matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
  const H=C.parentElement,B=C.firstElementChild,BX=()=>H.querySelectorAll('.bio,.roles span');let mx=0,my=0,x=-1,y=0,hov=0,vis=1,raf=0;
