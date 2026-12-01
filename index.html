@@ -873,7 +873,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button.more');if
 /* certs */
 {const cs=[...CERTS].sort((a,b)=>TD.cert[b.id].localeCompare(TD.cert[a.id])),ci=c=>it('cert',c.id,c.date,`<div class="tt">${c.title}${c.lvl?' — '+c.lvl.join(' · '):''}</div><div class="rl">${c.by}</div>`);$('#clist').innerHTML=FOLD(cs.slice(0,3).map(ci),cs.slice(3).map(ci))}
 /* education */
-$('#edlist').innerHTML=`<div class="it plain"><span class="d num">2019.03 — 2024.08</span><div><div class="tt">서울대학교</div><div class="rl">사범대학 교육학 · 연합전공 정보문화학<span style="display:block;color:var(--muted);font-size:13px">HCI·디자인·컴퓨터공학 융합 전공</span></div><div class="res">전체 평점 <b>4.12 / 4.3</b></div></div><span></span></div>`;
+$('#edlist').innerHTML=`<div class="it plain"><span class="d num">2019.03 — 2024.08</span><div><div class="tt">서울대학교</div><div class="rl">사범대학 교육학 · 연합전공 정보문화학(HCI)</div><div class="res">전체 평점 <b>4.12 / 4.3</b></div></div><span></span></div>`;
 /* activities */
 $('#aclist').innerHTML=[...ACTS.map(a=>({k:'act',o:a,d:TD.act[a.id],date:a.date,rl:a.blocks[0]?a.blocks[0][1]:a.sub,tag:a.type})),...EDU.map(e=>({k:'edu',o:e,d:TD.edu[e.id]||'2023.03',date:e.date.split('·')[0].trim(),rl:e.sub,tag:'교육 수료'}))].filter(x=>!(x.k==='edu'&&x.o.id==='likelion-edu')).sort((a,b)=>b.d.localeCompare(a.d)).map(x=>[x.d,it(x.k,x.o.id,x.date,`<div class="tt">${x.o.title}${x.k==='edu'?'<span class="tg2">교육</span>':''}</div><div class="rl">${x.rl}</div>${x.k==='act'?subp(x.o.id,'act'):''}`)]).reduce((o,[d,h],i)=>(o[i<3?0:1].push(h),o),[[],[]]).reduce((r,v,i,arr)=>i?FOLD(arr[0],arr[1]):r,'');
 
@@ -895,7 +895,7 @@ $('#aclist').innerHTML=[...ACTS.map(a=>({k:'act',o:a,d:TD.act[a.id],date:a.date,
     L('award','flink','모바일 앱 아이디어 공모전','2023','<span class="mk2" style="margin-left:6px;font-size:12px;color:var(--ink)">대상</span>'),
     '<li class="sub"><a href="#contests">+ 이전 수상 2건 포함 전체 보기</a></li>']],
   ['04','Certifications','#certs',CERTS.length+'개',[...CERTS].sort((a,b)=>TD.cert[b.id].localeCompare(TD.cert[a.id])).slice(0,3).map(c=>L('cert',c.id,c.title.replace(' Business Practitioner',' BP'),TD.cert[c.id].slice(0,4))).concat([`<li class="sub"><a href="#certs">+ 이전 자격 ${CERTS.length-3}개 포함 전체 보기</a></li>`])],
-  ['05','Education','#education','학사',['<li><b>서울대학교 교육학 · 정보문화학(HCI)</b><span>2024</span></li>']],
+  ['05','Education','#education','학사',['<li data-go="#edlist .it" role="button" tabindex="0"><b>서울대학교 교육학 · 정보문화학(HCI)</b><span>2024</span></li>']],
   ['06','Activities','#activities',(ACTS.length+2)+'건',(AL=>AL.slice(0,3).map(x=>L(x.k,x.o.id,x.o.title,x.d.slice(0,4))).concat([`<li class="sub"><a href="#activities">+ 이전 기록 ${AL.length-3}건 포함 전체 보기</a></li>`]))([...ACTS.map(a=>({k:'act',o:a,d:TD.act[a.id]})),...EDU.filter(e=>e.id!=='likelion-edu').map(e=>({k:'edu',o:e,d:TD.edu[e.id]||'2023.03'}))].sort((a,b)=>b.d.localeCompare(a.d)))]
  ];
  ($('#idx')||{}).innerHTML=blocks.map(([n,t,h,c,items])=>`<div class="ib"><h3><a href="${h}"><i>${n}</i>${t}</a><span>${c}</span></h3><ul>${items.join('')}</ul></div>`).join('')}
@@ -989,15 +989,15 @@ document.querySelectorAll('#glance [data-go]').forEach(el=>{const go=()=>{const 
 /* index overlay (PC) */
 {const T=document.getElementById('top'),X=document.getElementById('index');const tog=o=>{if(o===undefined)o=!document.body.classList.contains('idx-open');if(window.setMenu){window.setMenu(o);return}document.documentElement.style.setProperty('--th',T.offsetHeight+'px');document.body.classList.toggle('idx-open',o);document.querySelectorAll('a[href="#index"]').forEach(a=>a.classList.toggle('on',o))};
  window.toggleIdx=tog;
- document.addEventListener('click',e=>{const li=e.target.closest('#index [data-open]');if(!li||!document.body.classList.contains('idx-open'))return;
+ document.addEventListener('click',e=>{const li=e.target.closest('#index [data-open],#index [data-go]');if(!li||!document.body.classList.contains('idx-open'))return;
   e.preventDefault();e.stopPropagation();const v=li.dataset.open;
-  let t=[...document.querySelectorAll(`main .it[data-open="${v}"]`)].find(x=>!x.closest('#index'));
+  let t=li.dataset.go?document.querySelector(li.dataset.go):[...document.querySelectorAll(`main .it[data-open="${v}"]`)].find(x=>!x.closest('#index'));
   window.setMenu?window.setMenu(false):tog(false);
-  if(!t){const[k,i]=v.split(':');openItem(k,i);return}
+  if(!t){if(v){const[k,i]=v.split(':');openItem(k,i)}return}
   const old=t.closest('.old');if(old&&old.hidden){const b=old.nextElementSibling;b&&b.classList.contains('more')?b.click():old.hidden=false}
   window.__keepTop=Date.now()+1600;document.getElementById('top').classList.remove('hide');requestAnimationFrame(()=>{scrollTo({top:t.getBoundingClientRect().top+scrollY-Math.max(110,innerHeight*.28),behavior:'smooth'});t.classList.remove('flash');void t.offsetWidth;setTimeout(()=>t.classList.add('flash'),350)})},true);const FA=document.getElementById('fidxAll');FA&&FA.addEventListener('click',e=>{e.stopPropagation();tog(true)});
  document.querySelectorAll('#gnb a[href="#index"],#fidx a[href="#index"]').forEach(a=>a.addEventListener('click',e=>{if(matchMedia('(max-width:640px)').matches)return;e.preventDefault();e.stopPropagation();tog()},true));
- document.addEventListener('click',e=>{if(!document.body.classList.contains('idx-open')||matchMedia('(max-width:640px)').matches)return;if(e.target.closest('#index [data-open],#index a')){tog(false);return}if(!e.target.closest('#index,#top'))tog(false)},true);
+ document.addEventListener('click',e=>{if(!document.body.classList.contains('idx-open')||matchMedia('(max-width:640px)').matches)return;if(e.target.closest('#index [data-open],#index [data-go],#index a')){tog(false);return}if(!e.target.closest('#index,#top'))tog(false)},true);
  addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('idx-open'))tog(false)});}
 /* floating index */
 {const F=document.getElementById('fidx');if(F){const L=[...F.querySelectorAll('a')],S=L.map(a=>document.querySelector(a.getAttribute('href')));
