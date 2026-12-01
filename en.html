@@ -510,6 +510,7 @@ body.split .tg li{flex:none}
 @media(max-width:640px){.prj-i{padding:12px 12px 12px 12px;gap:10px;align-items:flex-start}.prj-i .pth{width:36px;height:36px;border-radius:9px;margin-top:2px}.prj-i .pth svg{width:17px;height:17px}.prj-i b{display:block;font-size:14.5px}.prj-i small{display:block;margin:2px 0 0!important}.prj-i span{font-size:13px}.prj-i>i{align-self:center}}
 .mtip{position:fixed;z-index:120;padding:8px 12px;border-radius:10px;background:var(--ink);color:#fff;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .25s;pointer-events:none;box-shadow:0 8px 24px -8px #0005}.mtip.on{opacity:1;transform:none;pointer-events:auto}.mtip:before{content:"";position:absolute;top:-5px;right:var(--ar,16px);width:10px;height:10px;background:var(--ink);transform:rotate(45deg);border-radius:2px}
 
+.ffab{display:none}@media(max-width:640px){.ffab{display:flex;align-items:center;gap:6px;position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:90;height:42px;padding:0 16px 0 14px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:600 13.5px/1 inherit;font-family:inherit;box-shadow:0 10px 28px -10px #0007;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}.ffab svg{width:16px;height:16px;stroke:#fff;stroke-width:1.8;fill:none;stroke-linecap:round}.ffab.on{opacity:1;transform:none;pointer-events:auto}body.idx-open .ffab,body:has(.modal.open) .ffab{opacity:0;pointer-events:none}}
 </style>
 </head>
 <body>
@@ -1008,9 +1009,13 @@ document.querySelectorAll('#glance [data-go]').forEach(el=>{const go=()=>{const 
 
 
 document.addEventListener('click',e=>{const b=e.target.closest('.vtab .dev-t button');if(!b)return;const w=b.closest('.vtab'),v=w.querySelector('video');w.querySelectorAll('.dev-t button').forEach(x=>x.classList.toggle('on',x===b));v.pause();v.poster='ax/videos/'+b.dataset.v+'.jpg';v.src='ax/videos/'+b.dataset.v+'.mp4';w.querySelector('figcaption').textContent=b.dataset.c});
+/* mobile floating overview */
+{const M=matchMedia('(max-width:640px)');const b=document.createElement('button');b.type='button';b.className='ffab';b.setAttribute('aria-label','Quick overview');b.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Quick overview';document.body.appendChild(b);
+ b.addEventListener('click',e=>{e.stopPropagation();window.toggleIdx?window.toggleIdx(true):document.getElementById('mbtn').click()});
+ const up=()=>b.classList.toggle('on',M.matches&&scrollY>innerHeight*.6);addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()}
 /* menu tip */
 {const B=document.getElementById('mbtn');let seen=0;try{seen=localStorage.getItem('mtip')}catch(e){}
- if(B&&!seen){let acted=0,T;const tip=document.createElement('div');tip.className='mtip';tip.textContent='Quick overview';document.body.appendChild(tip);
+ if(B&&!seen&&!matchMedia('(max-width:640px)').matches){let acted=0,T;const tip=document.createElement('div');tip.className='mtip';tip.textContent='Quick overview';document.body.appendChild(tip);
   const hide=()=>{tip.classList.remove('on');clearTimeout(T)};
   const act=e=>{if(e&&e.target&&e.target.closest&&e.target.closest('.mtip'))return;acted=1;hide()};['scroll','pointerdown','keydown','wheel','touchstart'].forEach(ev=>addEventListener(ev,act,{passive:true}));
   tip.addEventListener('click',e=>{e.stopPropagation();hide();window.toggleIdx?window.toggleIdx(true):B.click()});
