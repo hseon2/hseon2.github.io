@@ -367,6 +367,29 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 .gw .hi{box-shadow:none}
 
 .about .h2{font-size:clamp(26px,2.3vw,32px);line-height:1.4}
+/* service-planner restructure */
+.pidr{list-style:none;margin-top:24px;border-top:1px solid var(--g3)}
+.pidr li{display:grid;grid-template-columns:74px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--g3)}
+.pidr em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--t3);padding-top:2px}
+.pidr li.r em{color:var(--p)}
+.pidr p{font-size:15px;line-height:1.55;color:var(--t2)}
+.pidr li.r p{color:var(--t1);font-weight:500}
+.pidr b{color:var(--t1);font-weight:700}
+.vf{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:34px;max-width:900px}
+.vf li{border-radius:16px;padding:18px;box-shadow:inset 0 0 0 1px #ffffff22}
+.vf i{font-style:normal;font-size:13px;font-weight:800;color:var(--p)}
+.vf b{display:block;font-size:18px;color:#fff;margin-top:8px}
+.vf span{display:block;font-size:13.5px;color:#b0b8c1;margin-top:6px;line-height:1.5}
+.mp{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:30px}
+.mp a{position:relative;display:block;background:#fff;border-radius:20px;padding:22px 24px;transition:transform .2s,box-shadow .2s}
+.mp a:hover{transform:translateY(-2px);box-shadow:0 12px 30px -18px #191f2850}
+.mp .yr{font-size:13px;font-weight:700;color:var(--t3)}
+.mp b{display:block;font-size:18px;margin-top:8px}
+.mp p{font-size:14.5px;color:var(--t2);line-height:1.55;margin-top:6px;padding-right:20px}
+.mp i{position:absolute;right:20px;top:20px;font-style:normal;color:var(--t3)}
+.gw.g2{grid-template-columns:repeat(2,1fr);max-width:720px}
+.wk .shot .sc{height:min(46vh,400px)}
+
 /* ================= MOBILE ================= */
 @media (max-width:760px){
  .s{padding:calc(76px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom))}
@@ -521,6 +544,26 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  .wk .h2 small{font-size:14px;margin-top:4px}
  .fl div{padding:9px 12px}
  .hint{bottom:calc(20px + env(safe-area-inset-bottom));left:24px}
+
+ .pidr{margin-top:16px}
+ .pidr li{grid-template-columns:62px 1fr;gap:8px;padding:9px 0}
+ .pidr em{font-size:11.5px}
+ .pidr p{font-size:13.5px;line-height:1.5}
+ .vf{grid-template-columns:1fr 1fr;gap:6px;margin-top:22px}
+ .vf li{padding:12px 14px;border-radius:12px}
+ .vf b{font-size:15px;margin-top:4px}.vf span{font-size:12px;margin-top:3px}
+ .mp{grid-template-columns:1fr;gap:8px;margin-top:20px}
+ .mp a{padding:14px 16px;border-radius:14px}
+ .mp b{font-size:15.5px;margin-top:3px}.mp p{font-size:12.5px;margin-top:3px}
+ .mp .yr{font-size:11.5px}
+ .gw.g2{grid-template-columns:1fr}
+ .wk #x{}
+ .wk .vis{display:block!important}
+ .wk .vis .card{padding:8px}
+ .wk .shot .sc{height:18vh}
+ .wk .shot>img{max-height:18vh;object-fit:cover;object-position:top}
+ .wk .met{display:none}
+ .wk .vis:has(.met){display:none!important}
  .about .h2{font-size:22px!important;line-height:1.42}
 
  .ph{gap:14px;margin-bottom:22px}
@@ -594,7 +637,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
   <div class="bigt" data-r>HEESEON<br>LEE<i>.</i></div>
   <p class="tg1" data-r="2">익숙한 문제도 다시 들여다보고,<br><b>직접 변화를 만드는</b> 기획자</p>
  </div>
- <div class="mf"><span>Data Analyst · Cheil Worldwide</span><span class="sc2">Scroll ↓</span></div>
+ <div class="mf"><span>Service Planning · Data | Cheil Worldwide</span><span class="sc2">Scroll ↓</span></div>
 </section>
 <section class="s gr about" id="about" data-nav="about">
  <div class="in">
@@ -621,68 +664,96 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
   <ol class="tm" data-r="2">
    <li><span class="yr">2021</span><div><b>교육 · HCI</b><p>교육학 · HCI 연합전공 · 교육 멘토링</p></div></li>
    <li><span class="yr">2022</span><div><b>에듀테크 기획</b><p>에듀테크 콘텐츠 기획 인턴</p><em class="aw">IT 서비스 기획 교육 우수 활동자</em></div></li>
-   <li><span class="yr">2023</span><div><b>웹 서비스 기획</b><p>웹 서비스 기획 · 웹 개발 학습</p><em class="aw">앱 아이디어 공모전 대상</em></div></li>
+   <li><span class="yr">2023</span><div><b>웹 서비스 기획</b><p>웹 서비스 기획 · 웹 개발 학습</p><em class="aw">F:Link 기획 · 공모전 대상</em></div></li>
    <li class="hl"><span class="yr">2024</span><div><b>채용 플랫폼 기획</b><p>링커리어 신입/인턴 홈 출시</p><em class="aw">현재까지 운영 중</em><a class="ln" href="./#project-linkareer-recruit-home" target="_blank" rel="noopener">프로젝트 보기 ↗</a></div></li>
   </ol>
  </div>
 </section>
-<section class="s chp" id="works" data-nav="works">
+<section class="s wk" id="recruit-home" data-nav="works">
+ <div class="in">
+  <div class="vis" data-r="2"><div class="card"><div class="shot"><div class="sc"><img src="img/linkareer/live-pc.jpg" alt="링커리어 신입/인턴 홈 출시 화면"></div></div></div><p class="cap">실제 출시 화면</p></div>
+  <div>
+   <p class="ey" data-r>Work 01 · 서비스 기획 · 링커리어</p>
+   <h2 class="h2" data-r>신입/인턴 홈<small>취준생이 공고를 놓치지 않는 채용홈</small></h2>
+   <p class="rl" data-r>2024.04 — 06 · 기획 전담 · 리서치 · 화면설계서</p>
+   <ul class="pidr" data-r="3">
+    <li><em>Problem</em><p>‘채용’ 검색에 공고가 노출되지 않고, 25세 이상 유입이 적음</p></li>
+    <li><em>Insight</em><p>경쟁사 유저는 ‘채용’, 링커리어 유저는 ‘자소서’를 검색 · 인터뷰 6명의 핵심 니즈는 “놓치지 않는 것”</p></li>
+    <li><em>Decision</em><p>경쟁사와 같은 ‘공고의 양’ 대신, 경쟁사의 약점인 <b>합격 콘텐츠를 전면에</b> 둔 구조로 재기획</p></li>
+    <li class="r"><em>Result</em><p>PC·MO·CMS 화면설계서 전담 · <b>출시 후 현재까지 운영 중</b></p></li>
+   </ul>
+   <div class="acts" data-r="4"><a class="btn" href="./#project-linkareer-recruit-home" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
+  </div>
+ </div>
+</section>
+<section class="s wk" id="ringle" data-nav="works">
+ <div class="in">
+  <div class="vis" data-r="2"><div class="card"><div class="shot"><img src="img/ringle/concept.jpg" alt="링글 서비스 콘셉트 장표"></div></div><p class="cap">서비스 콘셉트 장표</p></div>
+  <div>
+   <p class="ey" data-r>Work 02 · 사용자 리서치 · 공모전</p>
+   <h2 class="h2" data-r>링글 AI 튜터 개선안<small>‘실력 정체 구간’을 넘게 하는 표현 학습 구조</small></h2>
+   <p class="rl" data-r>2025.12 — 2026.03 · 2인 팀 · 리서치 · 문제 정의 · 서비스 기획</p>
+   <ul class="pidr" data-r="3">
+    <li><em>Problem</em><p>AI 스피킹 시장에서 링글 AI의 핵심 타깃을 다시 정의해야 하는 과제</p></li>
+    <li><em>Insight</em><p>서베이 105명을 학습 목적별로 나눠 보니 <b>실전 목적 학습자</b>일수록 성과 체감에 불만 · 인터뷰 11명</p></li>
+    <li><em>Decision</em><p>더 많이 말하게 하는 대신 <b>표현 확장과 복습</b>으로 실력을 올리는 구조, 유료 전환 중심 KPI 설계</p></li>
+    <li class="r"><em>Result</em><p>181팀 중 <b>본선 14팀</b> · 시장 공략 범위를 먼저 맞춰야 한다는 회고</p></li>
+   </ul>
+   <div class="acts" data-r="4"><a class="btn" href="./#project-ringle" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
+  </div>
+ </div>
+</section>
+<section class="s chp" id="cheil" data-nav="works">
  <div class="in">
   <p class="cn" data-r>Now · 2024.07 —</p>
   <p class="ct2" data-r>제일기획 · 디지털플랫폼1팀 · Data Analyst</p>
   <h2 class="h2" data-r="2">제일기획에서<br>하고 있는 일</h2>
-  <p class="d" data-r="3">글로벌 91개 Samsung.com 사이트의 A/B 테스트·개인화를 설계부터 분석, 해외 법인 거버넌스까지 운영하고 있습니다. 운영하며 반복되는 비효율은 직접 AX(AI 전환) 프로덕트로 만들어 개선했습니다.</p>
-  <div class="scope" data-r="4"><span>가설 · KPI 설계</span><span>Adobe Target 세팅 · QA</span><span>성과 분석 · 리포트</span><span>해외 법인 거버넌스</span></div>
-  <ul class="nx" data-r="4"><li><a href="#optix"><i>01</i>A/B 테스트 E2E 운영 플랫폼<span>→</span></a></li><li><a href="#governance"><i>02</i>A/B 테스트 거버넌스 플랫폼<span>→</span></a></li><li><a href="#qa-toolkit"><i>03</i>S.COM QA Toolkit<span>→</span></a></li></ul>
+  <p class="d" data-r="3">글로벌 91개 Samsung.com 사이트에서 가설을 세우고 A/B 테스트로 검증합니다. 감이 아닌 결과로 다음 기획을 정하는 법을 매일 익히고 있습니다.</p>
+  <ol class="vf" data-r="4">
+   <li><i>1</i><b>가설</b><span>UX Pain Point와 사용자 그룹 파악</span></li>
+   <li><i>2</i><b>설계</b><span>시나리오 · KPI · Guardrail</span></li>
+   <li><i>3</i><b>검증</b><span>Adobe Target 운영 · Analytics 분석</span></li>
+   <li><i>4</i><b>반영</b><span>결과를 다음 테스트와 기획으로</span></li>
+  </ol>
  </div>
 </section>
 <section class="s wk" id="optix" data-nav="works">
  <div class="in">
   <div class="vis" data-r="2"><div class="met"><span class="lb">테스트 1건 처리</span><div class="nm"><s>2명 × 2일</s><b>1명 × 1일 미만</b></div><span class="sb">기간 산정 · 분석 · 리포트까지</span></div></div>
   <div>
-   <p class="ey" data-r>Work 01 · 프로세스 설계</p>
-   <h2 class="h2" data-r>A/B 테스트 E2E 운영 플랫폼<small>요청부터 리포트까지 하나로 잇는 운영 도구</small></h2>
-   <p class="rl" data-r>2025 — 2026 · 문제 정의 · 기능 기획 · 분석 로직 · MVP 개발</p>
-   <div class="mi" data-r="2"><b>1명 × 1일 미만</b><span>테스트 1건 처리 · 기간 산정 · 분석 · 리포트까지</span></div>
-   <div class="ba" data-r="3"><div class="b"><em>Before</em><p>테스트마다 데이터를 내려받아 Excel·PPT·메일을 오가며 <b>2명이 2일</b>씩 처리</p></div><div class="a"><em>After</em><p>요청부터 리포트까지 <b>하나의 플랫폼</b>에서 처리</p></div></div>
+   <p class="ey" data-r>Work 03 · 내부 서비스 기획 · 제일기획</p>
+   <h2 class="h2" data-r>A/B 테스트 E2E 운영 플랫폼<small>운영 담당자의 업무 흐름을 하나의 서비스로</small></h2>
+   <p class="rl" data-r>2025 — 2026 · 단독 기획·개발 · 프로세스 분석 · 분석 로직</p>
+   <div class="mi" data-r="2"><b>1명 × 1일 미만</b><span>테스트 1건 처리 · 기존 2명 × 2일</span></div>
+   <ul class="pidr" data-r="3">
+    <li><em>Problem</em><p>기간 산정·리포트마다 데이터를 재가공하고, 정보는 메일·Excel·PPT에 흩어짐</p></li>
+    <li><em>Insight</em><p>8단계로 쪼개 보니 시간이 분석이 아니라 <b>데이터 가공과 문서 작업</b>에 쓰이고 있었음</p></li>
+    <li><em>Decision</em><p>계산·문서·분석은 자동화하고, 개발 가능성·QA·세그먼트 설계는 <b>사람이 판단</b>하도록 경계 설정</p></li>
+    <li class="r"><em>Result</em><p>테스트 1건 <b>2명×2일 → 1명×1일 미만</b> · 요청부터 리포트까지 하나의 플랫폼</p></li>
+   </ul>
    <div class="acts" data-r="4"><a class="btn" href="./#project-ab-ops" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
   </div>
  </div>
 </section>
-<section class="s wk" id="governance" data-nav="works">
+<section class="s gr more" id="more" data-nav="works">
  <div class="in">
-  <div class="vis" data-r="2"><div class="met"><span class="lb">자동 매핑</span><div class="nm"><b>약 2.6만 개</b></div><span class="sb">JIRA 티켓 ↔ Adobe Target 액티비티</span></div></div>
-  <div>
-   <p class="ey" data-r>Work 02 · 데이터 연결</p>
-   <h2 class="h2" data-r>A/B 테스트 거버넌스 플랫폼<small>해외 법인 테스트 현황을 한 곳에서 관리</small></h2>
-   <p class="rl" data-r>2026 · 기획 · 설계 · 개발 · 배포 운영</p>
-   <div class="mi" data-r="2"><b>약 2.6만 개</b><span>자동 매핑 · JIRA 티켓 ↔ Adobe Target 액티비티</span></div>
-   <div class="ba" data-r="3"><div class="b"><em>Before</em><p>티켓과 액티비티를 하나씩 대조하고, 관점을 바꿀 때마다 대시보드를 다시 제작</p></div><div class="a"><em>After</em><p>티켓과 액티비티를 <b>자동 매핑</b>하고 매일 동기화, 주간 보고 초안까지 자동 작성</p></div></div>
-   <div class="acts" data-r="4"><a class="btn" href="./#project-ab-governance" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
-  </div>
- </div>
-</section>
-<section class="s wk" id="qa-toolkit" data-nav="works">
- <div class="in">
-  <div class="vis" data-r="2"><div class="met"><span class="lb">Cheil AX Champion 2026</span><div class="nm"><b>본선 10팀</b></div><span class="sb">사내 AX 공모전 93팀 중</span></div></div>
-  <div>
-   <p class="ey" data-r>Work 03 · 비개발자를 위한 UX</p>
-   <h2 class="h2" data-r>S.COM QA Toolkit<small>A/B 테스트 QA를 클릭만으로 끝내는 확장 프로그램</small></h2>
-   <p class="rl" data-r>2026 · Pain Point 정의 · UX 설계 · 프로토타이핑 · 구현</p>
-   <div class="mi" data-r="2"><b>본선 10팀</b><span>Cheil AX Champion 2026 · 사내 AX 공모전 93팀 중</span></div>
-   <div class="ba" data-r="3"><div class="b"><em>Before</em><p>요소·태깅을 확인할 때마다 개발자 도구를 열어야 해, 개발 지식 없이는 QA가 어려움</p></div><div class="a"><em>After</em><p>누구나 <b>클릭만으로</b> 디자인 검수·태깅 확인·액티비티 탐지</p></div></div>
-   <div class="acts" data-r="4"><a class="btn" href="./#award-ax" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
+  <p class="ey" data-r>More projects</p>
+  <h2 class="h2" data-r>그 밖의 프로젝트</h2>
+  <div class="mp" data-r="2">
+   <a href="./#project-linkareer-mentor" target="_blank" rel="noopener"><span class="yr">2024 · 링커리어</span><b>멘토 게시판 개선</b><p>CMS 데이터·정책 분석으로 신규 멘토가 활동하지 않는 원인을 찾아 온보딩 UX 개선</p><i>↗</i></a>
+   <a href="./#award-flink" target="_blank" rel="noopener"><span class="yr">2023 · 공모전 대상</span><b>F:Link</b><p>설문·인터뷰로 피드백 니즈를 확인하고 기획한 기업문화 앱, 일반부문 대상</p><i>↗</i></a>
+   <a href="./#project-ab-governance" target="_blank" rel="noopener"><span class="yr">2026 · 제일기획</span><b>A/B 테스트 거버넌스 플랫폼</b><p>해외 법인 티켓과 액티비티 약 2.6만 개를 자동 매핑해 리뷰·보고를 한 곳에서</p><i>↗</i></a>
+   <a href="./#award-ax" target="_blank" rel="noopener"><span class="yr">2026 · AX Champion</span><b>S.COM QA Toolkit</b><p>비개발자도 클릭만으로 QA하는 확장 프로그램, 사내 공모전 93팀 중 본선 10팀</p><i>↗</i></a>
   </div>
  </div>
 </section>
 <section class="s gr grow" data-nav="about">
  <div class="in">
   <p class="ey" data-r>Beyond work</p>
-  <h2 class="h2" data-r>업무 밖에서도<br>계속 배우고 도전합니다</h2>
-  <p class="d dsc" data-r>입사 후에도 분석 역량을 자격으로 증명하고, 서비스 기획 공모전에 나가 현업 밖의 문제를 풀어 봤습니다.</p>
-  <div class="gw" data-r="2">
+  <h2 class="h2" data-r>업무 밖에서도<br>계속 배웁니다</h2>
+  <p class="d dsc" data-r>입사 후에도 데이터 분석 역량을 자격으로 증명했습니다.</p>
+  <div class="gw g2" data-r="2">
    <div><span class="yr">2025.10</span><b>Adobe Analytics <br>Business Practitioner Expert</b><p>Adobe 공식 자격</p></div>
-   <div class="hi"><span class="yr">2026.03</span><b>제5회 Ringle <br>서비스 기획 공모전</b><p>181팀 중 <em>본선 14팀</em> · 서베이 105명·인터뷰 11명</p></div>
    <div><span class="yr">2026.08</span><b>ADsP <br>데이터분석 준전문가</b><p>한국데이터산업진흥원</p></div>
   </div>
  </div>
