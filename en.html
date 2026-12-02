@@ -60,7 +60,7 @@ mark,.mk{background:linear-gradient(transparent 56%,var(--y) 56%);color:inherit;
 .hero h1 span{color:var(--muted);font-weight:500;font-size:.62em;letter-spacing:-.02em;margin-left:10px}
 .hero .lead{margin:14px 0 0;font-size:clamp(20px,2.6vw,24px);font-weight:600;letter-spacing:-.035em;line-height:1.45}
 .hero .bio{margin:20px 0 0;padding:16px 20px;background:var(--soft);border-radius:12px;font-size:15.5px;line-height:1.8;color:var(--ink2)}
-.hero .bio b{color:var(--ink);font-weight:600}.bio b:last-of-type{white-space:nowrap}
+.hero .bio b{color:var(--ink);font-weight:600;white-space:nowrap}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .links a,.links span{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:30px;border:1px solid var(--line);font-size:14px;color:var(--ink2);transition:border-color .2s,color .2s}
 .links a:hover{border-color:var(--ink);color:var(--ink)}
@@ -167,7 +167,7 @@ footer a:hover{color:var(--ink)}
   :root{--sw:clamp(520px,50vw,860px)}
   body.split{padding-right:var(--sw)}
   body.split .col{width:min(600px,calc(100% - 96px));margin:0 auto}
-  body.split .glance>div{padding-left:14px;padding-right:8px}body.split .glance b{font-size:14.5px!important;line-height:23.125px;letter-spacing:-.03em}body.split .glance span{font-size:12px;line-height:17.5px}
+  body.split .glance{gap:6px!important}body.split .glance>div{padding-left:12px!important;padding-right:6px!important}body.split .glance b{font-size:14.5px!important;line-height:23.125px;letter-spacing:-.03em}body.split .glance span{font-size:12px;line-height:17.5px}
   body.split:not(.full) .sheet-hero,body.split:not(.full) .sheet-body{max-width:680px;margin-left:auto;margin-right:auto}
   .modal{left:auto;width:var(--sw);background:none;pointer-events:none}
   .modal.open{pointer-events:auto}
@@ -511,6 +511,8 @@ body.split .tg li{flex:none}
 
 .ffab{display:none}@media(max-width:640px){.ffab{display:flex;align-items:center;gap:6px;position:fixed;right:16px;bottom:calc(30px + env(safe-area-inset-bottom));z-index:90;height:40px;padding:0 14px 0 12px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:700 13.5px/1 inherit;font-weight:700;font-size:13.5px;font-family:inherit;box-shadow:0 10px 28px -10px #0007;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}.ffab svg{width:16px;height:16px;stroke:#fff;stroke-width:2.2;fill:none;stroke-linecap:round}.ffab.on{opacity:1;transform:none;pointer-events:auto}body.idx-open .ffab,body:has(.modal.open) .ffab{opacity:0;pointer-events:none}}
 @media(min-width:641px){.kv>:nth-child(4):last-child{grid-column:1/-1}}
+.glance{gap:10px!important;background:none!important;border:0!important;border-radius:0!important;overflow:visible!important}.glance>div{background:var(--soft)!important;border-radius:12px;position:relative;overflow:hidden;padding-top:18px!important}.glance>div:before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--p)}.glance-h{font-size:15px!important;font-weight:700!important;color:var(--ink)!important;margin:10px 0 12px!important}
+#mBack{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:6px 8px 6px 2px;margin-left:-4px;font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mBack[hidden],#mCat[hidden]{display:none}#mBack svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#mBack span{overflow:hidden;text-overflow:ellipsis}#mBack:hover{color:var(--p)}
 </style>
 </head>
 <body>
@@ -524,7 +526,7 @@ body.split .tg li{flex:none}
     <h1>Heeseon Lee<span>이희선</span></h1>
     <div class="roles"><span>A/B Testing & Analytics</span><span>AX Products</span><span>Global Collaboration</span></div>
     <p class="lead">I look twice at<br class="mbr"> familiar problems<br>and <mark>make the change myself</mark>.</p>
-    <p class="bio">I run <b>A/B tests and personalization</b> for Samsung.com worldwide,<br class="dbr"> and improve inefficiencies in repetitive work with <b>AX products</b>.</p>
+    <p class="bio">At Cheil Worldwide, I run <b>A/B tests and personalization</b> for Samsung.com worldwide,<br class="dbr"> and improve inefficiencies in repetitive work with <b>AX products</b>.</p>
     <div class="links" id="links"></div>
   </section>
 
@@ -560,7 +562,7 @@ body.split .tg li{flex:none}
 
 <div class="modal" id="modal" aria-hidden="true">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-    <div class="sheet-top"><span id="mCat"></span><div class="btns"><button id="mCopy">Copy link</button><button id="mFull" class="xbtn" aria-label="Full view" title="Full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ex" d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/><path class="co" d="M20 10h-6V4M4 14h6v6M14 10l7-7M10 14l-7 7" style="display:none"/></svg></button><button id="mClose" class="xbtn" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
+    <div class="sheet-top"><button id="mBack" type="button" aria-label="Back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span></span></button><span id="mCat"></span><div class="btns"><button id="mCopy">Copy link</button><button id="mFull" class="xbtn" aria-label="Full view" title="Full view"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ex" d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/><path class="co" d="M20 10h-6V4M4 14h6v6M14 10l7-7M10 14l-7 7" style="display:none"/></svg></button><button id="mClose" class="xbtn" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
     <div class="sheet-hero"><div class="crumb" id="mCrumb"></div><h3 id="mTitle"></h3><div class="sub" id="mSub"></div></div>
     <div class="sheet-body" id="mBody"></div>
   </div>
@@ -919,6 +921,7 @@ const ORDER={project:['ab-ops','ab-governance','ax-infra','linkareer-recruit-hom
 function keepAnchor(el){if(!el||!SPLIT.matches)return;const y0=el.getBoundingClientRect().top,t0=performance.now();const fix=()=>{const d=el.getBoundingClientRect().top-y0;if(Math.abs(d)>.5)window.scrollBy({top:d,behavior:'instant'})};const f=()=>{fix();if(performance.now()-t0<400)requestAnimationFrame(f)};queueMicrotask(fix);requestAnimationFrame(f)}
 const MEDIA=new Set(['DEMO','ONE PAGE','SLIDES','SCREENS','CHARACTER','WIREFRAME','AS-IS · TO-BE','출시 화면','LIVE','주요 화면','KEY SCREENS','MyPath 기획','MyPath','학생 관리·업무지원 플랫폼 (NOWZ)','STUDENT MANAGEMENT PLATFORM (NOWZ)','홈 화면 개편','HOME REDESIGN','치타 기획','CHEETAH','홈페이지 디자인','WEBSITE']),FILEB=new Set(['자료','FILES','링크','LINK']);
 function ordered(bl){const r=b=>{const l=b[0],v=b[1];if(l==='RELATED')return 3;if(l==='RESULT'||l==='LEARNED')return 0;if(FILEB.has(l)||(typeof v==='string'&&v.indexOf('class="xlink')>-1))return 2;if(MEDIA.has(l))return 1;return 0};let o=bl.map((b,i)=>[r(b),i,b]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).map(x=>x[2]);const mv=(lab,after)=>{const i=o.findIndex(b=>b[0]===lab);if(i<0)return;const [b]=o.splice(i,1);let j=after();o.splice(j,0,b)};const lastText=()=>{let j=0;o.forEach((b,k)=>{if(r(b)===0)j=k+1});return j};mv('FLOW',()=>{const k=o.findIndex(b=>/^(SOLUTION|APPROACH)/.test(b[0]));return k<0?0:k+1});mv('프로젝트',lastText);mv('PROJECTS',lastText);mv('AX 프로젝트',lastText);mv('AX PROJECTS',lastText);mv('RESULT',lastText);mv('LEARNED',lastText);return o}
+let CUR=null,STACK=[];
 function openItem(k,id,fromHash){const o=find(k,id);if(!o)return;
   if(!modal.classList.contains('open'))lastFocus=document.activeElement;
   const d=k==='project'?{...o.m,title:o.title}:o;
@@ -936,14 +939,15 @@ function openItem(k,id,fromHash){const o=find(k,id);if(!o)return;
   const sp=SPLIT.matches;document.body.classList.toggle('split',sp);modal.querySelector('.sheet').setAttribute('aria-modal',sp?'false':'true');if(!sp)document.body.style.overflow='hidden';
   document.querySelectorAll('[data-open].cur').forEach(e=>e.classList.remove('cur'));document.querySelectorAll(`main [data-open="${k}:${id}"]`).forEach(e=>e.classList.add('cur'));modal.querySelector('.sheet').scrollTop=0;
   if(!fromHash)setURL(location.pathname+location.search+'#'+k+'-'+id);
+  CUR={k,id,t:d.title};const bk=$('#mBack'),pv=STACK[STACK.length-1];bk.hidden=!pv;$('#mCat').hidden=!!pv;if(pv)bk.querySelector('span').textContent=pv.t.replace(/ Cheil Worldwide$/,'');
   bind(modal);$('#mClose').focus({preventScroll:true})}
 (()=>{const v=window.visualViewport;if(!v)return;const f=()=>document.documentElement.style.setProperty('--vvh',v.height+'px');f();v.addEventListener('resize',f)})();
 let fullY=0;const MOB=()=>matchMedia('(max-width:640px)').matches;
 function setFull(on){const was=document.body.classList.contains('full');if(MOB()&&on&&!was){fullY=scrollY;document.body.style.overflow='';document.body.classList.add('full');scrollTo({top:0,behavior:'instant'})}else if(MOB()&&!on&&was){document.body.classList.remove('full');if(modal.classList.contains('open'))document.body.style.overflow='hidden';scrollTo({top:fullY,behavior:'instant'})}document.body.classList.toggle('full',on);const v=$('#mFull');v.querySelector('.ex').style.display=on?'none':'';v.querySelector('.co').style.display=on?'':'none';v.setAttribute('aria-pressed',on)}
 $('#mFull').onclick=()=>setFull(!document.body.classList.contains('full'));
-function closeModal(){keepAnchor(document.querySelector('main [data-open].cur'));setFull(false);modal.classList.remove('open');document.body.classList.remove('split');document.querySelectorAll('[data-open].cur').forEach(e=>e.classList.remove('cur'));modal.setAttribute('aria-hidden','true');document.body.style.overflow='';setURL(location.pathname+location.search);lastFocus&&lastFocus.focus()}
-function bind(root=document){root.querySelectorAll('[data-open]').forEach(el=>{if(el._b)return;el._b=1;const go=e=>{e&&e.stopPropagation&&e.stopPropagation();const[k,i]=el.dataset.open.split(':');openItem(k,i)};el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})})}
-$('#mClose').onclick=closeModal;modal.onclick=e=>{if(e.target===modal)closeModal()};
+function closeModal(){STACK=[];CUR=null;keepAnchor(document.querySelector('main [data-open].cur'));setFull(false);modal.classList.remove('open');document.body.classList.remove('split');document.querySelectorAll('[data-open].cur').forEach(e=>e.classList.remove('cur'));modal.setAttribute('aria-hidden','true');document.body.style.overflow='';setURL(location.pathname+location.search);lastFocus&&lastFocus.focus()}
+function bind(root=document){root.querySelectorAll('[data-open]').forEach(el=>{if(el._b)return;el._b=1;const go=e=>{e&&e.stopPropagation&&e.stopPropagation();const[k,i]=el.dataset.open.split(':');if(el.closest('#mBody')&&!el.closest('.sheet-nav')){if(CUR)STACK.push(CUR)}else STACK=[];openItem(k,i)};el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})})}
+$('#mBack').onclick=()=>{const p=STACK.pop();if(p)openItem(p.k,p.id)};$('#mClose').onclick=closeModal;modal.onclick=e=>{if(e.target===modal)closeModal()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeModal()});
 $('#mCopy').onclick=()=>{const u='https://hseon2.github.io/'+(/en\.html$/.test(location.pathname)?'en.html':'')+location.hash,done=t=>{$('#mCopy').textContent=t;setTimeout(()=>$('#mCopy').textContent='Copy link',1400)};try{navigator.clipboard.writeText(u).then(()=>done('Copied'),()=>done("Couldn't copy"))}catch(e){done("Couldn't copy")}};
 /* bottom sheet swipe-to-close (mobile) */
