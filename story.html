@@ -336,6 +336,8 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 .ct .acts{justify-content:flex-start}
 .chp .cn{font-size:14px;letter-spacing:0;text-transform:none}
 
+.hup{display:none}
+
 /* ================= MOBILE ================= */
 @media (max-width:760px){
  .s{padding:calc(76px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom))}
@@ -452,6 +454,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  .tg1{font-size:18px;margin-top:22px}
  .tg2{font-size:13px}
 
+ .mini{align-items:flex-start;padding-top:calc(64px + 16vh + env(safe-area-inset-top))}
  .mini .bigt{font-size:66px;margin-top:14px}
  .mini .tg1{font-size:16px;margin-top:24px}
  .mf{left:24px;right:24px;bottom:calc(20px + env(safe-area-inset-bottom));font-size:12px}
@@ -480,7 +483,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  .ln{font-size:12px;margin-top:4px}
  .tm .aw+.ln{display:block;margin-left:0;width:max-content}
  .rl{font-size:12.5px;margin-top:8px}
- .awd{font-size:11.5px;padding:5px 10px;margin-top:10px}
+ .awd{font-size:12.5px;padding:0;margin-top:10px}
  .scope{margin-top:18px;gap:5px}.scope span{font-size:12px;padding:5px 9px}
  .chp .nx{margin-top:16px}
  .chp .d{font-size:14px}
@@ -489,6 +492,21 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  .wk .h2 small{font-size:14px;margin-top:4px}
  .fl div{padding:9px 12px}
  .hint{bottom:calc(20px + env(safe-area-inset-bottom));left:24px}
+
+ .chp .nx{gap:0;margin-top:22px;border-top:1px solid #ffffff1f}
+ .chp .nx li{padding:0!important;background:none!important;box-shadow:none!important}
+ .chp .nx a{padding:15px 2px!important;border-radius:0;background:none!important;border-bottom:1px solid #ffffff1f;font-size:15.5px}
+ .chp .nx i{width:auto;height:auto;background:none;color:var(--p);font-size:13px;margin-right:4px}
+ .scope{gap:4px 0}
+ .scope span{box-shadow:none;padding:0;font-size:12.5px;color:#b0b8c1}
+ .scope span:not(:last-child):after{content:'·';margin:0 7px;color:#ffffff40}
+
+ .totop{display:none}
+ .hup{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:12px;background:var(--g2);margin-left:auto;margin-right:8px;opacity:0;pointer-events:none;transition:opacity .2s}
+ .hup svg{width:18px;height:18px;stroke:var(--t1);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+ body.sc .hup{opacity:1;pointer-events:auto}
+ body.dkp .hup{background:#ffffff14}body.dkp .hup svg{stroke:#fff}
+ .s:not(.mini){padding-bottom:calc(28px + env(safe-area-inset-bottom))!important}
 
  .ey{font-size:13px}
  .awd{font-size:12.5px}
@@ -507,7 +525,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  <nav><ul class="mn" id="mn">
   <li><a href="#intro">Home</a></li><li><a href="#about">About</a></li><li><a href="#works">Work</a></li><li><a href="#contact">Contact</a></li>
  </ul></nav>
- <button class="hb" id="hb" aria-label="메뉴"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ <button class="hup" id="hup" aria-label="맨 위로"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><button class="hb" id="hb" aria-label="메뉴"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
 <div class="dots" id="dots"></div>
 <button class="totop" id="totop" aria-label="맨 위로"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
@@ -571,7 +589,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
    <p class="rl" data-r>2025 — 2026 · 문제 정의 · 기능 기획 · 분석 로직 · MVP 개발</p>
    <p class="d" data-r="2">흩어진 8단계를 하나로 묶고, 계산·문서·분석은 자동화하되 판단은 사람이 하도록 설계했습니다.</p>
    <div class="ba" data-r="3"><div class="b"><em>Before</em><p>테스트마다 데이터를 내려받아 Excel·PPT·메일을 오가며 <b>2명이 2일</b>씩 처리</p></div><div class="a"><em>After</em><p>요청부터 리포트까지 하나의 플랫폼에서 <b>1명이 1일 미만</b>으로</p></div></div>
-   <div class="acts" data-r="4"><a class="btn" href="./#project-ab-ops">자세히 보기 →</a></div>
+   <div class="acts" data-r="4"><a class="btn" href="./#project-ab-ops" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
   </div>
  </div>
 </section>
@@ -589,7 +607,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
    <p class="rl" data-r>2026 · 기획 · 설계 · 개발 · 배포 운영</p>
    <p class="d" data-r="2">흩어진 데이터를 먼저 연결하고, 그 위에 AI 요약과 검색을 얹었습니다.</p>
    <div class="ba" data-r="3"><div class="b"><em>Before</em><p>티켓과 액티비티를 하나씩 대조하고, 관점을 바꿀 때마다 대시보드를 다시 제작</p></div><div class="a"><em>After</em><p><b>약 2.6만 개</b>를 자동 매핑하고 매일 동기화, 주간 보고 초안까지 자동 작성</p></div></div>
-   <div class="acts" data-r="4"><a class="btn" href="./#project-ab-governance">자세히 보기 →</a></div>
+   <div class="acts" data-r="4"><a class="btn" href="./#project-ab-governance" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
   </div>
  </div>
 </section>
@@ -603,7 +621,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
    <p class="awd" data-r>Cheil AX Champion 2026 · 93팀 중 본선 10팀</p>
    <p class="d" data-r="2">개발자 도구 없이도 누구나 디자인 검수와 태깅 확인을 할 수 있도록, 사이드 패널 하나에 QA 작업을 모았습니다.</p>
    <div class="ba" data-r="3"><div class="b"><em>Before</em><p>요소·태깅을 확인할 때마다 개발자 도구를 열어야 해, 개발 지식 없이는 QA가 어려움</p></div><div class="a"><em>After</em><p>누구나 <b>클릭만으로</b> 디자인 검수·태깅 확인·액티비티 탐지</p></div></div>
-   <div class="acts" data-r="4"><a class="btn" href="./#award-ax">자세히 보기 →</a></div>
+   <div class="acts" data-r="4"><a class="btn" href="./#award-ax" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
   </div>
  </div>
 </section>
@@ -624,7 +642,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
   <p class="ey" data-r>Contact</p>
   <h2 class="h2" data-r>함께 일할 기회를<br>기다리고 있습니다</h2>
   <p class="d" data-r="2">경력, 수상, 활동과 프로젝트별 상세 내용은 포트폴리오 사이트에서 확인할 수 있습니다.</p>
-  <div class="acts" data-r="3"><a class="btn cp" href="mailto:hseon326@gmail.com" data-copy="hseon326@gmail.com">hseon326@gmail.com</a><a class="btn sec" href="https://www.linkedin.com/in/%ED%9D%AC%EC%84%A0-%EC%9D%B4-219141268" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn sec" href="./">포트폴리오 사이트 →</a></div>
+  <div class="acts" data-r="3"><a class="btn cp" href="mailto:hseon326@gmail.com" data-copy="hseon326@gmail.com">hseon326@gmail.com</a><a class="btn sec" href="https://www.linkedin.com/in/%ED%9D%AC%EC%84%A0-%EC%9D%B4-219141268" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn sec" href="./" target="_blank" rel="noopener">포트폴리오 사이트 ↗</a></div>
  </div>
 </section>
 </main>
@@ -655,7 +673,7 @@ addEventListener('touchmove',e=>{if(!e.target.closest('a,button'))e.preventDefau
 addEventListener('touchend',e=>{if(ty===null)return;const d=ty-e.changedTouches[0].clientY;ty=null;if(Math.abs(d)>36&&Date.now()-busy>250)go(cur+(d>0?1:-1))});
 addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' ','ArrowRight'].includes(e.key)){e.preventDefault();go(cur+1)}else if(['ArrowUp','PageUp','ArrowLeft'].includes(e.key)){e.preventDefault();go(cur-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1)});
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();document.body.classList.remove('mo');go(S.indexOf(t))}}));
-$('totop').onclick=()=>go(0);
+$('totop').onclick=()=>go(0);$('hup').onclick=()=>go(0);
 $('hb').onclick=e=>{e.stopPropagation();document.body.classList.toggle('mo')};
 document.addEventListener('click',e=>{if(!e.target.closest('#mn,#hb'))document.body.classList.remove('mo')});
 document.querySelectorAll('a.cp').forEach(a=>a.addEventListener('click',e=>{if(!navigator.clipboard)return;e.preventDefault();const t0=a.textContent;navigator.clipboard.writeText(a.dataset.copy).then(()=>{a.classList.add('done');a.textContent='복사됐어요';setTimeout(()=>{a.classList.remove('done');a.textContent=t0},1600)}).catch(()=>{location.href=a.href})}));
