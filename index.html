@@ -519,6 +519,7 @@ body.split .glance>div:after{display:none}
 .sgrid.sq{grid-template-columns:repeat(4,1fr)}.sgrid.sq img{aspect-ratio:1/1;object-fit:cover}@media(max-width:640px){.sgrid.sq{grid-template-columns:1fr 1fr}}
 .glance b{font-size:16.5px!important}@media(max-width:640px){.glance b{font-size:15px!important}}
 .glance-h.hl:before{background:var(--p)!important;box-shadow:0 0 6px #ff2d8e88!important;animation:pdot 2.4s ease-out infinite!important}@keyframes pdot{0%{box-shadow:0 0 6px #ff2d8e88,0 0 0 0 #ff2d8ecc}70%{box-shadow:0 0 6px #ff2d8e88,0 0 0 8px #ff2d8e00}100%{box-shadow:0 0 6px #ff2d8e88,0 0 0 0 #ff2d8e00}}@media(prefers-reduced-motion:reduce){.glance-h.hl:before{animation:none!important}}
+.glance>div{min-height:92px;display:flex;flex-direction:column;justify-content:center}body.split .glance>div{min-height:84px}
 </style>
 </head>
 <body>
@@ -538,10 +539,10 @@ body.split .glance>div:after{display:none}
 
   <div class="glance-h hl rv">Recent highlights · 2025 — 2026</div>
   <div class="glance rv" id="glance">
-    <div data-go="career:cheil" role="button" tabindex="0"><b>Samsung.com</b><span><em class="hlm">글로벌 91개 사이트</em><br>A/B 테스트 기획·운영·분석</span></div>
-    <div data-go="project:ab-ops" role="button" tabindex="0"><b>AX 프로덕트 개발</b><span><em class="hlm">A/B 테스트 플랫폼 2종</em><br>본사 기획·분석 · 법인 거버넌스</span></div>
-    <div data-go="award:ax" role="button" tabindex="0"><b>Cheil AX Champion</b><span><em class="hlm">본선 Top 10 / 93팀</em><br>S.COM QA Toolkit</span></div>
-    <div data-go="project:ringle" role="button" tabindex="0"><b>Ringle AI 공모전</b><span><em class="hlm">본선 Top 14 / 181팀</em><br>AI 튜터 서비스 개선안</span></div>
+    <div data-go="career:cheil" role="button" tabindex="0"><b>Samsung.com</b><span><em class="hlm">글로벌 91개 사이트</em></span></div>
+    <div data-go="project:ab-ops" role="button" tabindex="0"><b>AX 프로덕트 개발</b><span><em class="hlm">A/B 테스트 플랫폼 2종</em></span></div>
+    <div data-go="award:ax" role="button" tabindex="0"><b>Cheil AX Champion</b><span><em class="hlm">본선 Top 10 / 93팀</em></span></div>
+    <div data-go="project:ringle" role="button" tabindex="0"><b>Ringle AI 공모전</b><span><em class="hlm">본선 Top 14 / 181팀</em></span></div>
   </div>
   <div class="glance-h rv" style="margin-top:22px">Skills · Tools</div>
   <div class="tchips rv" id="tools" aria-label="사용 도구"></div>
