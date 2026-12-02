@@ -341,6 +341,15 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 /* title scale: one size for every section title */
 .chp .h2{margin-top:22px}
 
+/* metric visual */
+.met{aspect-ratio:16/11;border-radius:28px;background:var(--g2);display:flex;flex-direction:column;justify-content:center;padding:44px}
+.met .lb{font-size:15px;font-weight:700;color:var(--p)}
+.met .nm{margin-top:14px;line-height:1.1}
+.met .nm b{display:block;font-size:clamp(40px,4.2vw,60px);font-weight:800;letter-spacing:-.035em;color:var(--t1)}
+.met .nm s{display:block;font-size:clamp(22px,2vw,28px);font-weight:700;color:var(--t4);text-decoration-thickness:2px;margin-bottom:8px}
+.met .sb{font-size:15px;color:var(--t2);margin-top:16px}
+.wk .h2 small{display:block;font-size:16px;font-weight:500;color:var(--t2);margin-top:10px;letter-spacing:-.01em;line-height:1.5}
+
 /* ================= MOBILE ================= */
 @media (max-width:760px){
  .s{padding:calc(76px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom))}
@@ -496,6 +505,12 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  .fl div{padding:9px 12px}
  .hint{bottom:calc(20px + env(safe-area-inset-bottom));left:24px}
 
+ .met{aspect-ratio:auto;padding:22px 22px 24px;border-radius:20px}
+ .met .lb{font-size:13px}.met .nm{margin-top:8px}
+ .met .nm b{font-size:34px}.met .nm s{font-size:18px;margin-bottom:4px}
+ .met .sb{font-size:13px;margin-top:8px}
+ .wk .h2 small{font-size:14px;margin-top:6px}
+
  .h2,.wk .h2,.chp .h2{font-size:26px;line-height:1.35}
  .wk .h2 small{font-size:15px}
  .chp .cn,.chp .ct2{font-size:13px}
@@ -567,7 +582,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 <section class="s jn" id="journey" data-nav="about">
  <div class="in">
   <p class="ey" data-r>Journey</p>
-  <h2 class="h2" data-r>관심을 커리어로<br>만들어 온 4년</h2>
+  <h2 class="h2" data-r>교육에서 서비스로,<br>서비스에서 데이터로</h2>
   <p class="d dsc" data-r>교육 현장에서 시작한 관심이 에듀테크·웹 서비스·채용 플랫폼 기획으로 이어졌고, 2024년 7월부터는 제일기획에서 데이터와 AX로 넓히고 있습니다.</p>
   <ol class="tm" data-r="2">
    <li><span class="yr">2021</span><div><b>교육 · HCI</b><p>교육학 · 정보문화학(HCI) 연합전공 · 교육 멘토링</p></div></li>
@@ -581,51 +596,45 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  <div class="in">
   <p class="cn" data-r>Now · 2024.07 —</p>
   <p class="ct2" data-r>제일기획 · 디지털플랫폼1팀 · Data Analyst</p>
-  <h2 class="h2" data-r="2">실험을 운영하고,<br>비효율은 직접 고칩니다</h2>
+  <h2 class="h2" data-r="2">제일기획에서<br>하고 있는 일</h2>
   <p class="d" data-r="3">글로벌 91개 Samsung.com 사이트의 A/B 테스트·개인화를 설계부터 분석, 해외 법인 거버넌스까지 운영하고 있습니다. 운영하며 반복되는 비효율은 직접 AX 프로덕트로 만들어 개선했습니다.</p>
   <div class="scope" data-r="4"><span>가설 · KPI 설계</span><span>Adobe Target 세팅 · QA</span><span>성과 분석 · 리포트</span><span>해외 법인 거버넌스</span></div>
-  <ul class="nx" data-r="4"><li><a href="#optix"><i>01</i>OptiX<span>→</span></a></li><li><a href="#governance"><i>02</i>JIRA × Target<span>→</span></a></li><li><a href="#qa-toolkit"><i>03</i>S.COM QA Toolkit<span>→</span></a></li></ul>
+  <ul class="nx" data-r="4"><li><a href="#optix"><i>01</i>A/B 테스트 E2E 운영 플랫폼<span>→</span></a></li><li><a href="#governance"><i>02</i>A/B 테스트 거버넌스 플랫폼<span>→</span></a></li><li><a href="#qa-toolkit"><i>03</i>S.COM QA Toolkit<span>→</span></a></li></ul>
  </div>
 </section>
 <section class="s wk" id="optix" data-nav="works">
  <div class="in">
-  <div class="vis" data-r="2"><div class="card"><div class="shot"><img src="img/story/optix-overview.jpg" alt="OptiX Overview 화면 (샘플 데이터)"></div></div><p class="cap">OptiX Overview · 샘플 데이터</p></div>
+  <div class="vis" data-r="2"><div class="met"><span class="lb">테스트 1건 처리</span><div class="nm"><s>2명 × 2일</s><b>1명 × 1일 미만</b></div><span class="sb">기간 산정 · 분석 · 리포트까지</span></div></div>
   <div>
    <p class="ey" data-r>Work 01 · 프로세스 설계</p>
-   <h2 class="h2" data-r>OptiX<br><small>A/B 테스트 E2E 운영 플랫폼</small></h2>
+   <h2 class="h2" data-r>A/B 테스트<br>E2E 운영 플랫폼<small>요청부터 리포트까지 하나로 잇는 사내 AX 프로덕트</small></h2>
    <p class="rl" data-r>2025 — 2026 · 문제 정의 · 기능 기획 · 분석 로직 · MVP 개발</p>
    <p class="d" data-r="2">흩어진 8단계를 하나로 묶고, 계산·문서·분석은 자동화하되 판단은 사람이 하도록 설계했습니다.</p>
-   <div class="ba" data-r="3"><div class="b"><em>Before</em><p>테스트마다 데이터를 내려받아 Excel·PPT·메일을 오가며 <b>2명이 2일</b>씩 처리</p></div><div class="a"><em>After</em><p>요청부터 리포트까지 하나의 플랫폼에서 <b>1명이 1일 미만</b>으로</p></div></div>
+   <div class="ba" data-r="3"><div class="b"><em>Before</em><p>테스트마다 데이터를 내려받아 Excel·PPT·메일을 오가며 <b>2명이 2일</b>씩 처리</p></div><div class="a"><em>After</em><p>요청부터 리포트까지 <b>하나의 플랫폼</b>에서 처리</p></div></div>
    <div class="acts" data-r="4"><a class="btn" href="./#project-ab-ops" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
   </div>
  </div>
 </section>
 <section class="s wk" id="governance" data-nav="works">
  <div class="in">
-  <div class="vis" data-r="2"><div class="card">
-   <div class="fl">
-    <div><small>데이터</small><p>JIRA 티켓·코멘트 · Target 액티비티</p></div><span>↓</span>
-    <div class="on"><small>플랫폼</small><p>매일 자동 동기화 · 티켓 ↔ 액티비티 매핑</p></div><span>↓</span>
-    <div><small>결과</small><p>리뷰 · 관리 · 보고 · AI 질의를 한 곳에서</p></div>
-   </div></div></div>
+  <div class="vis" data-r="2"><div class="met"><span class="lb">자동 매핑</span><div class="nm"><b>약 2.6만 개</b></div><span class="sb">JIRA 티켓 ↔ Adobe Target 액티비티</span></div></div>
   <div>
    <p class="ey" data-r>Work 02 · 데이터 연결</p>
-   <h2 class="h2" data-r>JIRA × Target<br><small>거버넌스 운영 효율화 플랫폼</small></h2>
+   <h2 class="h2" data-r>A/B 테스트<br>거버넌스 플랫폼<small>해외 법인 테스트 현황을 한 곳에서 관리하는 사내 AX 프로덕트</small></h2>
    <p class="rl" data-r>2026 · 기획 · 설계 · 개발 · 배포 운영</p>
    <p class="d" data-r="2">흩어진 데이터를 먼저 연결하고, 그 위에 AI 요약과 검색을 얹었습니다.</p>
-   <div class="ba" data-r="3"><div class="b"><em>Before</em><p>티켓과 액티비티를 하나씩 대조하고, 관점을 바꿀 때마다 대시보드를 다시 제작</p></div><div class="a"><em>After</em><p><b>약 2.6만 개</b>를 자동 매핑하고 매일 동기화, 주간 보고 초안까지 자동 작성</p></div></div>
+   <div class="ba" data-r="3"><div class="b"><em>Before</em><p>티켓과 액티비티를 하나씩 대조하고, 관점을 바꿀 때마다 대시보드를 다시 제작</p></div><div class="a"><em>After</em><p>티켓과 액티비티를 <b>자동 매핑</b>하고 매일 동기화, 주간 보고 초안까지 자동 작성</p></div></div>
    <div class="acts" data-r="4"><a class="btn" href="./#project-ab-governance" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
   </div>
  </div>
 </section>
 <section class="s wk" id="qa-toolkit" data-nav="works">
  <div class="in">
-  <div class="vis" data-r="2"><div class="card"><div class="shot"><video data-src="ax/videos/intro.mp4" poster="ax/videos/intro.jpg" muted loop playsinline preload="none"></video></div></div><p class="cap">시연 영상 · 액티비티 정보는 가림 처리</p></div>
+  <div class="vis" data-r="2"><div class="met"><span class="lb">Cheil AX Champion 2026</span><div class="nm"><b>본선 10팀</b></div><span class="sb">사내 AX 공모전 93팀 중</span></div></div>
   <div>
    <p class="ey" data-r>Work 03 · 비개발자를 위한 UX</p>
-   <h2 class="h2" data-r>S.COM QA Toolkit<br><small>A/B 테스트 QA Chrome Extension</small></h2>
+   <h2 class="h2" data-r>S.COM QA Toolkit<small>A/B 테스트 QA를 클릭만으로 처리하는 Chrome Extension</small></h2>
    <p class="rl" data-r>2026 · Pain Point 정의 · UX 설계 · 프로토타이핑 · 구현</p>
-   <p class="awd" data-r>Cheil AX Champion 2026 · 93팀 중 본선 10팀</p>
    <p class="d" data-r="2">개발자 도구 없이도 누구나 디자인 검수와 태깅 확인을 할 수 있도록, 사이드 패널 하나에 QA 작업을 모았습니다.</p>
    <div class="ba" data-r="3"><div class="b"><em>Before</em><p>요소·태깅을 확인할 때마다 개발자 도구를 열어야 해, 개발 지식 없이는 QA가 어려움</p></div><div class="a"><em>After</em><p>누구나 <b>클릭만으로</b> 디자인 검수·태깅 확인·액티비티 탐지</p></div></div>
    <div class="acts" data-r="4"><a class="btn" href="./#award-ax" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
