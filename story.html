@@ -350,6 +350,19 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 .met .sb{font-size:15px;color:var(--t2);margin-top:16px}
 .wk .h2 small{display:block;font-size:16px;font-weight:500;color:var(--t2);margin-top:10px;letter-spacing:-.01em;line-height:1.5}
 
+/* project page simplification */
+.mi{display:none}
+.ba{gap:0;margin-top:28px;border-top:1px solid var(--g3)}
+.ba>div{background:none!important;border-radius:0;padding:14px 0;border-bottom:1px solid var(--g3);grid-template-columns:64px 1fr}
+.ba em{font-size:12.5px;font-weight:700}
+.ba .b p{color:var(--t3)}
+.ba .a p{color:var(--t1);font-weight:500}
+.wk .rl{margin-top:14px}
+
+.ph{display:flex;align-items:center;gap:18px;margin-bottom:34px}
+.ph img{width:96px;height:96px;border-radius:50%;object-fit:cover;background:#fff}
+.ph b{display:block;font-size:20px}.ph span{display:block;font-size:14px;color:var(--t3);margin-top:3px}
+
 /* ================= MOBILE ================= */
 @media (max-width:760px){
  .s{padding:calc(76px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom))}
@@ -505,6 +518,23 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  .fl div{padding:9px 12px}
  .hint{bottom:calc(20px + env(safe-area-inset-bottom));left:24px}
 
+ .ph{gap:14px;margin-bottom:22px}
+ .ph img{width:72px;height:72px}
+ .ph b{font-size:17px}.ph span{font-size:13px}
+
+ .wk .vis{display:none}
+ .wk .in{display:block}
+ .wk .h2{font-size:26px}
+ .wk .h2 small{font-size:15px;margin-top:8px}
+ .mi{display:block;margin-top:26px;padding-top:20px;border-top:1px solid var(--g3)}
+ .mi b{display:block;font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+ .mi span{display:block;font-size:13px;color:var(--t3);margin-top:6px}
+ .ba{margin-top:22px}
+ .ba>div{grid-template-columns:52px 1fr;padding:12px 0}
+ .ba p{font-size:14px}
+ .wk .acts .btn{background:none;color:var(--t1);box-shadow:inset 0 0 0 1px var(--g3);height:48px}
+ .wk .acts{margin-top:26px}
+
  .met{aspect-ratio:auto;padding:22px 22px 24px;border-radius:20px}
  .met .lb{font-size:13px}.met .nm{margin-top:8px}
  .met .nm b{font-size:34px}.met .nm s{font-size:18px;margin-bottom:4px}
@@ -565,10 +595,9 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  <div class="in">
   <div class="ab2">
    <div>
+    <div class="ph" data-r><img src="photo.jpg" alt="이희선 프로필 사진"><div><b>이희선</b><span>Heeseon Lee</span></div></div>
     <p class="ey" data-r>About</p>
     <h2 class="h2" data-r>사람을 이해하는 공부에서 시작해<br>기획과 데이터로 넓혀 왔습니다</h2>
-    <p class="d dsc" data-r>사람이 어떻게 배우고 행동하는지 공부한 경험을 바탕으로, 서비스를 기획하고 데이터로 개선합니다.</p>
-    <div class="me" data-r="2"><img src="photo.jpg" alt="이희선 프로필 사진"><div><b>이희선</b><span>Heeseon Lee</span></div></div>
    </div>
    <div class="facts" data-r="3">
     <div class="f"><em>Now</em><b>제일기획 · Data Analyst</b><p>디지털플랫폼1팀 · Samsung.com A/B 테스트·개인화</p></div>
@@ -607,9 +636,9 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
   <div class="vis" data-r="2"><div class="met"><span class="lb">테스트 1건 처리</span><div class="nm"><s>2명 × 2일</s><b>1명 × 1일 미만</b></div><span class="sb">기간 산정 · 분석 · 리포트까지</span></div></div>
   <div>
    <p class="ey" data-r>Work 01 · 프로세스 설계</p>
-   <h2 class="h2" data-r>A/B 테스트<br>E2E 운영 플랫폼<small>요청부터 리포트까지 하나로 잇는 사내 AX 프로덕트</small></h2>
+   <h2 class="h2" data-r>A/B 테스트 E2E 운영 플랫폼<small>요청부터 리포트까지 하나로 잇는 운영 도구</small></h2>
    <p class="rl" data-r>2025 — 2026 · 문제 정의 · 기능 기획 · 분석 로직 · MVP 개발</p>
-   <p class="d" data-r="2">흩어진 8단계를 하나로 묶고, 계산·문서·분석은 자동화하되 판단은 사람이 하도록 설계했습니다.</p>
+   <div class="mi" data-r="2"><b>1명 × 1일 미만</b><span>테스트 1건 처리 · 기간 산정 · 분석 · 리포트까지</span></div>
    <div class="ba" data-r="3"><div class="b"><em>Before</em><p>테스트마다 데이터를 내려받아 Excel·PPT·메일을 오가며 <b>2명이 2일</b>씩 처리</p></div><div class="a"><em>After</em><p>요청부터 리포트까지 <b>하나의 플랫폼</b>에서 처리</p></div></div>
    <div class="acts" data-r="4"><a class="btn" href="./#project-ab-ops" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
   </div>
@@ -620,9 +649,9 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
   <div class="vis" data-r="2"><div class="met"><span class="lb">자동 매핑</span><div class="nm"><b>약 2.6만 개</b></div><span class="sb">JIRA 티켓 ↔ Adobe Target 액티비티</span></div></div>
   <div>
    <p class="ey" data-r>Work 02 · 데이터 연결</p>
-   <h2 class="h2" data-r>A/B 테스트<br>거버넌스 플랫폼<small>해외 법인 테스트 현황을 한 곳에서 관리하는 사내 AX 프로덕트</small></h2>
+   <h2 class="h2" data-r>A/B 테스트 거버넌스 플랫폼<small>해외 법인 테스트 현황을 한 곳에서 관리</small></h2>
    <p class="rl" data-r>2026 · 기획 · 설계 · 개발 · 배포 운영</p>
-   <p class="d" data-r="2">흩어진 데이터를 먼저 연결하고, 그 위에 AI 요약과 검색을 얹었습니다.</p>
+   <div class="mi" data-r="2"><b>약 2.6만 개</b><span>자동 매핑 · JIRA 티켓 ↔ Adobe Target 액티비티</span></div>
    <div class="ba" data-r="3"><div class="b"><em>Before</em><p>티켓과 액티비티를 하나씩 대조하고, 관점을 바꿀 때마다 대시보드를 다시 제작</p></div><div class="a"><em>After</em><p>티켓과 액티비티를 <b>자동 매핑</b>하고 매일 동기화, 주간 보고 초안까지 자동 작성</p></div></div>
    <div class="acts" data-r="4"><a class="btn" href="./#project-ab-governance" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
   </div>
@@ -633,9 +662,9 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
   <div class="vis" data-r="2"><div class="met"><span class="lb">Cheil AX Champion 2026</span><div class="nm"><b>본선 10팀</b></div><span class="sb">사내 AX 공모전 93팀 중</span></div></div>
   <div>
    <p class="ey" data-r>Work 03 · 비개발자를 위한 UX</p>
-   <h2 class="h2" data-r>S.COM QA Toolkit<small>A/B 테스트 QA를 클릭만으로 처리하는 Chrome Extension</small></h2>
+   <h2 class="h2" data-r>S.COM QA Toolkit<small>A/B 테스트 QA를 클릭만으로 끝내는 확장 프로그램</small></h2>
    <p class="rl" data-r>2026 · Pain Point 정의 · UX 설계 · 프로토타이핑 · 구현</p>
-   <p class="d" data-r="2">개발자 도구 없이도 누구나 디자인 검수와 태깅 확인을 할 수 있도록, 사이드 패널 하나에 QA 작업을 모았습니다.</p>
+   <div class="mi" data-r="2"><b>본선 10팀</b><span>Cheil AX Champion 2026 · 사내 AX 공모전 93팀 중</span></div>
    <div class="ba" data-r="3"><div class="b"><em>Before</em><p>요소·태깅을 확인할 때마다 개발자 도구를 열어야 해, 개발 지식 없이는 QA가 어려움</p></div><div class="a"><em>After</em><p>누구나 <b>클릭만으로</b> 디자인 검수·태깅 확인·액티비티 탐지</p></div></div>
    <div class="acts" data-r="4"><a class="btn" href="./#award-ax" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
   </div>
