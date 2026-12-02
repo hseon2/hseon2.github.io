@@ -1021,7 +1021,7 @@ document.querySelectorAll('#glance [data-go]').forEach(el=>{const go=()=>{const 
 
 document.addEventListener('click',e=>{const b=e.target.closest('.vtab .dev-t button');if(!b)return;const w=b.closest('.vtab'),v=w.querySelector('video');w.querySelectorAll('.dev-t button').forEach(x=>x.classList.toggle('on',x===b));v.pause();v.poster='ax/videos/'+b.dataset.v+'.jpg';v.src='ax/videos/'+b.dataset.v+'.mp4';w.querySelector('figcaption').textContent=b.dataset.c});
 /* mobile floating overview */
-{const M=matchMedia('(max-width:640px)');const b=document.createElement('button');b.type='button';b.className='ffab';b.setAttribute('aria-label','한눈에 보기');b.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>한눈에 보기';document.body.appendChild(b);
+{const M=matchMedia('(max-width:640px)');const b=document.createElement('button');b.type='button';b.className='ffab';b.setAttribute('aria-label','Index');b.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Index';document.body.appendChild(b);
  b.addEventListener('click',e=>{e.stopPropagation();window.toggleIdx?window.toggleIdx(true):document.getElementById('mbtn').click()});
  const up=()=>b.classList.toggle('on',M.matches&&scrollY>innerHeight*.6);addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()}
 /* index: expand folded list */
