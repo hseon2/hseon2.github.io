@@ -390,6 +390,10 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 .gw.g2{grid-template-columns:repeat(2,1fr);max-width:720px}
 .wk .shot .sc{height:min(46vh,400px)}
 
+/* pidr polish */
+.pidr b{font-weight:600;color:inherit}
+.pidr li.r b{color:var(--p);font-weight:700}
+
 /* ================= MOBILE ================= */
 @media (max-width:760px){
  .s{padding:calc(76px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom))}
@@ -545,6 +549,19 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  .fl div{padding:9px 12px}
  .hint{bottom:calc(20px + env(safe-area-inset-bottom));left:24px}
 
+ .wk .vis{margin-bottom:20px}
+ .wk .shot .sc{height:15vh!important}
+ .wk .shot>img{max-height:15vh!important}
+ .wk .h2 small{margin-top:4px}
+ .wk .acts{margin-top:20px}
+ .wk .in{gap:0!important}
+ .pidr{border-top:0;margin-top:16px;display:grid;gap:11px}
+ .pidr li{display:block;padding:0 0 0 14px;border-bottom:0;border-left:2px solid var(--g3)}
+ .pidr li.r{border-left-color:var(--p)}
+ .pidr em{display:block;font-size:11.5px;letter-spacing:.02em;padding:0;margin-bottom:3px}
+ .pidr p{font-size:13.5px;line-height:1.5}
+ .wk .rl{font-size:12.5px}
+
  .pidr{margin-top:16px}
  .pidr li{grid-template-columns:62px 1fr;gap:8px;padding:9px 0}
  .pidr em{font-size:11.5px}
@@ -613,10 +630,22 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  .d,.dsc,.wk .d,.chp .d,.ct .d{font-size:14.5px;line-height:1.65}
  .wk .vis .card{padding:10px}
  .shot video{max-height:24vh;object-fit:cover;object-position:top}
+ /* === final mobile overrides (keep last) === */
+ .wk .pidr{border-top:0;margin-top:18px;display:grid;gap:12px}
+ .wk .pidr li{display:block;padding:0;border:0}
+ .wk .pidr em{display:block;font-size:11.5px;font-weight:700;color:var(--t3);margin-bottom:2px;padding:0}
+ .wk .pidr li.r em{color:var(--p)}
+ .wk .pidr p{font-size:13.5px;line-height:1.5}
+ .wk .vis .card{padding:0;background:none;box-shadow:none;border-radius:12px}
+ .wk .shot{border-radius:12px;box-shadow:0 0 0 1px var(--g3),0 10px 24px -16px #191f2840}
+ .wk .shot .sc{height:19vh!important}
+ .wk .shot>img{max-height:19vh!important}
+ .wk .ey{margin-top:0}
 }
 @media (min-width:761px) and (max-height:780px){.ac li{padding:6px 0}.ac{margin-top:22px}.ac>div{padding:18px}
+
 }
-@media (max-width:760px) and (max-height:700px){.rl{display:none}.awd{margin-top:6px}.wk .d{display:none!important}.about .dsc{display:none}.tm .aw{display:none}.tm li{padding-bottom:12px}.jn .dsc{display:none}.intro .hint{display:none}.stat li{padding:9px 0}.chp .d{display:none}.tm li{padding-bottom:10px}.ba .b{display:none}.ac li span{display:none}.kpi{display:none}.shot .sc{height:22vh}.wk .in{gap:20px}.tl li:nth-child(4){display:none}.h2{font-size:24px!important}}
+@media (max-width:760px) and (max-height:700px){.wk .vis{display:none!important}.pidr li:first-child{display:none}.rl{display:none}.awd{margin-top:6px}.wk .d{display:none!important}.about .dsc{display:none}.tm .aw{display:none}.tm li{padding-bottom:12px}.jn .dsc{display:none}.intro .hint{display:none}.stat li{padding:9px 0}.chp .d{display:none}.tm li{padding-bottom:10px}.ba .b{display:none}.ac li span{display:none}.kpi{display:none}.shot .sc{height:22vh}.wk .in{gap:20px}.tl li:nth-child(4){display:none}.h2{font-size:24px!important}}
 </style>
 </head>
 <body>
@@ -695,8 +724,8 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
    <p class="rl" data-r>2025.12 — 2026.03 · 2인 팀 · 리서치 · 문제 정의 · 서비스 기획</p>
    <ul class="pidr" data-r="3">
     <li><em>Problem</em><p>AI 스피킹 시장에서 링글 AI의 핵심 타깃을 다시 정의해야 하는 과제</p></li>
-    <li><em>Insight</em><p>서베이 105명을 학습 목적별로 나눠 보니 <b>실전 목적 학습자</b>일수록 성과 체감에 불만 · 인터뷰 11명</p></li>
-    <li><em>Decision</em><p>더 많이 말하게 하는 대신 <b>표현 확장과 복습</b>으로 실력을 올리는 구조, 유료 전환 중심 KPI 설계</p></li>
+    <li><em>Insight</em><p>서베이 105명 · 인터뷰 11명 결과, <b>실전 목적 학습자</b>일수록 성과 체감에 불만</p></li>
+    <li><em>Decision</em><p>더 많이 말하게 하는 대신 <b>표현 확장과 복습</b> 중심으로 재설계</p></li>
     <li class="r"><em>Result</em><p>181팀 중 <b>본선 14팀</b> · 시장 공략 범위를 먼저 맞춰야 한다는 회고</p></li>
    </ul>
    <div class="acts" data-r="4"><a class="btn" href="./#project-ringle" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
@@ -729,7 +758,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
     <li><em>Problem</em><p>기간 산정·리포트마다 데이터를 재가공하고, 정보는 메일·Excel·PPT에 흩어짐</p></li>
     <li><em>Insight</em><p>8단계로 쪼개 보니 시간이 분석이 아니라 <b>데이터 가공과 문서 작업</b>에 쓰이고 있었음</p></li>
     <li><em>Decision</em><p>계산·문서·분석은 자동화하고, 개발 가능성·QA·세그먼트 설계는 <b>사람이 판단</b>하도록 경계 설정</p></li>
-    <li class="r"><em>Result</em><p>테스트 1건 <b>2명×2일 → 1명×1일 미만</b> · 요청부터 리포트까지 하나의 플랫폼</p></li>
+    <li class="r"><em>Result</em><p>요청부터 리포트까지 <b>하나의 플랫폼</b>에서 처리</p></li>
    </ul>
    <div class="acts" data-r="4"><a class="btn" href="./#project-ab-ops" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
   </div>
