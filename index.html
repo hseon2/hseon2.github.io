@@ -526,7 +526,7 @@ body.split .glance>div:after{display:none}
 </head>
 <body>
 <header class="top" id="top"><div class="col"><a class="logo" href="#home">HEESEON<i>.</i></a>
-  <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="gnb" aria-label="메뉴 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav aria-label="섹션 이동" id="gnb"><a href="#index">Index</a><a href="#experience">Experience</a><a href="#ax">AX Projects</a><a href="#contests">Contests</a></nav><div class="lang" role="group" aria-label="언어 선택"><a class="on" aria-current="true">KO</a><a href="en.html">EN</a></div></div></header>
+  <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="gnb" aria-label="메뉴 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav aria-label="섹션 이동" id="gnb"><a href="#index">Index</a><a href="#experience">Experience</a><a href="#ax">AX Projects</a><a href="#contests">Contests</a></nav><div class="lang" role="group" aria-label="언어 선택"><a class="on" aria-current="true">KO</a><a href="en">EN</a></div></div></header>
 
 <nav class="fidx" id="fidx" aria-label="섹션 바로가기"><a href="#experience">Experience</a><a href="#ax">AX Projects</a><a href="#contests">Contests</a><a href="#certs">Certifications</a><a href="#education">Education</a><a href="#activities">Activities</a></nav>
 <main class="col" id="home">
@@ -536,7 +536,7 @@ body.split .glance>div:after{display:none}
     <div class="roles"><span>A/B 테스트·분석</span><span>AX 프로덕트</span><span>글로벌 협업</span></div>
     <p class="lead">익숙한 문제도 다시 들여다보고,<br><mark>직접 변화를 만드는</mark> 기획자입니다.</p>
     <p class="bio">제일기획에서 글로벌 Samsung.com의 <b>A/B 테스트·개인화</b>를 운영하면서,<br class="dbr"> 반복되는 업무의 비효율을 <b>AX 프로덕트</b>로 개선하고 있습니다.</p>
-    <div class="links" id="links"><a class="stb" href="story.html">포트폴리오 스토리 보기 <i>→</i></a></div>
+    <div class="links" id="links"><a class="stb" href="story" target="_blank" rel="noopener">한눈에 보는 포트폴리오 <i>→</i></a></div>
   </section>
 
   <div class="glance-h hl rv">Recent highlights · 2025 — 2026</div>
@@ -956,7 +956,7 @@ function closeModal(){STACK=[];CUR=null;keepAnchor(document.querySelector('main 
 function bind(root=document){root.querySelectorAll('[data-open]').forEach(el=>{if(el._b)return;el._b=1;const go=e=>{e&&e.stopPropagation&&e.stopPropagation();const[k,i]=el.dataset.open.split(':');if(el.closest('#mBody')&&!el.closest('.sheet-nav')){if(CUR)STACK.push(CUR)}else STACK=[];openItem(k,i)};el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})})}
 $('#mBack').onclick=()=>{const p=STACK.pop();if(p)openItem(p.k,p.id)};$('#mClose').onclick=closeModal;modal.onclick=e=>{if(e.target===modal)closeModal()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeModal()});
-$('#mCopy').onclick=()=>{const u='https://hseon2.github.io/'+(/en\.html$/.test(location.pathname)?'en.html':'')+location.hash,done=(t,ok)=>{const b=$('#mCopy');b.classList.toggle('copied',!!ok);b.title=t;b.setAttribute('aria-label',t);setTimeout(()=>{b.classList.remove('copied');b.title='링크 복사';b.setAttribute('aria-label','링크 복사')},1400)};try{navigator.clipboard.writeText(u).then(()=>done('복사됨',1),()=>done('복사 불가'))}catch(e){done('복사 불가')}};
+$('#mCopy').onclick=()=>{const u='https://hseon2.github.io/'+(/\/en(\.html)?$/.test(location.pathname)?'en':'')+location.hash,done=(t,ok)=>{const b=$('#mCopy');b.classList.toggle('copied',!!ok);b.title=t;b.setAttribute('aria-label',t);setTimeout(()=>{b.classList.remove('copied');b.title='링크 복사';b.setAttribute('aria-label','링크 복사')},1400)};try{navigator.clipboard.writeText(u).then(()=>done('복사됨',1),()=>done('복사 불가'))}catch(e){done('복사 불가')}};
 /* bottom sheet swipe-to-close (mobile) */
 {const sh=modal.querySelector('.sheet'),hd=modal.querySelector('.sheet-top');let y0=null,dy=0;
  hd.addEventListener('touchstart',e=>{if(SPLIT.matches)return;y0=e.touches[0].clientY;dy=0;sh.classList.add('drag')},{passive:true});

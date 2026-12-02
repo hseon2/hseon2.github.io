@@ -526,7 +526,7 @@ body.split .glance>div:after{display:none}
 </head>
 <body>
 <header class="top" id="top"><div class="col"><a class="logo" href="#home">HEESEON<i>.</i></a>
-  <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="gnb" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav aria-label="Sections" id="gnb"><a href="#index">Index</a><a href="#experience">Experience</a><a href="#ax">AX Projects</a><a href="#contests">Contests</a></nav><div class="lang" role="group" aria-label="Language"><a href="index.html">KO</a><a class="on" aria-current="true">EN</a></div></div></header>
+  <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="gnb" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav aria-label="Sections" id="gnb"><a href="#index">Index</a><a href="#experience">Experience</a><a href="#ax">AX Projects</a><a href="#contests">Contests</a></nav><div class="lang" role="group" aria-label="Language"><a href="./">KO</a><a class="on" aria-current="true">EN</a></div></div></header>
 
 <nav class="fidx" id="fidx" aria-label="Jump to section"><a href="#experience">Experience</a><a href="#ax">AX Projects</a><a href="#contests">Contests</a><a href="#certs">Certifications</a><a href="#education">Education</a><a href="#activities">Activities</a></nav>
 <main class="col" id="home">
@@ -536,7 +536,7 @@ body.split .glance>div:after{display:none}
     <div class="roles"><span>A/B Testing & Analytics</span><span>AX Products</span><span>Global Collaboration</span></div>
     <p class="lead">I look twice at<br class="mbr"> familiar problems<br>and <mark>make the change myself</mark>.</p>
     <p class="bio">At Cheil Worldwide, I run <b>A/B tests and personalization</b> for Samsung.com worldwide,<br class="dbr"> and improve inefficiencies in repetitive work with <b>AX products</b>.</p>
-    <div class="links" id="links"><a class="stb" href="story.html">Portfolio story (KR) <i>→</i></a></div>
+    <div class="links" id="links"><a class="stb" href="story" target="_blank" rel="noopener">Portfolio at a glance (KR) <i>→</i></a></div>
   </section>
 
   <div class="glance-h hl rv">Recent highlights · 2025 — 2026</div>
@@ -956,7 +956,7 @@ function closeModal(){STACK=[];CUR=null;keepAnchor(document.querySelector('main 
 function bind(root=document){root.querySelectorAll('[data-open]').forEach(el=>{if(el._b)return;el._b=1;const go=e=>{e&&e.stopPropagation&&e.stopPropagation();const[k,i]=el.dataset.open.split(':');if(el.closest('#mBody')&&!el.closest('.sheet-nav')){if(CUR)STACK.push(CUR)}else STACK=[];openItem(k,i)};el.addEventListener('click',go);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})})}
 $('#mBack').onclick=()=>{const p=STACK.pop();if(p)openItem(p.k,p.id)};$('#mClose').onclick=closeModal;modal.onclick=e=>{if(e.target===modal)closeModal()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeModal()});
-$('#mCopy').onclick=()=>{const u='https://hseon2.github.io/'+(/en\.html$/.test(location.pathname)?'en.html':'')+location.hash,done=(t,ok)=>{const b=$('#mCopy');b.classList.toggle('copied',!!ok);b.title=t;b.setAttribute('aria-label',t);setTimeout(()=>{b.classList.remove('copied');b.title='Copy link';b.setAttribute('aria-label','Copy link')},1400)};try{navigator.clipboard.writeText(u).then(()=>done('Copied',1),()=>done('Copy failed'))}catch(e){done('Copy failed')}};
+$('#mCopy').onclick=()=>{const u='https://hseon2.github.io/'+(/\/en(\.html)?$/.test(location.pathname)?'en':'')+location.hash,done=(t,ok)=>{const b=$('#mCopy');b.classList.toggle('copied',!!ok);b.title=t;b.setAttribute('aria-label',t);setTimeout(()=>{b.classList.remove('copied');b.title='Copy link';b.setAttribute('aria-label','Copy link')},1400)};try{navigator.clipboard.writeText(u).then(()=>done('Copied',1),()=>done('Copy failed'))}catch(e){done('Copy failed')}};
 /* bottom sheet swipe-to-close (mobile) */
 {const sh=modal.querySelector('.sheet'),hd=modal.querySelector('.sheet-top');let y0=null,dy=0;
  hd.addEventListener('touchstart',e=>{if(SPLIT.matches)return;y0=e.touches[0].clientY;dy=0;sh.classList.add('drag')},{passive:true});
