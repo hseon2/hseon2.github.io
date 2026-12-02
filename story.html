@@ -147,7 +147,7 @@ body.dkp .top{background:#191f28d9;box-shadow:none;color:#fff}body.dkp .mn a{col
 .lk:hover{color:var(--p)}
 
 /* journey */
-.tm{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px;position:relative}
+.tm{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px;position:relative}
 .tm:before{content:'';position:absolute;left:0;right:0;top:15px;height:2px;background:var(--g3)}
 .tm li{position:relative;padding-top:44px}
 .tm li:before{content:'';position:absolute;left:0;top:8px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px var(--t4)}
@@ -273,6 +273,27 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 .tg2 span{font-size:13px;font-weight:600;color:var(--t2);background:var(--g2);padding:6px 11px;border-radius:99px}
 
 .about .in{display:block}
+/* ===== review pass ===== */
+@media (min-width:761px){
+ .in{max-width:1060px}
+ .d{font-size:17px;line-height:1.75}
+ .wk .d{max-width:460px}
+ .wk .in{grid-template-columns:.9fr 1.1fr;gap:64px}
+ .ba p{font-size:15.5px}
+ .tl b{font-size:17px}.tl small{font-size:14.5px}
+ .f b{font-size:18px}.f p{font-size:15px}
+ .tm b{font-size:19px}.tm p{font-size:15px}
+ .gw b{font-size:19px}.gw p{font-size:15px}
+}
+.wk .vis .card{aspect-ratio:16/11;display:flex;flex-direction:column;justify-content:center;background:#f3f3f5;padding:28px}
+.wk .vis .card .shot{width:100%}
+.wk .vis .card .fl{width:100%}
+.nx li{padding:0;background:none}
+.nx a{display:flex;align-items:center;gap:10px;padding:12px 18px 12px 12px;border-radius:16px;background:#ffffff12;transition:background .2s}
+.nx a:hover{background:#ffffff24}
+.nx a span{margin-left:6px;color:#ffffff80;transition:transform .2s}
+.nx a:hover span{transform:translateX(3px)}
+
 /* ================= MOBILE ================= */
 @media (max-width:760px){
  .s{padding:calc(76px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom))}
@@ -404,6 +425,14 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  .f{padding:11px 0}
  .f em{font-size:11.5px}.f b{font-size:15px;margin-top:3px}.f p{font-size:12.5px;margin-top:2px}
  .tg2 span{font-size:11.5px;padding:4px 9px}
+
+ .wk .vis .card{aspect-ratio:auto;padding:14px}
+ .wk .d{font-size:14px;line-height:1.6}
+ .ba p{font-size:13.5px}
+ .nx li{width:100%}
+ .nx a{padding:10px 14px 10px 10px;width:100%}
+ .nx a span{margin-left:auto}
+ .ct .acts .btn{width:100%}
  .hint{bottom:calc(20px + env(safe-area-inset-bottom));left:24px}
 }
 @media (min-width:761px) and (max-height:780px){.ac li{padding:6px 0}.ac{margin-top:22px}.ac>div{padding:18px}}
@@ -452,13 +481,12 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  <div class="in">
   <p class="ey" data-r>Journey</p>
   <h2 class="h2" data-r style="margin-top:14px">교육에서 서비스로,<br>서비스에서 데이터로</h2>
-  <p class="d dsc" data-r>교육 현장에서 시작한 관심이 에듀테크·웹 서비스·채용 플랫폼 기획으로 이어졌고, 이 경험이 지금 데이터와 AX 업무의 바탕이 되었습니다.</p>
+  <p class="d dsc" data-r>교육 현장에서 시작한 관심이 에듀테크·웹 서비스·채용 플랫폼 기획으로 이어졌고, 2024년 7월부터는 제일기획에서 데이터와 AX로 넓히고 있습니다.</p>
   <ol class="tm" data-r="2">
-   <li><span class="yr">2021</span><div><b>교육</b><p>교육학 전공 · 코드잇 서포터즈 · 교육 멘토링</p></div></li>
-   <li><span class="yr">2022</span><div><b>에듀테크 기획</b><p>진로 교육·학습 콘텐츠 기획 인턴 · IT 서비스 기획 교육</p><em class="aw">우수 활동자</em></div></li>
-   <li><span class="yr">2023</span><div><b>웹 서비스 기획</b><p>학생 관리 웹 서비스 기획 · 멋쟁이사자처럼 웹 개발</p><em class="aw">앱 아이디어 공모전 대상</em></div></li>
-   <li><span class="yr">2024</span><div><b>채용 플랫폼 기획</b><p>링커리어 신입/인턴 홈 기획·출시 · 인턴 → 정규직</p><em class="aw">현재까지 운영 중</em></div></li>
-   <li class="hl"><span class="yr">2024.07 —</span><div><b>데이터 · AX</b><p>제일기획 A/B 테스트·개인화 운영 · AX 프로덕트 개발</p><em class="aw">Now</em></div></li>
+   <li><span class="yr">2021</span><div><b>교육</b><p>교육학 전공 · 교육 멘토링</p></div></li>
+   <li><span class="yr">2022</span><div><b>에듀테크 기획</b><p>에듀테크 콘텐츠 기획 인턴</p><em class="aw">우수 활동자</em></div></li>
+   <li><span class="yr">2023</span><div><b>웹 서비스 기획</b><p>웹 서비스 기획 · 웹 개발 학습</p><em class="aw">앱 아이디어 공모전 대상</em></div></li>
+   <li class="hl"><span class="yr">2024</span><div><b>채용 플랫폼 기획</b><p>링커리어 신입/인턴 홈 출시</p><em class="aw">현재까지 운영 중</em></div></li>
   </ol>
  </div>
 </section>
@@ -468,14 +496,14 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
   <p class="ct2" data-r>제일기획 · 디지털플랫폼1팀 · Data Analyst</p>
   <h2 class="h1" data-r="2">제일기획에서<br>하고 있는 일</h2>
   <p class="d" data-r="3">글로벌 91개 Samsung.com 사이트의 A/B 테스트·개인화를 설계부터 분석, 해외 법인 거버넌스까지 운영하고 있습니다. 운영하며 반복되는 비효율은 직접 AX 프로덕트로 만들어 개선했습니다.</p>
-  <ul class="nx" data-r="4"><li><i>01</i>OptiX</li><li><i>02</i>JIRA × Target</li><li><i>03</i>S.COM QA Toolkit</li></ul>
+  <ul class="nx" data-r="4"><li><a href="#optix"><i>01</i>OptiX<span>→</span></a></li><li><a href="#governance"><i>02</i>JIRA × Target<span>→</span></a></li><li><a href="#qa-toolkit"><i>03</i>S.COM QA Toolkit<span>→</span></a></li></ul>
  </div>
 </section>
-<section class="s wk" data-nav="works">
+<section class="s wk" id="optix" data-nav="works">
  <div class="in">
   <div class="vis" data-r="2"><div class="card"><div class="shot"><img src="img/story/optix-overview.jpg" alt="OptiX Overview 화면 (샘플 데이터)"></div></div><p class="cap">OptiX Overview · 샘플 데이터</p></div>
   <div>
-   <p class="ey" data-r><i>WORK 01</i>AX 프로덕트</p>
+   <p class="ey" data-r><i>WORK 01</i>프로세스 설계</p>
    <h2 class="h2" data-r>OptiX<br><small>A/B 테스트 E2E 운영 플랫폼</small></h2>
    <p class="d" data-r="2">흩어진 8단계를 하나로 묶고, 계산·문서·분석은 자동화하되 판단은 사람이 하도록 설계했습니다.</p>
    <div class="ba" data-r="3"><div class="b"><em>Before</em><p>테스트마다 데이터를 내려받아 Excel·PPT·메일을 오가며 <b>2명이 2일</b>씩 처리</p></div><div class="a"><em>After</em><p>요청부터 리포트까지 하나의 플랫폼에서 <b>1명이 1일 미만</b>으로</p></div></div>
@@ -483,16 +511,16 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
   </div>
  </div>
 </section>
-<section class="s wk" data-nav="works">
+<section class="s wk" id="governance" data-nav="works">
  <div class="in">
-  <div class="vis" data-r="2"><div class="card pk">
+  <div class="vis" data-r="2"><div class="card">
    <div class="fl">
     <div><small>데이터</small><p>JIRA 티켓·코멘트 · Target 액티비티</p></div><span>↓</span>
     <div class="on"><small>플랫폼</small><p>매일 자동 동기화 · 티켓 ↔ 액티비티 매핑</p></div><span>↓</span>
     <div><small>결과</small><p>리뷰 · 관리 · 보고 · AI 질의를 한 곳에서</p></div>
    </div></div></div>
   <div>
-   <p class="ey" data-r><i>WORK 02</i>AX 프로덕트</p>
+   <p class="ey" data-r><i>WORK 02</i>데이터 연결</p>
    <h2 class="h2" data-r>JIRA × Target<br><small>거버넌스 운영 효율화 플랫폼</small></h2>
    <p class="d" data-r="2">늘어나는 거버넌스 티켓을 같은 인력으로 처리하기 위해, AI보다 데이터 연결을 먼저 하고 그 위에 요약과 검색을 얹었습니다.</p>
    <div class="ba" data-r="3"><div class="b"><em>Before</em><p>티켓과 액티비티를 하나씩 대조하고, 관점을 바꿀 때마다 대시보드를 다시 제작</p></div><div class="a"><em>After</em><p><b>약 2.6만 개</b>를 자동 매핑하고 매일 동기화, 주간 보고 초안까지 자동 작성</p></div></div>
@@ -500,11 +528,11 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
   </div>
  </div>
 </section>
-<section class="s wk" data-nav="works">
+<section class="s wk" id="qa-toolkit" data-nav="works">
  <div class="in">
   <div class="vis" data-r="2"><div class="card"><div class="shot"><video data-src="ax/videos/intro.mp4" poster="ax/videos/intro.jpg" muted loop playsinline preload="none"></video></div></div><p class="cap">시연 영상 · 액티비티 정보는 가림 처리</p></div>
   <div>
-   <p class="ey" data-r><i>WORK 03</i>AX 프로덕트</p>
+   <p class="ey" data-r><i>WORK 03</i>비개발자를 위한 UX</p>
    <h2 class="h2" data-r>S.COM QA Toolkit<br><small>A/B 테스트 QA Chrome Extension</small></h2>
    <p class="d" data-r="2">개발자 도구 없이도 누구나 디자인 검수와 태깅 확인을 할 수 있도록, 사이드 패널 하나에 QA 작업을 모았습니다.</p>
    <div class="ba" data-r="3"><div class="b"><em>Before</em><p>요소·태깅을 확인할 때마다 개발자 도구를 열어야 해, 개발 지식 없이는 QA가 어려움</p></div><div class="a"><em>After</em><p>누구나 <b>클릭만으로</b> 검수·태깅 확인 · 사내 AX 공모전 <b>93팀 중 본선 10팀</b></p></div></div>
@@ -525,12 +553,11 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  </div>
 </section>
 <section class="s ct" id="contact" data-nav="contact">
- <div class="blob a" style="left:auto;right:-10vw"></div>
  <div class="in">
   <p class="ey" data-r style="justify-content:center">Contact</p>
-  <h2 class="h2" data-r style="margin-top:14px">감사합니다</h2>
+  <h2 class="h2" data-r style="margin-top:14px">함께 문제를 다시 들여다볼<br>기회를 기다리고 있습니다</h2>
   <p class="d" data-r="2">경력, 수상, 활동과 프로젝트별 상세 내용은 포트폴리오 사이트에서 확인할 수 있습니다.</p>
-  <div class="acts" data-r="3"><a class="btn cp" href="mailto:hseon326@gmail.com" data-copy="hseon326@gmail.com">hseon326@gmail.com</a><a class="btn sec" href="./">포트폴리오 사이트 →</a></div>
+  <div class="acts" data-r="3"><a class="btn cp" href="mailto:hseon326@gmail.com" data-copy="hseon326@gmail.com">hseon326@gmail.com</a><a class="btn sec" href="https://www.linkedin.com/in/%ED%9D%AC%EC%84%A0-%EC%9D%B4-219141268" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn sec" href="./">포트폴리오 사이트 →</a></div>
  </div>
 </section>
 </main>
