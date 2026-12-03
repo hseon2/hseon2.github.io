@@ -395,6 +395,17 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 .pidr li.r b{color:var(--p);font-weight:700}
 
 .facts .f em{color:var(--t3);font-size:12px;font-weight:600}
+/* readability pass for project pages */
+@media (min-width:761px){
+ .wk .in{grid-template-columns:1fr 1fr;gap:56px}
+ .pidr{margin-top:26px}
+ .pidr li{grid-template-columns:84px 1fr;gap:16px;padding:15px 0}
+ .pidr em{font-size:13px;font-weight:700;color:var(--t2)}
+ .pidr p{font-size:16px;line-height:1.6;color:var(--t1)}
+ .pidr li:not(.r) p{color:#333d4b}
+ .wk .rl{font-size:14.5px}
+}
+
 /* ================= MOBILE ================= */
 @media (max-width:760px){
  .s{padding:calc(76px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom))}
@@ -642,6 +653,11 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  .wk .shot .sc{height:19vh!important}
  .wk .shot>img{max-height:19vh!important}
  .wk .ey{margin-top:0}
+
+ .wk .pidr{gap:14px}
+ .wk .pidr em{font-size:12px;color:var(--t2)}
+ .wk .pidr p{font-size:14.5px;line-height:1.55;color:#333d4b}
+ .wk .pidr li.r p{color:var(--t1)}
 }
 @media (min-width:761px) and (max-height:780px){.ac li{padding:6px 0}.ac{margin-top:22px}.ac>div{padding:18px}
 
@@ -718,7 +734,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 </section>
 <section class="s wk" id="ringle" data-nav="works">
  <div class="in">
-  <div class="vis" data-r="2"><div class="card"><div class="shot"><img src="img/ringle/concept.jpg" alt="링글 서비스 콘셉트 장표"></div></div><p class="cap">서비스 콘셉트 장표</p></div>
+  <div class="vis" data-r="2"><div class="card"><div class="shot"><img src="img/story/ringle-upgrade.jpg" alt="Upgrade 복습 화면 기획 장표"></div></div><p class="cap">핵심 기능 ‘Upgrade 복습’ 화면 기획</p></div>
   <div>
    <p class="ey" data-r>Work 02 · 사용자 리서치 · 공모전</p>
    <h2 class="h2" data-r>링글 AI 튜터 개선안<small>‘실력 정체 구간’을 넘게 하는 표현 학습 구조</small></h2>
