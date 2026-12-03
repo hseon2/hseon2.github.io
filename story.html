@@ -415,6 +415,11 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 .chp .ct2{margin-top:12px}
 .ey+.h2,.ey+.h1{margin-top:16px}
 
+/* PIDR as blocks */
+.wk .pidr{border-top:0!important;display:grid;gap:8px}
+.wk .pidr li{background:var(--g1);border:0!important;border-radius:14px;padding:14px 18px!important}
+.wk .pidr li.r{background:var(--p1)}
+
 /* ================= MOBILE ================= */
 @media (max-width:760px){
  .s{padding:calc(76px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom))}
@@ -663,6 +668,16 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  .wk .shot>img{max-height:19vh!important}
  .wk .ey{margin-top:0}
 
+ .wk .pidr{gap:6px!important}
+ .wk .pidr li{padding:10px 14px!important;border-radius:12px}
+ .wk .pidr p{font-size:13.5px!important}
+ .wk .shot .sc{height:14vh!important}
+ .wk .shot>img{max-height:14vh!important}
+ .wk .vis{margin-bottom:16px!important}
+ .wk .pidr li{padding:9px 13px!important}
+ .wk .pidr em{margin-bottom:1px!important}
+ .wk .h2 small{font-size:14px!important}
+
  .ey,.chp .cn{height:27px!important;padding:0 11px!important;font-size:12.5px!important}
 
  .wk .pidr{gap:12px}
@@ -670,7 +685,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  .wk .pidr p{font-size:14.5px;line-height:1.55;color:#333d4b}
  .wk .pidr li.r p{color:var(--t1)}
 }
-@media (min-width:761px) and (max-height:780px){.pidr li{padding:11px 0!important}.pidr{margin-top:18px!important}.ac li{padding:6px 0}.ac{margin-top:22px}.ac>div{padding:18px}
+@media (min-width:761px) and (max-height:780px){.wk .pidr li{padding:9px 16px!important}.wk .pidr{gap:6px!important}.pidr{margin-top:18px!important}.ac li{padding:6px 0}.ac{margin-top:22px}.ac>div{padding:18px}
 
 }
 @media (max-width:760px) and (max-height:700px){.wk .vis{display:none!important}.pidr li:first-child{display:none}.rl{display:none}.awd{margin-top:6px}.wk .d{display:none!important}.about .dsc{display:none}.tm .aw{display:none}.tm li{padding-bottom:12px}.jn .dsc{display:none}.intro .hint{display:none}.stat li{padding:9px 0}.chp .d{display:none}.tm li{padding-bottom:10px}.ba .b{display:none}.ac li span{display:none}.kpi{display:none}.shot .sc{height:22vh}.wk .in{gap:20px}.tl li:nth-child(4){display:none}.h2{font-size:24px!important}}
@@ -705,9 +720,9 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
     <h2 class="h2" data-r>사람을 이해하는 공부에서 시작해<br>기획과 데이터로 넓혀 왔습니다</h2>
    </div>
    <div class="facts" data-r="3">
-    <div class="f"><em>Education</em><b>서울대학교</b><p>교육학 · 연합전공 정보문화학(HCI)</p></div>
-    <div class="f"><em>Career</em><b>링커리어 · 서비스 기획</b><p>인턴 → 정규직 · 신입/인턴 홈 기획·출시</p></div>
     <div class="f now"><em>Now</em><b>제일기획 · Data Analyst</b><p>디지털플랫폼1팀 · Samsung.com A/B 테스트·개인화</p></div>
+    <div class="f"><em>Career</em><b>링커리어 · 서비스 기획</b><p>인턴 → 정규직 · 신입/인턴 홈 기획·출시</p></div>
+    <div class="f"><em>Education</em><b>서울대학교</b><p>교육학 · 연합전공 정보문화학(HCI)</p></div>
     <div class="f"><em>Focus</em><div class="tg2"><span>A/B 테스트·분석</span><span>AX 프로덕트</span><span>서비스 기획</span></div></div>
    </div>
   </div>
@@ -782,9 +797,9 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
    <h2 class="h2" data-r>A/B 테스트 E2E 운영 플랫폼<small>운영 담당자의 업무 흐름을 하나의 서비스로</small></h2>
    <p class="rl" data-r>2025 — 2026 · 단독 기획·개발 · 프로세스 분석 · 분석 로직</p>
    <ul class="pidr" data-r="3">
-    <li><em>Problem</em><p>기간 산정·리포트마다 데이터를 재가공하고, 정보는 메일·Excel·PPT에 흩어짐</p></li>
-    <li><em>Insight</em><p>8단계로 쪼개 보니 시간이 분석이 아니라 <b>데이터 가공과 문서 작업</b>에 쓰이고 있었음</p></li>
-    <li><em>Decision</em><p>계산·문서·분석은 자동화하고, 개발 가능성·QA·세그먼트 설계는 <b>사람이 판단</b>하도록 경계 설정</p></li>
+    <li><em>Problem</em><p>테스트마다 데이터를 재가공하고, 정보는 메일·Excel·PPT에 분산</p></li>
+    <li><em>Insight</em><p>업무 8단계를 보니 시간이 분석보다 <b>데이터 가공·문서 작업</b>에 쓰임</p></li>
+    <li><em>Decision</em><p>계산·문서는 자동화하고, QA·세그먼트 설계는 <b>사람이 판단</b>하도록 설계</p></li>
     <li class="r"><em>Result</em><p>테스트 1건 <b>2명×2일 → 1명×1일 미만</b> · 하나의 플랫폼에서 처리</p></li>
    </ul>
    <div class="acts" data-r="4"><a class="btn" href="./#project-ab-ops" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
