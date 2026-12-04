@@ -432,6 +432,16 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 
 .about .ph{margin-top:28px}
 .mon,.nmk{display:none}
+.chp .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:72px;align-items:start}
+.chp .in>*{grid-column:1}
+.chp .jd{grid-column:2;grid-row:1 / span 5;align-self:center}
+.jd{list-style:none;border-top:1px solid #ffffff26}
+.jd li{padding:20px 0;border-bottom:1px solid #ffffff26}
+.jd b{display:block;font-size:17px;font-weight:700;color:#fff}
+.jd span{display:block;margin-top:6px;font-size:14.5px;line-height:1.55;color:#b0b8c1}
+.nx{display:inline-flex;align-items:center;gap:8px;margin-top:30px;justify-self:start;font-size:15px;font-weight:600;color:#fff;text-decoration:none;border-bottom:1px solid #ffffff55;padding-bottom:3px}
+.chp .in>.cn,.chp .in>.ct2{justify-self:start}
+.chp .nx i{display:inline-block!important;width:auto!important;height:auto!important;background:none!important;color:#fff!important;border-radius:0!important;margin:0!important;font-size:inherit!important;font-style:normal;transition:transform .2s}.nx:hover i{transform:translateX(4px)}
 /* ================= MOBILE ================= */
 @media (max-width:760px){
  .s{padding:calc(76px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom))}
@@ -711,6 +721,12 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  .wk .pidr li.r em{color:#ffffff8c!important}
  .wk .pidr p{font-size:14px!important;line-height:1.45}
  .about .ph{margin-top:18px;margin-bottom:18px}
+ .chp .in{display:block}
+ .chp .jd{margin-top:26px}
+ .jd li{padding:14px 0}
+ .jd b{font-size:15.5px}
+ .jd span{font-size:13.5px;margin-top:4px}
+ .nx{margin-top:22px;font-size:14px;display:inline-flex!important;flex-direction:row!important;flex-wrap:nowrap!important;white-space:nowrap;width:auto;gap:8px!important}
  .mini .pcn{display:none}
  .mini .mon{display:inline}
  .mini .bigt{font-size:min(21vw,100px)!important;line-height:.9!important;letter-spacing:-.05em!important}
@@ -755,7 +771,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
    <div>
     <p class="ey" data-r>About</p>
     <div class="ph" data-r><img src="photo.jpg" alt="이희선 프로필 사진"><div><b>이희선</b><span>Heeseon Lee</span></div></div>
-    <h2 class="h2" data-r>사람을 이해하는 공부에서 시작해<br>기획과 데이터로 넓혀 왔습니다</h2>
+    <h2 class="h2" data-r>안녕하세요,<br>기획하고 검증하는 이희선입니다</h2>
    </div>
    <div class="facts" data-r="3">
     <div class="f now"><em>Now</em><b>제일기획 · Data Analyst</b><p>디지털플랫폼1팀 · Samsung.com A/B 테스트·개인화</p></div>
@@ -769,7 +785,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 <section class="s jn" id="journey" data-nav="about">
  <div class="in">
   <p class="ey" data-r>Journey</p>
-  <h2 class="h2" data-r>교육에서 서비스로,<br>서비스에서 데이터로</h2>
+  <h2 class="h2" data-r>사람을 이해하는 공부에서 시작해<br>기획과 데이터로 넓혀 왔습니다</h2>
   <ol class="tm" data-r="2">
    <li><span class="yr">2021</span><div><b>교육 · HCI</b><p>교육학 · HCI 연합전공 · 교육 멘토링</p></div></li>
    <li><span class="yr">2022</span><div><b>에듀테크 기획</b><p>에듀테크 콘텐츠 기획 인턴</p><em class="aw">IT 서비스 기획 교육 우수 활동자</em></div></li>
@@ -783,14 +799,14 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  <div class="in">
   <p class="cn" data-r>Now · 2024.07 —</p>
   <p class="ct2" data-r>제일기획 · 디지털플랫폼1팀 · Data Analyst</p>
-  <h2 class="h2" data-r="2">제일기획에서<br>하고 있는 일</h2>
-  <p class="d" data-r="3">글로벌 91개 Samsung.com 사이트에서 가설을 세우고 A/B 테스트로 검증합니다. 감이 아닌 결과로 다음 기획을 정하는 법을 매일 익히고 있습니다.</p>
-  <ol class="vf" data-r="4">
-   <li><i>1</i><b>가설</b><span>UX Pain Point와 사용자 그룹 파악</span></li>
-   <li><i>2</i><b>설계</b><span>시나리오 · KPI · Guardrail</span></li>
-   <li><i>3</i><b>검증</b><span>Adobe Target 운영 · Analytics 분석</span></li>
-   <li><i>4</i><b>반영</b><span>결과를 다음 테스트와 기획으로</span></li>
-  </ol>
+  <h2 class="h2" data-r="2">글로벌 91개 Samsung.com의<br>A/B 테스트를 설계하고 운영합니다</h2>
+  <p class="d" data-r="3">가설 수립부터 결과 반영까지 전 과정을 맡고, 반복되는 운영 업무는 직접 서비스로 만들어 바꾸고 있습니다.</p>
+  <ul class="jd" data-r="4">
+   <li><b>실험 설계·운영</b><span>가설 · KPI · 가드레일 설계, Adobe Target 운영</span></li>
+   <li><b>결과 분석</b><span>Analytics로 성과를 검증해 다음 기획에 반영</span></li>
+   <li><b>AX</b><span>반복되는 운영 업무를 사내 서비스로</span></li>
+  </ul>
+  <a class="nx" href="#optix" data-r="5">이 과정에서 만든 서비스 <i>→</i></a>
  </div>
 </section>
 <section class="s wk" id="optix" data-nav="works">
