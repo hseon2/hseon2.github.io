@@ -478,6 +478,8 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 .s.about{align-items:flex-start!important;padding-top:calc(72px + 10vh)!important}
 .ab3{margin-top:0}
 .ck2{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--t3);margin-bottom:24px}
+.wk .in.noimg{grid-template-columns:minmax(0,720px)!important;display:grid}
+.ov{grid-template-columns:repeat(3,1fr)}
 /* ================= MOBILE ================= */
 @media (max-width:760px){
  .s{padding:calc(76px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom))}
@@ -860,9 +862,11 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
   <p class="ey" data-r>Works<span class="dt">.</span></p>
   <h2 class="h2" data-r>주요 프로젝트</h2>
   <div class="ov" data-r="2">
-   <a href="#optix" data-to="optix"><span class="on">Work 01<span class="dt">.</span></span><span class="om">내부 서비스 기획 · 제일기획</span><b>A/B 테스트 E2E 운영 플랫폼</b><p>운영 담당자의 업무 흐름을 하나의 서비스로</p><span class="or">테스트 1건 <b>2명×2일 → 1명×1일 미만</b></span><i>→</i></a>
-   <a href="#recruit-home" data-to="recruit-home"><span class="on">Work 02<span class="dt">.</span></span><span class="om">서비스 기획 · 링커리어</span><b>신입/인턴 홈</b><p>공채 준비 시기별 합격 콘텐츠를 한 곳에 모은 채용홈</p><span class="or"><b>출시 후 현재까지 운영 중</b></span><i>→</i></a>
-   <a href="#ringle" data-to="ringle"><span class="on">Work 03<span class="dt">.</span></span><span class="om">사용자 리서치 · 공모전</span><b>링글 AI 튜터 개선안</b><p>‘실력 정체 구간’을 넘게 하는 표현 학습 구조</p><span class="or">181팀 중 <b>본선 14팀</b></span><i>→</i></a>
+   <a href="#optix" data-to="optix"><span class="on">Work 01<span class="dt">.</span></span><span class="om">내부 서비스 기획 · 제일기획</span><b>A/B 테스트 E2E 운영 플랫폼</b><span class="or">테스트 1건 <b>2명×2일 → 1명×1일 미만</b></span><i>→</i></a>
+   <a href="#governance" data-to="governance"><span class="on">Work 02<span class="dt">.</span></span><span class="om">내부 서비스 기획 · 제일기획</span><b>A/B 테스트 거버넌스 플랫폼</b><span class="or"><b>약 2.6만 개 자동 매핑</b> · 매일 동기화</span><i>→</i></a>
+   <a href="#qa-toolkit" data-to="qa-toolkit"><span class="on">Work 03<span class="dt">.</span></span><span class="om">AX 공모전 · 제일기획</span><b>S.COM QA Toolkit</b><span class="or">사내 AX 공모전 <b>본선 10팀</b></span><i>→</i></a>
+   <a href="#recruit-home" data-to="recruit-home"><span class="on">Work 04<span class="dt">.</span></span><span class="om">서비스 기획 · 링커리어</span><b>신입/인턴 홈</b><span class="or"><b>출시 후 현재까지 운영 중</b></span><i>→</i></a>
+   <a href="#ringle" data-to="ringle"><span class="on">Work 05<span class="dt">.</span></span><span class="om">사용자 리서치 · 공모전</span><b>링글 AI 튜터 개선안</b><span class="or">181팀 중 <b>본선 14팀</b></span><i>→</i></a>
   </div>
  </div>
 </section>
@@ -883,11 +887,43 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
   </div>
  </div>
 </section>
+<section class="s wk" id="governance" data-nav="works">
+ <div class="in noimg">
+  <div>
+   <p class="ey" data-r><b>Work 02<span class="dt">.</span></b><span class="mt">내부 서비스 기획 · 제일기획</span></p>
+   <h2 class="h2" data-r>A/B 테스트 거버넌스 플랫폼<small>해외 법인 테스트의 리뷰·관리·보고를 한 곳에서</small></h2>
+   <p class="rl" data-r>2026 · 기획 · 설계 · 개발 · 운영 · JIRA × Adobe Target</p>
+   <ul class="pidr" data-r="3">
+    <li><em>Problem</em><p>거버넌스 티켓은 2년간 <b>1.5배</b> 늘었지만, 티켓과 액티비티는 수작업으로 대조</p></li>
+    <li><em>Insight</em><p>AI 기능보다 <b>데이터 연결이 먼저</b> — 흩어진 정보부터 하나로 묶어야 함</p></li>
+    <li><em>Decision</em><p>티켓 ↔ 액티비티 <b>자동 매핑</b> 위에 데일리 리뷰·주간 보고·AI 검색을 구성</p></li>
+    <li class="r"><em>Result</em><p><b>약 2.6만 개 자동 매핑</b> · 매일 자동 동기화</p></li>
+   </ul>
+   <div class="acts" data-r="4"><a class="btn" href="./#project-ab-governance" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
+  </div>
+ </div>
+</section>
+<section class="s wk" id="qa-toolkit" data-nav="works">
+ <div class="in noimg">
+  <div>
+   <p class="ey" data-r><b>Work 03<span class="dt">.</span></b><span class="mt">AX 공모전 · 제일기획</span></p>
+   <h2 class="h2" data-r>S.COM QA Toolkit<small>개발자 도구 없이 클릭만으로 하는 A/B 테스트 QA</small></h2>
+   <p class="rl" data-r>2026 · 기획 · UX 설계 · 개발 · Chrome Extension</p>
+   <ul class="pidr" data-r="3">
+    <li><em>Problem</em><p>QA마다 개발자 도구를 오가며 요소·태깅을 찾는 수작업 반복</p></li>
+    <li><em>Insight</em><p>개발 지식이 없으면 <b>QA 자체가 어려운 구조</b></p></li>
+    <li><em>Decision</em><p>QA 모드·태깅 확인·태깅 사전을 <b>사이드 패널 3개 탭</b>으로 통합</p></li>
+    <li class="r"><em>Result</em><p>사내 AX 공모전 93팀 중 <b>본선 10팀</b></p></li>
+   </ul>
+   <div class="acts" data-r="4"><a class="btn" href="./#award-ax" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
+  </div>
+ </div>
+</section>
 <section class="s wk" id="recruit-home" data-nav="works">
  <div class="in">
   <div class="vis" data-r="2"><div class="card"><div class="shot"><div class="sc"><img src="img/linkareer/live-pc.jpg" alt="링커리어 신입/인턴 홈 출시 화면"></div></div></div><p class="cap">실제 출시 화면</p></div>
   <div>
-   <p class="ey" data-r><b>Work 02<span class="dt">.</span></b><span class="mt">서비스 기획 · 링커리어</span></p>
+   <p class="ey" data-r><b>Work 04<span class="dt">.</span></b><span class="mt">서비스 기획 · 링커리어</span></p>
    <h2 class="h2" data-r>신입/인턴 홈<small>공채 준비 시기별 합격 콘텐츠를 한 곳에 모은 채용홈</small></h2>
    <p class="rl" data-r>2024.04 — 06 · 기획 전담 · 리서치 · 화면설계서</p>
    <ul class="pidr" data-r="3">
@@ -904,7 +940,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  <div class="in">
   <div class="vis" data-r="2"><div class="card"><div class="shot"><img src="img/story/ringle-upgrade.jpg" alt="Upgrade 복습 화면 기획 장표"></div></div><p class="cap">핵심 기능 ‘Upgrade 복습’ 화면 기획</p></div>
   <div>
-   <p class="ey" data-r><b>Work 03<span class="dt">.</span></b><span class="mt">사용자 리서치 · 공모전</span></p>
+   <p class="ey" data-r><b>Work 05<span class="dt">.</span></b><span class="mt">사용자 리서치 · 공모전</span></p>
    <h2 class="h2" data-r>링글 AI 튜터 개선안<small>‘실력 정체 구간’을 넘게 하는 표현 학습 구조</small></h2>
    <p class="rl" data-r>2025.12 — 2026.03 · 2인 팀 · 리서치 · 문제 정의 · 서비스 기획</p>
    <ul class="pidr" data-r="3">
@@ -914,18 +950,6 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
     <li class="r"><em>Result</em><p>181팀 중 <b>본선 14팀</b></p></li>
    </ul>
    <div class="acts" data-r="4"><a class="btn" href="./#project-ringle" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
-  </div>
- </div>
-</section>
-<section class="s gr more" id="more" data-nav="works">
- <div class="in">
-  <p class="ey" data-r>More projects<span class="dt">.</span></p>
-  <h2 class="h2" data-r>그 밖의 프로젝트</h2>
-  <div class="mp" data-r="2">
-   <a href="./#project-linkareer-mentor" target="_blank" rel="noopener"><span class="yr">2024 · 링커리어</span><b>멘토 게시판 개선</b><p>CMS 데이터·정책 분석으로 신규 멘토가 활동하지 않는 원인을 찾아 온보딩 UX 개선</p><i>↗</i></a>
-   <a href="./#award-flink" target="_blank" rel="noopener"><span class="yr">2023 · 공모전 대상</span><b>F:Link</b><p>설문·인터뷰로 피드백 니즈를 확인하고 기획한 기업문화 앱, 일반부문 대상</p><i>↗</i></a>
-   <a href="./#project-ab-governance" target="_blank" rel="noopener"><span class="yr">2026 · 제일기획</span><b>A/B 테스트 거버넌스 플랫폼</b><p>해외 법인 티켓과 액티비티 약 2.6만 개를 자동 매핑해 리뷰·보고를 한 곳에서</p><i>↗</i></a>
-   <a href="./#award-ax" target="_blank" rel="noopener"><span class="yr">2026 · AX Champion</span><b>S.COM QA Toolkit</b><p>비개발자도 클릭만으로 QA하는 확장 프로그램, 사내 공모전 93팀 중 본선 10팀</p><i>↗</i></a>
   </div>
  </div>
 </section>
