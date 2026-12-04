@@ -431,6 +431,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 .tm li.hl .aw{color:var(--t1)}
 
 .about .ph{margin-top:28px}
+.mon,.nmk{display:none}
 /* ================= MOBILE ================= */
 @media (max-width:760px){
  .s{padding:calc(76px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom))}
@@ -710,6 +711,10 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  .wk .pidr li.r em{color:#ffffff8c!important}
  .wk .pidr p{font-size:14px!important;line-height:1.45}
  .about .ph{margin-top:18px;margin-bottom:18px}
+ .mini .pcn{display:none}
+ .mini .mon{display:inline}
+ .mini .bigt{font-size:min(27vw,128px)!important;line-height:.88!important;letter-spacing:-.055em!important}
+ .mini .nmk{display:block;margin-top:16px;font-size:15px;font-weight:600;color:var(--t2)}
  .tm .aw+.ln{display:inline-block!important;margin-left:10px!important}
  .tm li{padding-bottom:10px!important}
  .wk .in>div:not(.vis){position:relative}
@@ -738,7 +743,8 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 <section class="s intro mini" id="intro" data-nav="intro">
  <div class="in">
   <p class="ck" data-r>Portfolio 2026</p>
-  <div class="bigt" data-r>HEESEON<br>LEE<i>.</i></div>
+  <div class="bigt" data-r><span class="pcn">HEESEON<br>LEE<i>.</i></span><span class="mon">HEE<br>SEON<i>.</i></span></div>
+  <p class="nmk" data-r>이희선 · Heeseon Lee</p>
   <p class="tg1" data-r="2">익숙한 문제도 다시 들여다보고,<br><b>직접 변화를 만드는</b> 기획자</p>
  </div>
  <div class="mf"><span>Service Planning · Data | Cheil Worldwide</span><span class="sc2">Scroll ↓</span></div>
@@ -782,10 +788,10 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
    <h2 class="h2" data-r>신입/인턴 홈<small>공채 준비 시기별 합격 콘텐츠를 한 곳에 모은 채용홈</small></h2>
    <p class="rl" data-r>2024.04 — 06 · 기획 전담 · 리서치 · 화면설계서</p>
    <ul class="pidr" data-r="3">
-    <li><em>Problem</em><p>‘채용’ 검색에 공고가 노출되지 않고, 25세 이상 유입이 적음</p></li>
-    <li><em>Insight</em><p>경쟁사 유저는 ‘채용’, 링커리어 유저는 ‘자소서’를 검색 · 인터뷰 6명은 <b>공채 일정과 준비 시기를 제때 챙기는 것</b>을 가장 중요하게 여김</p></li>
-    <li><em>Decision</em><p>경쟁사와 같은 ‘공고의 양’ 대신, 경쟁사의 약점인 <b>합격 콘텐츠를 전면에</b> 둔 구조로 재기획</p></li>
-    <li class="r"><em>Result</em><p>PC·MO·CMS 화면설계서 전담 · <b>출시 후 현재까지 운영 중</b></p></li>
+    <li><em>Problem</em><p>신입 취준생 유입이 적고, ‘채용’ 검색에서 존재감이 없음</p></li>
+    <li><em>Insight</em><p>우리 강점은 합격 콘텐츠 · 취준생은 <b>공채 시기에 맞춰</b> 준비함</p></li>
+    <li><em>Decision</em><p>공고 수 경쟁 대신 <b>시기별 합격 콘텐츠</b>를 모은 채용홈</p></li>
+    <li class="r"><em>Result</em><p><b>출시 후 현재까지 운영 중</b></p></li>
    </ul>
    <div class="acts" data-r="4"><a class="btn" href="./#project-linkareer-recruit-home" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
   </div>
@@ -799,10 +805,10 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
    <h2 class="h2" data-r>링글 AI 튜터 개선안<small>‘실력 정체 구간’을 넘게 하는 표현 학습 구조</small></h2>
    <p class="rl" data-r>2025.12 — 2026.03 · 2인 팀 · 리서치 · 문제 정의 · 서비스 기획</p>
    <ul class="pidr" data-r="3">
-    <li><em>Problem</em><p>AI 스피킹 시장에서 링글 AI의 핵심 타깃을 다시 정의해야 하는 과제</p></li>
-    <li><em>Insight</em><p>서베이 105명 · 인터뷰 11명 결과, <b>실전 목적 학습자</b>일수록 성과 체감에 불만</p></li>
-    <li><em>Decision</em><p>더 많이 말하게 하는 대신 <b>표현 확장과 복습</b> 중심으로 재설계</p></li>
-    <li class="r"><em>Result</em><p>181팀 중 <b>본선 14팀</b> · 시장 공략 범위를 먼저 맞춰야 한다는 회고</p></li>
+    <li><em>Problem</em><p>실전 목적 학습자는 AI와 말해도 <b>실력이 는다는 체감</b>이 부족</p></li>
+    <li><em>Insight</em><p>서베이 105명·인터뷰 11명 → 원인은 <b>표현을 넓히고 체화하지 못하는 것</b></p></li>
+    <li><em>Decision</em><p>말하기 양 대신 <b>표현 확장과 복습</b> 중심으로 재설계</p></li>
+    <li class="r"><em>Result</em><p>181팀 중 <b>본선 14팀</b></p></li>
    </ul>
    <div class="acts" data-r="4"><a class="btn" href="./#project-ringle" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
   </div>
@@ -830,10 +836,10 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
    <h2 class="h2" data-r>A/B 테스트 E2E 운영 플랫폼<small>운영 담당자의 업무 흐름을 하나의 서비스로</small></h2>
    <p class="rl" data-r>2025 — 2026 · 단독 기획·개발 · 프로세스 분석 · 분석 로직</p>
    <ul class="pidr" data-r="3">
-    <li><em>Problem</em><p>테스트마다 데이터를 재가공하고, 정보는 메일·Excel·PPT에 분산</p></li>
-    <li><em>Insight</em><p>업무 8단계를 보니 시간이 분석보다 <b>데이터 가공·문서 작업</b>에 쓰임</p></li>
-    <li><em>Decision</em><p>계산·문서는 자동화하고, QA·세그먼트 설계는 <b>사람이 판단</b>하도록 설계</p></li>
-    <li class="r"><em>Result</em><p>테스트 1건 <b>2명×2일 → 1명×1일 미만</b> · 하나의 플랫폼에서 처리</p></li>
+    <li><em>Problem</em><p>테스트마다 데이터 재가공 · 정보는 메일·Excel·PPT에 흩어짐</p></li>
+    <li><em>Insight</em><p>시간 대부분이 분석이 아닌 <b>가공·문서 작업</b>에 쓰임</p></li>
+    <li><em>Decision</em><p>계산·문서는 자동화, QA·세그먼트는 <b>사람이 판단</b></p></li>
+    <li class="r"><em>Result</em><p>테스트 1건 <b>2명×2일 → 1명×1일 미만</b></p></li>
    </ul>
    <div class="acts" data-r="4"><a class="btn" href="./#project-ab-ops" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
   </div>
