@@ -484,6 +484,10 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 .tm p.og{color:var(--t1);font-weight:600}
 .tm p.og+p{margin-top:2px}
 .btn.sec.cp.done{background:var(--t1)!important;color:#fff!important}
+.s{overflow-y:auto!important;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;align-items:flex-start!important}
+.s::-webkit-scrollbar{display:none}
+.s>.in{margin-top:auto;margin-bottom:auto}
+.s.about>.in{margin-top:0}
 /* ================= MOBILE ================= */
 @media (max-width:760px){
  .s{padding:calc(76px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom))}
@@ -691,6 +695,9 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  .tm .yr{margin-bottom:3px}
  .tm b{display:block;margin-bottom:3px}
  .jn .tm{margin-top:28px!important}
+ .tm p{font-size:13.5px!important;line-height:1.5!important}
+ .tm b{font-size:16px!important}
+ .tm .yr{font-size:13px!important}
  .bx{padding:18px 20px!important;line-height:1.75!important}
  .st{margin-top:24px!important}
  .ey,.chp .cn{font-size:32px!important}
@@ -873,11 +880,12 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
   <p class="cn" data-r><b>Now<span class="dt">.</span></b></p>
   <p class="ct2" data-r>2024.07 — · 제일기획 · 디지털플랫폼1팀 · Data Analyst</p>
   <h2 class="h2" data-r="2">현재, 제일기획에서 글로벌 91개 커머스의<br>A/B 테스트를 설계·운영하고 있습니다</h2>
-  <p class="d" data-r="3">가설 수립부터 결과 반영까지 전 과정을 맡고, 반복되는 운영 업무는 직접 서비스로 만들어 바꾸고 있습니다.</p>
+  <p class="d" data-r="3">테스트 기획, 운영 및 성과 분석을 진행하며, 반복 업무는 AX 프로덕트로 개선하고 있습니다.</p>
   <ul class="jd" data-r="4">
-   <li><b>실험 설계·운영</b><span>가설 · KPI · 가드레일 설계, Adobe Target 운영</span></li>
-   <li><b>결과 분석</b><span>Analytics로 성과를 검증해 다음 기획에 반영</span></li>
-   <li><b>AX</b><span>반복되는 운영 업무를 사내 서비스로</span></li>
+   <li><b>테스트 기획·운영</b><span>91개 사이트 A/B 테스트·개인화 · Adobe Target</span></li>
+   <li><b>성과 분석·리포팅</b><span>본사 대상 결과 분석 · Adobe Analytics · Contentsquare</span></li>
+   <li><b>글로벌 협업</b><span>본사·해외 법인 커뮤니케이션 · JIRA · Confluence</span></li>
+   <li><b>AX 프로덕트</b><span>반복 운영 업무를 사내 서비스로 기획·개발</span></li>
   </ul>
  </div>
 </section>
@@ -1005,7 +1013,8 @@ $('dots').innerHTML=S.map((s,i)=>`<button aria-label="${i+1}번째 페이지"></
 const DT=[...$('dots').children];DT.forEach((d,i)=>d.onclick=()=>go(i));
 const MN=[...document.querySelectorAll('#mn a')];
 const place=()=>S.forEach((s,k)=>{const d=k-cur;s.style.transform=`translateY(${d*100}%)`;s.style.visibility=Math.abs(d)>1?'hidden':''});
-const go=i=>{i=Math.max(0,Math.min(S.length-1,i));if(i===cur)return;cur=i;busy=Date.now();upd()};
+const go=i=>{i=Math.max(0,Math.min(S.length-1,i));if(i===cur)return;const t=S[i];t.scrollTop=i>cur?0:t.scrollHeight;cur=i;busy=Date.now();upd()};
+const cs=()=>{const c=S[cur];return{up:c.scrollTop>1,dn:c.scrollTop+c.clientHeight<c.scrollHeight-1}};
 document.querySelectorAll('[data-to]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=$(a.dataset.to);if(t)go(S.indexOf(t))}));
 const upd=()=>{place();
  document.querySelectorAll('video[data-src]').forEach(v=>{const on=v.closest('.s')===S[cur];if(on){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else if(v.src)v.pause()});
@@ -1015,14 +1024,16 @@ const upd=()=>{place();
  MN.forEach(a=>a.classList.toggle('on',(a.dataset.n||a.getAttribute('href').slice(1))===S[cur].dataset.nav));
  try{history.replaceState(null,'',S[cur].id?'#'+S[cur].id:location.pathname+location.search)}catch(e){}};
 let wt,acc=0,armed=true,last=0;
-addEventListener('wheel',e=>{e.preventDefault();const d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX,a=Math.abs(d);
+addEventListener('wheel',e=>{const d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX,a=Math.abs(d),c=cs();
+ if((d>0&&c.dn)||(d<0&&c.up)){armed=false;last=a;clearTimeout(wt);wt=setTimeout(()=>{armed=true;acc=0;last=0},140);return}
+ e.preventDefault();
  clearTimeout(wt);wt=setTimeout(()=>{armed=true;acc=0;last=0},90);
  if(!armed&&a>last*1.8&&a>15&&Date.now()-busy>260){armed=true;acc=0}
  last=a;if(!armed||Date.now()-busy<260)return;acc+=d;if(Math.abs(acc)>14){armed=false;go(cur+(acc>0?1:-1))}},{passive:false});
-let ty=null;
-addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
-addEventListener('touchmove',e=>{if(!e.target.closest('a,button'))e.preventDefault()},{passive:false});
-addEventListener('touchend',e=>{if(ty===null)return;const d=ty-e.changedTouches[0].clientY;ty=null;if(Math.abs(d)>36&&Date.now()-busy>250)go(cur+(d>0?1:-1))});
+let ty=null,te=null;
+addEventListener('touchstart',e=>{ty=e.touches[0].clientY;te=cs()},{passive:true});
+addEventListener('touchmove',e=>{const c=S[cur];if(c.scrollHeight>c.clientHeight+2)return;if(!e.target.closest('a,button'))e.preventDefault()},{passive:false});
+addEventListener('touchend',e=>{if(ty===null)return;const d=ty-e.changedTouches[0].clientY;ty=null;if(Math.abs(d)<=36||Date.now()-busy<=250)return;if(d>0&&te&&te.dn)return;if(d<0&&te&&te.up)return;go(cur+(d>0?1:-1))});
 addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' ','ArrowRight'].includes(e.key)){e.preventDefault();go(cur+1)}else if(['ArrowUp','PageUp','ArrowLeft'].includes(e.key)){e.preventDefault();go(cur-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1)});
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();document.body.classList.remove('mo');go(S.indexOf(t))}}));
 $('totop').onclick=()=>go(0);$('hup').onclick=()=>go(0);
@@ -1030,23 +1041,6 @@ $('hb').onclick=e=>{e.stopPropagation();document.body.classList.toggle('mo')};
 document.addEventListener('click',e=>{if(!e.target.closest('#mn,#hb'))document.body.classList.remove('mo')});
 document.querySelectorAll('a.cp').forEach(a=>a.addEventListener('click',e=>{if(!navigator.clipboard)return;e.preventDefault();const t0=a.textContent;navigator.clipboard.writeText(a.dataset.copy).then(()=>{a.classList.add('done');a.textContent='복사됐어요';setTimeout(()=>{a.classList.remove('done');a.textContent=t0},1600)}).catch(()=>{location.href=a.href})}));
 {const t=location.hash&&document.querySelector(location.hash),i=S.indexOf(t);if(i>0)cur=i;S.forEach(s=>s.style.transition='none');upd();requestAnimationFrame(()=>requestAnimationFrame(()=>S.forEach(s=>s.style.transition='')))}
-</script>
-<script>
-(function(){
- function fit(){
-  document.querySelectorAll('.s > .in').forEach(function(el){
-   el.style.zoom='';
-   var sec=el.parentElement,cs=getComputedStyle(sec);
-   var avail=sec.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
-   var h=el.scrollHeight;
-   if(h>avail+1){el.style.zoom=Math.max(.72,(avail/h)).toFixed(3);}
-  });
- }
- window.addEventListener('load',fit);window.addEventListener('resize',fit);
- if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
- document.querySelectorAll('img').forEach(function(i){i.addEventListener('load',fit)});
- fit();
-})();
 </script>
 </body>
 </html>
