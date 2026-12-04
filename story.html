@@ -488,6 +488,43 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 .s::-webkit-scrollbar{display:none}
 .s>.in{margin-top:auto;margin-bottom:auto}
 .s.about>.in{margin-top:0}
+/* ref-style: uppercase labels */
+.ey,.chp .cn{font-size:clamp(26px,2.3vw,34px)!important;letter-spacing:.01em!important;font-weight:800!important}
+.wk .ey{font-size:clamp(22px,1.9vw,28px)!important}
+/* ABOUT ME */
+.abg{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;margin-top:34px}
+.abc h3{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--t3);margin-bottom:12px}
+.abc h3.mt3{margin-top:26px}
+.xl{list-style:none;border-top:1px solid var(--g3)}
+.xl li{display:grid;grid-template-columns:150px 1fr;column-gap:16px;padding:12px 0;border-bottom:1px solid var(--g3)}
+.xl .dt2{grid-row:span 2;font-size:13px;font-weight:600;color:var(--t3);font-variant-numeric:tabular-nums;padding-top:2px}
+.xl b{font-size:15.5px;font-weight:700;color:var(--t1)}
+.xl .rl2{font-size:13.5px;color:var(--t2);margin-top:2px}
+.xl li.now .dt2{color:var(--p)}
+.tl2{display:flex;flex-wrap:wrap;gap:6px}
+.tl2 span{height:30px;display:inline-flex;align-items:center;padding:0 11px;border-radius:8px;background:var(--g2);font-size:12.5px;font-weight:500;color:var(--t2)}
+/* WORK cards */
+.wc{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:30px}
+.wc a{display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.wc .th{display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px var(--g3)}
+.wc .th img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .35s}
+.wc a:hover .th img{transform:scale(1.04)}
+.wc .th.tx{display:grid;place-items:center;background:var(--t1);box-shadow:none}
+.wc .th.tx em{font-style:normal;font-size:17px;font-weight:800;letter-spacing:-.02em;color:#fff}
+.wc a:nth-child(3) .th.tx{background:var(--y)}.wc a:nth-child(3) .th.tx em{color:var(--t1)}
+.wc .cn2{margin-top:12px;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--t3)}
+.wc b{margin-top:4px;font-size:15px;font-weight:700;line-height:1.35;color:var(--t1)}
+.wc .mt2{margin-top:4px;font-size:12.5px;color:var(--t3)}
+/* PROJECT list */
+.pl{list-style:none;margin-top:28px;border-top:1px solid var(--g3);max-width:860px}
+.pl li>a,.pl li>div{display:grid;grid-template-columns:1fr auto 56px 20px;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--g3);text-decoration:none;color:inherit}
+.pl li>div{grid-template-columns:1fr auto 56px 20px}
+.pl .pt b{display:block;font-size:15.5px;font-weight:700;color:var(--t1)}
+.pl .po{display:block;margin-top:2px;font-size:13px;color:var(--t3)}
+.pl .pg{font-size:13px;color:var(--t2);text-align:right}
+.pl .py{font-size:13px;font-weight:600;color:var(--t3);text-align:right;font-variant-numeric:tabular-nums}
+.pl i{font-style:normal;color:var(--t4)}
+.pl a:hover b{text-decoration:underline;text-underline-offset:3px}
 /* ================= MOBILE ================= */
 @media (max-width:760px){
  .s{padding:calc(76px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom))}
@@ -796,6 +833,32 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  .wk .pidr li.r em{color:#ffffff8c!important}
  .wk .pidr p{font-size:14px!important;line-height:1.45}
  .about .ph{margin-top:18px;margin-bottom:18px}
+ .ey,.chp .cn{font-size:24px!important}
+ .wk .ey{font-size:21px!important}
+ .abg{display:block;margin-top:22px}
+ .abc+.abc{margin-top:24px}
+ .abc h3{font-size:11.5px;margin-bottom:8px}
+ .abc h3.mt3{margin-top:20px}
+ .xl li{grid-template-columns:1fr;padding:10px 0}
+ .xl .dt2{grid-row:auto;font-size:12px;padding:0}
+ .xl b{font-size:15px;margin-top:2px}
+ .xl .rl2{font-size:13px}
+ .tl2 span{height:28px;font-size:12px;padding:0 10px}
+ .wc{grid-template-columns:1fr;gap:10px;margin-top:20px}
+ .wc a{display:grid;grid-template-columns:96px 1fr;column-gap:14px;align-items:center}
+ .wc .th{grid-row:span 3;aspect-ratio:4/3;border-radius:10px}
+ .wc .th.tx em{font-size:12px}
+ .wc .cn2{margin-top:0;font-size:10.5px}
+ .wc b{font-size:14.5px;margin-top:2px}
+ .wc .mt2{font-size:12px;margin-top:2px}
+ .pl{margin-top:20px}
+ .pl li>a,.pl li>div{grid-template-columns:1fr 40px;row-gap:4px;column-gap:10px;padding:13px 0}
+ .pl .pt{grid-column:1}
+ .pl .py{grid-column:2;grid-row:1;align-self:start;font-size:12px}
+ .pl .pg{grid-column:1;text-align:left;font-size:12px;color:var(--t3)}
+ .pl i{display:none}
+ .pl .pt b{font-size:14.5px}
+ .pl .po{font-size:12.5px}
  .ab3{display:block;margin-top:0}
  .s.about{padding-top:calc(76px + 4vh + env(safe-area-inset-top))!important}
  .ab3 .pp{width:120px;height:120px;border-radius:22px}
@@ -862,22 +925,35 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  </div>
  <div class="mf"><span>Service Planning · Data | Cheil Worldwide</span><span class="sc2">Scroll ↓</span></div>
 </section>
-<section class="s jn" id="journey" data-nav="about">
+<section class="s abm" id="journey" data-nav="about">
  <div class="in">
-  <p class="ey" data-r>Journey<span class="dt">.</span></p>
+  <p class="ey" data-r>ABOUT ME</p>
   <h2 class="h2" data-r>사람을 이해하는 공부에서 시작해<br>기획으로 관심을 넓혀왔습니다</h2>
-  <ol class="tm" data-r="2">
-   <li><span class="yr">2021</span><div><b>교육 · HCI</b><p class="og">서울대학교 교육학 · HCI 연합전공</p><p>진로·진학 멘토링 · 교육 봉사</p></div></li>
-   <li><span class="yr">2022</span><div><b>에듀테크 기획</b><p class="og">드림베이스 · 슬링(ORZO) 인턴</p><p>학습 콘텐츠 기획 · ‘가벼운 모의고사’ 32권 출시</p></div></li>
-   <li><span class="yr">2023</span><div><b>웹 서비스 기획</b><p class="og">지원센터큐 서비스 기획 · 멋쟁이사자처럼</p><p>학생 관리 웹 서비스 화면설계 · 공모전 대상</p></div></li>
-   <li><span class="yr">2024</span><div><b>채용 플랫폼 기획</b><p class="og">링커리어 기획팀 · 인턴 → 정규직</p><p>신입/인턴 홈 출시 · 멘토 게시판 개선</p></div></li>
-   <li class="hl"><span class="yr">2024.07</span><div><b>데이터 · AX</b><p class="og">제일기획 디지털플랫폼1팀 · Data Analyst</p><p>Samsung.com A/B 테스트 · AX 프로덕트 기획</p></div></li>
-  </ol>
+  <div class="abg" data-r="2">
+   <div class="abc">
+    <h3>Experience</h3>
+    <ul class="xl">
+     <li class="now"><span class="dt2">2024.07 — 현재</span><b>제일기획</b><span class="rl2">디지털플랫폼1팀 · Data Analyst</span></li>
+     <li><span class="dt2">2024.01 — 2024.06</span><b>링커리어</b><span class="rl2">기획팀 · 서비스 기획 · 인턴 → 정규직</span></li>
+     <li><span class="dt2">2023.03 — 2023.09</span><b>지원센터큐</b><span class="rl2">온라인사업팀 · 서비스 기획 · 파트타임</span></li>
+     <li><span class="dt2">2022.12 — 2023.02</span><b>슬링</b><span class="rl2">ORZO Squad · 학습콘텐츠 매니저 · 인턴</span></li>
+     <li><span class="dt2">2022.01 — 2022.03</span><b>드림베이스</b><span class="rl2">PM 어시스턴트 · 인턴</span></li>
+    </ul>
+   </div>
+   <div class="abc">
+    <h3>Education</h3>
+    <ul class="xl">
+     <li><span class="dt2">2019.03 — 2024.08</span><b>서울대학교</b><span class="rl2">교육학 · 연합전공 정보문화학(HCI)</span></li>
+    </ul>
+    <h3 class="mt3">Tools</h3>
+    <div class="tl2"><span>Adobe Target</span><span>Adobe Analytics</span><span>Contentsquare</span><span>Tableau</span><span>SQL</span><span>JIRA · Confluence</span><span>Figma</span><span>Claude Code</span><span>Python · FastAPI</span><span>React · TypeScript</span></div>
+   </div>
+  </div>
  </div>
 </section>
 <section class="s chp" id="cheil" data-nav="works">
  <div class="in">
-  <p class="cn" data-r><b>Now<span class="dt">.</span></b></p>
+  <p class="cn" data-r><b>NOW</b></p>
   <p class="ct2" data-r>2024.07 — · 제일기획 · 디지털플랫폼1팀 · Data Analyst</p>
   <h2 class="h2" data-r="2">현재, 제일기획에서 글로벌 91개 커머스의<br>A/B 테스트를 설계·운영하고 있습니다</h2>
   <p class="d" data-r="3">테스트 기획, 운영 및 성과 분석을 진행하며, 반복 업무는 AX 프로덕트로 개선하고 있습니다.</p>
@@ -891,14 +967,14 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 </section>
 <section class="s gr ovw" id="works" data-nav="works">
  <div class="in">
-  <p class="ey" data-r>Works<span class="dt">.</span></p>
+  <p class="ey" data-r>WORK</p>
   <h2 class="h2" data-r>주요 프로젝트</h2>
-  <div class="ov" data-r="2">
-   <a href="#optix" data-to="optix"><span class="on">Work 01<span class="dt">.</span></span><span class="om">내부 서비스 기획 · 제일기획</span><b>A/B 테스트 E2E 운영 플랫폼</b><span class="or">테스트 1건 <b>2명×2일 → 1명×1일 미만</b></span><i>→</i></a>
-   <a href="#governance" data-to="governance"><span class="on">Work 02<span class="dt">.</span></span><span class="om">내부 서비스 기획 · 제일기획</span><b>A/B 테스트 거버넌스 플랫폼</b><span class="or"><b>약 2.6만 개 자동 매핑</b> · 매일 동기화</span><i>→</i></a>
-   <a href="#qa-toolkit" data-to="qa-toolkit"><span class="on">Work 03<span class="dt">.</span></span><span class="om">AX 공모전 · 제일기획</span><b>S.COM QA Toolkit</b><span class="or">사내 AX 공모전 <b>본선 10팀</b></span><i>→</i></a>
-   <a href="#recruit-home" data-to="recruit-home"><span class="on">Work 04<span class="dt">.</span></span><span class="om">서비스 기획 · 링커리어</span><b>신입/인턴 홈</b><span class="or"><b>출시 후 현재까지 운영 중</b></span><i>→</i></a>
-   <a href="#ringle" data-to="ringle"><span class="on">Work 05<span class="dt">.</span></span><span class="om">사용자 리서치 · 공모전</span><b>링글 AI 튜터 개선안</b><span class="or">181팀 중 <b>본선 14팀</b></span><i>→</i></a>
+  <div class="wc" data-r="2">
+   <a href="#optix" data-to="optix"><span class="th"><img src="img/story/optix-overview.jpg" alt="" loading="lazy"></span><span class="cn2">WORK 01</span><b>A/B 테스트 E2E 운영 플랫폼</b><span class="mt2">내부 서비스 | 기획 · 개발</span></a>
+   <a href="#governance" data-to="governance"><span class="th tx"><em>JIRA × Target</em></span><span class="cn2">WORK 02</span><b>A/B 테스트 거버넌스 플랫폼</b><span class="mt2">내부 서비스 | 기획 · 개발 · 운영</span></a>
+   <a href="#qa-toolkit" data-to="qa-toolkit"><span class="th tx"><em>QA Toolkit</em></span><span class="cn2">WORK 03</span><b>S.COM QA Toolkit</b><span class="mt2">AX 공모전 | 기획 · 개발</span></a>
+   <a href="#recruit-home" data-to="recruit-home"><span class="th"><img src="img/linkareer/live-pc.jpg" alt="" loading="lazy"></span><span class="cn2">WORK 04</span><b>신입/인턴 홈</b><span class="mt2">서비스 기획 | 리서치 · 화면설계</span></a>
+   <a href="#ringle" data-to="ringle"><span class="th"><img src="img/story/ringle-upgrade.jpg" alt="" loading="lazy"></span><span class="cn2">WORK 05</span><b>링글 AI 튜터 개선안</b><span class="mt2">공모전 | 리서치 · 서비스 기획</span></a>
   </div>
  </div>
 </section>
@@ -906,7 +982,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  <div class="in">
   <div class="vis" data-r="2"><div class="card"><div class="shot"><img src="img/story/optix-overview.jpg" alt="운영 플랫폼 Overview 화면 (샘플 데이터)"></div></div><p class="cap">Overview 화면 · 샘플 데이터</p></div>
   <div>
-   <p class="ey" data-r><b>Work 01<span class="dt">.</span></b><span class="mt">내부 서비스 기획 · 제일기획</span></p>
+   <p class="ey" data-r><b>WORK 01</b><span class="mt">내부 서비스 기획 · 제일기획</span></p>
    <h2 class="h2" data-r>A/B 테스트 E2E 운영 플랫폼<small>운영 담당자의 업무 흐름을 하나의 서비스로</small></h2>
    <p class="rl" data-r>2025 — 2026 · 단독 기획·개발 · 프로세스 분석 · 분석 로직</p>
    <ul class="pidr" data-r="3">
@@ -922,7 +998,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 <section class="s wk" id="governance" data-nav="works">
  <div class="in noimg">
   <div>
-   <p class="ey" data-r><b>Work 02<span class="dt">.</span></b><span class="mt">내부 서비스 기획 · 제일기획</span></p>
+   <p class="ey" data-r><b>WORK 02</b><span class="mt">내부 서비스 기획 · 제일기획</span></p>
    <h2 class="h2" data-r>A/B 테스트 거버넌스 플랫폼<small>해외 법인 테스트의 리뷰·관리·보고를 한 곳에서</small></h2>
    <p class="rl" data-r>2026 · 기획 · 설계 · 개발 · 운영 · JIRA × Adobe Target</p>
    <ul class="pidr" data-r="3">
@@ -938,7 +1014,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 <section class="s wk" id="qa-toolkit" data-nav="works">
  <div class="in noimg">
   <div>
-   <p class="ey" data-r><b>Work 03<span class="dt">.</span></b><span class="mt">AX 공모전 · 제일기획</span></p>
+   <p class="ey" data-r><b>WORK 03</b><span class="mt">AX 공모전 · 제일기획</span></p>
    <h2 class="h2" data-r>S.COM QA Toolkit<small>개발자 도구 없이 클릭만으로 하는 A/B 테스트 QA</small></h2>
    <p class="rl" data-r>2026 · 기획 · UX 설계 · 개발 · Chrome Extension</p>
    <ul class="pidr" data-r="3">
@@ -955,7 +1031,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  <div class="in">
   <div class="vis" data-r="2"><div class="card"><div class="shot"><div class="sc"><img src="img/linkareer/live-pc.jpg" alt="링커리어 신입/인턴 홈 출시 화면"></div></div></div><p class="cap">실제 출시 화면</p></div>
   <div>
-   <p class="ey" data-r><b>Work 04<span class="dt">.</span></b><span class="mt">서비스 기획 · 링커리어</span></p>
+   <p class="ey" data-r><b>WORK 04</b><span class="mt">서비스 기획 · 링커리어</span></p>
    <h2 class="h2" data-r>신입/인턴 홈<small>공채 준비 시기별 합격 콘텐츠를 한 곳에 모은 채용홈</small></h2>
    <p class="rl" data-r>2024.04 — 06 · 기획 전담 · 리서치 · 화면설계서</p>
    <ul class="pidr" data-r="3">
@@ -972,7 +1048,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  <div class="in">
   <div class="vis" data-r="2"><div class="card"><div class="shot"><img src="img/story/ringle-upgrade.jpg" alt="Upgrade 복습 화면 기획 장표"></div></div><p class="cap">핵심 기능 ‘Upgrade 복습’ 화면 기획</p></div>
   <div>
-   <p class="ey" data-r><b>Work 05<span class="dt">.</span></b><span class="mt">사용자 리서치 · 공모전</span></p>
+   <p class="ey" data-r><b>WORK 05</b><span class="mt">사용자 리서치 · 공모전</span></p>
    <h2 class="h2" data-r>링글 AI 튜터 개선안<small>‘실력 정체 구간’을 넘게 하는 표현 학습 구조</small></h2>
    <p class="rl" data-r>2025.12 — 2026.03 · 2인 팀 · 리서치 · 문제 정의 · 서비스 기획</p>
    <ul class="pidr" data-r="3">
@@ -985,20 +1061,23 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
   </div>
  </div>
 </section>
-<section class="s gr grow" data-nav="about">
+<section class="s pjl" data-nav="works">
  <div class="in">
-  <p class="ey" data-r>Beyond work<span class="dt">.</span></p>
-  <h2 class="h2" data-r>업무 밖에서도<br>계속 배웁니다</h2>
-  <p class="d dsc" data-r>입사 후에도 데이터 분석 역량을 자격으로 증명했습니다.</p>
-  <div class="gw g2" data-r="2">
-   <div><span class="yr">2025.10</span><b>Adobe Analytics <br>Business Practitioner Expert</b><p>Adobe 공식 자격</p></div>
-   <div><span class="yr">2026.08</span><b>ADsP <br>데이터분석 준전문가</b><p>한국데이터산업진흥원</p></div>
-  </div>
+  <p class="ey" data-r>PROJECT</p>
+  <h2 class="h2" data-r>그 밖의 프로젝트와 자격</h2>
+  <ul class="pl" data-r="2">
+   <li><a href="./#project-linkareer-mentor" target="_blank" rel="noopener"><span class="pt"><b>멘토 게시판 개선</b><span class="po">링커리어</span></span><span class="pg">#CMS데이터 #정책분석 #온보딩UX</span><span class="py">2024</span><i>↗</i></a></li>
+   <li><a href="./#award-flink" target="_blank" rel="noopener"><span class="pt"><b>F:Link</b><span class="po">서비스 기획 공모전 대상</span></span><span class="pg">#설문·인터뷰 #앱기획</span><span class="py">2023</span><i>↗</i></a></li>
+   <li><div><span class="pt"><b>치타</b><span class="po">멋쟁이사자처럼 11기</span></span><span class="pg">#일정관리웹앱 #기획 #프론트엔드</span><span class="py">2023</span></div></li>
+   <li><div><span class="pt"><b>동아리 홍보 웹사이트</b><span class="po">멋쟁이사자처럼 12기 운영진</span></span><span class="pg">#기획 #UX/UI디자인</span><span class="py">2024</span></div></li>
+   <li><div><span class="pt"><b>Adobe Analytics Business Practitioner Expert</b><span class="po">Adobe</span></span><span class="pg">#자격증</span><span class="py">2025</span></div></li>
+   <li><div><span class="pt"><b>ADsP 데이터분석 준전문가</b><span class="po">한국데이터산업진흥원</span></span><span class="pg">#자격증</span><span class="py">2026</span></div></li>
+  </ul>
  </div>
 </section>
 <section class="s ct" id="contact" data-nav="contact">
  <div class="in">
-  <p class="ey" data-r>Contact<span class="dt">.</span></p>
+  <p class="ey" data-r>CONTACT</p>
   <h2 class="h2" data-r>함께 일할 기회를<br>기다리고 있습니다</h2>
   <p class="d" data-r="2">경력, 수상, 활동과 프로젝트별 상세 화면은 자세히 보는 포트폴리오에서 볼 수 있습니다.</p>
   <div class="acts" data-r="3"><a class="btn sec cp" href="mailto:hseon326@gmail.com" data-copy="hseon326@gmail.com">hseon326@gmail.com</a><a class="btn sec" href="https://www.linkedin.com/in/%ED%9D%AC%EC%84%A0-%EC%9D%B4-219141268" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="./" target="_blank" rel="noopener">자세히 보는 포트폴리오 ↗</a></div>
