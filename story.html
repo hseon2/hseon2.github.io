@@ -475,6 +475,9 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 .st mark{background:linear-gradient(transparent 58%,var(--y) 58%);color:inherit;padding:0 1px}
 .bx{margin-top:22px;padding:20px 24px;border-radius:18px;background:var(--g1);font-size:15.5px;line-height:1.8;color:var(--t2)}
 .bx b{color:var(--t1);font-weight:700}
+.s.about{align-items:flex-start!important;padding-top:calc(72px + 10vh)!important}
+.ab3{margin-top:0}
+.ck2{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--t3);margin-bottom:12px}
 /* ================= MOBILE ================= */
 @media (max-width:760px){
  .s{padding:calc(76px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom))}
@@ -759,7 +762,8 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  .wk .pidr li.r em{color:#ffffff8c!important}
  .wk .pidr p{font-size:14px!important;line-height:1.45}
  .about .ph{margin-top:18px;margin-bottom:18px}
- .ab3{display:block;margin-top:18px}
+ .ab3{display:block;margin-top:0}
+ .s.about{padding-top:calc(76px + 4vh + env(safe-area-inset-top))!important}
  .ab3 .pp{width:120px;height:120px;border-radius:22px}
  .nm{margin-top:18px;font-size:34px}
  .tg3{margin-top:12px;gap:6px}
@@ -802,7 +806,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 <header class="top">
  <a class="logo" href="#intro">HEESEON<i>.</i></a>
  <nav><ul class="mn" id="mn">
-  <li><a href="#intro">Home</a></li><li><a href="#about">About</a></li><li><a href="#works">Work</a></li><li><a href="#contact">Contact</a></li>
+  <li><a href="#intro">Home</a></li><li><a href="#journey" data-n="about">About</a></li><li><a href="#works">Work</a></li><li><a href="#contact">Contact</a></li>
  </ul></nav>
  <button class="hup" id="hup" aria-label="맨 위로"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><button class="hb" id="hb" aria-label="메뉴"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
@@ -810,21 +814,12 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 <button class="totop" id="totop" aria-label="맨 위로"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
 <main class="deck" id="deck">
-<section class="s intro mini" id="intro" data-nav="intro">
+<section class="s about" id="intro" data-nav="intro">
  <div class="in">
-  <p class="ck" data-r>Portfolio 2026</p>
-  <div class="bigt" data-r><span class="pcn">HEESEON<br>LEE<i>.</i></span><span class="mon">HEE<br>SEON<i>.</i></span></div>
-  <p class="nmk" data-r>이희선 · Heeseon Lee</p>
-  <p class="tg1" data-r="2">익숙한 문제도 다시 들여다보고,<br><b>직접 변화를 만드는</b> 기획자</p>
- </div>
- <div class="mf"><span>Service Planning · Data | Cheil Worldwide</span><span class="sc2">Scroll ↓</span></div>
-</section>
-<section class="s about" id="about" data-nav="about">
- <div class="in">
-  <p class="ey" data-r>About<span class="dt">.</span></p>
   <div class="ab3">
    <img class="pp" data-r src="photo.jpg" alt="이희선 프로필 사진">
    <div class="ab3t">
+    <p class="ck2" data-r>Portfolio 2026</p>
     <h2 class="nm" data-r>이희선 <span>Heeseon Lee</span></h2>
     <div class="tg3" data-r><span>A/B 테스트·분석</span><span>AX 프로덕트</span><span>글로벌 협업</span></div>
     <p class="st" data-r="2">익숙한 문제도 다시 들여다보고,<br><mark>직접 변화를 만드는</mark> 기획자입니다.</p>
@@ -832,6 +827,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
    </div>
   </div>
  </div>
+ <div class="mf"><span>Service Planning · Data | Cheil Worldwide</span><span class="sc2">Scroll ↓</span></div>
 </section>
 <section class="s jn" id="journey" data-nav="about">
  <div class="in">
@@ -968,7 +964,7 @@ const upd=()=>{place();
  S.forEach((s,k)=>s.classList.toggle('on',k===cur));
  document.body.classList.toggle('sc',cur>0);document.body.classList.toggle('dkp',S[cur].matches('.chp'));
  DT.forEach((d,k)=>d.classList.toggle('on',k===cur));
- MN.forEach(a=>a.classList.toggle('on',a.getAttribute('href').slice(1)===S[cur].dataset.nav));
+ MN.forEach(a=>a.classList.toggle('on',(a.dataset.n||a.getAttribute('href').slice(1))===S[cur].dataset.nav));
  try{history.replaceState(null,'',S[cur].id?'#'+S[cur].id:location.pathname+location.search)}catch(e){}};
 let wt,acc=0,armed=true,last=0;
 addEventListener('wheel',e=>{e.preventDefault();const d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX,a=Math.abs(d);
