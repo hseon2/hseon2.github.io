@@ -442,6 +442,19 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 .nx{display:inline-flex;align-items:center;gap:8px;margin-top:30px;justify-self:start;font-size:15px;font-weight:600;color:#fff;text-decoration:none;border-bottom:1px solid #ffffff55;padding-bottom:3px}
 .chp .in>.cn,.chp .in>.ct2{justify-self:start}
 .chp .nx i{display:inline-block!important;width:auto!important;height:auto!important;background:none!important;color:#fff!important;border-radius:0!important;margin:0!important;font-size:inherit!important;font-style:normal;transition:transform .2s}.nx:hover i{transform:translateX(4px)}
+.h2{font-weight:600!important;letter-spacing:-.03em}
+.gr .h2,.ct .h2{font-size:clamp(26px,2.4vw,34px)}
+.about .h2,.jn .h2,.chp .h2{font-size:clamp(23px,1.9vw,28px)!important;line-height:1.45}
+/* big display labels */
+.ey,.chp .cn{display:block!important;height:auto!important;padding:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;font-size:clamp(44px,4.4vw,66px)!important;font-weight:800!important;letter-spacing:-.045em!important;line-height:1!important;color:var(--t1)!important}
+.chp .cn{color:#fff!important}
+.gr .ey,.wk .ey{background:none!important;box-shadow:none!important}
+.ey b,.cn b{font-weight:800}
+.ey .dt,.cn .dt{color:var(--p)}
+.ey .mt,.cn .mt{display:block;margin-top:12px;font-size:14px;font-weight:600;letter-spacing:-.01em;line-height:1.4;color:var(--t3)}
+.chp .cn .mt{color:#ffffff8c}
+.ey+.h2,.ey+.h1,.cn+.ct2{margin-top:20px!important}
+.about .ey+.ph{margin-top:24px}
 /* ================= MOBILE ================= */
 @media (max-width:760px){
  .s{padding:calc(76px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom))}
@@ -629,7 +642,12 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  .wk .shot>img{max-height:18vh;object-fit:cover;object-position:top}
  .wk .met{display:none}
  .wk .vis:has(.met){display:none!important}
- .about .h2,.jn .h2,.chp .h2{font-size:22px!important;line-height:1.42}
+ .gr .h2,.ct .h2{font-size:23px!important}
+ .s.about .h2,.s.jn .h2,.s.chp .h2{font-size:19.5px!important;line-height:1.5}
+ .ey,.chp .cn{font-size:40px!important}
+ .ey .mt,.cn .mt{font-size:13px;margin-top:8px}
+ .ey+.h2,.ey+.h1,.cn+.ct2{margin-top:14px!important}
+ .wk .acts{top:4px!important;height:auto!important}
 
  .ph{gap:14px;margin-bottom:22px}
  .ph img{width:72px;height:72px}
@@ -700,7 +718,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  .wk .pidr em{margin-bottom:1px!important}
  .wk .h2 small{font-size:14px!important}
 
- .ey,.chp .cn{height:27px!important;padding:0 11px!important;font-size:12.5px!important}
+
 
  .wk .pidr{gap:12px}
  .wk .pidr em{font-size:12px;color:var(--t2)}
@@ -769,7 +787,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  <div class="in">
   <div class="ab2">
    <div>
-    <p class="ey" data-r>About</p>
+    <p class="ey" data-r>About<span class="dt">.</span></p>
     <div class="ph" data-r><img src="photo.jpg" alt="이희선 프로필 사진"><div><b>이희선</b><span>Heeseon Lee</span></div></div>
     <h2 class="h2" data-r>안녕하세요,<br>직접 변화를 만들어 문제를 해결하는 기획자 이희선입니다</h2>
    </div>
@@ -784,7 +802,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 </section>
 <section class="s jn" id="journey" data-nav="about">
  <div class="in">
-  <p class="ey" data-r>Journey</p>
+  <p class="ey" data-r>Journey<span class="dt">.</span></p>
   <h2 class="h2" data-r>사람을 이해하는 공부에서 시작해<br>사용자의 문제를 해결하는 기획으로 관심을 넓혀왔습니다</h2>
   <ol class="tm" data-r="2">
    <li><span class="yr">2021</span><div><b>교육 · HCI</b><p>교육학 · HCI 연합전공 · 교육 멘토링</p></div></li>
@@ -797,7 +815,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 </section>
 <section class="s chp" id="cheil" data-nav="works">
  <div class="in">
-  <p class="cn" data-r>Now · 2024.07 —</p>
+  <p class="cn" data-r><b>Now<span class="dt">.</span></b><span class="mt">2024.07 —</span></p>
   <p class="ct2" data-r>제일기획 · 디지털플랫폼1팀 · Data Analyst</p>
   <h2 class="h2" data-r="2">현재, 제일기획에서 글로벌 91개 커머스의<br>A/B 테스트를 설계·운영하고 있습니다</h2>
   <p class="d" data-r="3">가설 수립부터 결과 반영까지 전 과정을 맡고, 반복되는 운영 업무는 직접 서비스로 만들어 바꾸고 있습니다.</p>
@@ -813,7 +831,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  <div class="in">
   <div class="vis" data-r="2"><div class="card"><div class="shot"><img src="img/story/optix-overview.jpg" alt="운영 플랫폼 Overview 화면 (샘플 데이터)"></div></div><p class="cap">Overview 화면 · 샘플 데이터</p></div>
   <div>
-   <p class="ey" data-r>Work 01 · 내부 서비스 기획 · 제일기획</p>
+   <p class="ey" data-r><b>Work 01<span class="dt">.</span></b><span class="mt">내부 서비스 기획 · 제일기획</span></p>
    <h2 class="h2" data-r>A/B 테스트 E2E 운영 플랫폼<small>운영 담당자의 업무 흐름을 하나의 서비스로</small></h2>
    <p class="rl" data-r>2025 — 2026 · 단독 기획·개발 · 프로세스 분석 · 분석 로직</p>
    <ul class="pidr" data-r="3">
@@ -830,7 +848,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  <div class="in">
   <div class="vis" data-r="2"><div class="card"><div class="shot"><div class="sc"><img src="img/linkareer/live-pc.jpg" alt="링커리어 신입/인턴 홈 출시 화면"></div></div></div><p class="cap">실제 출시 화면</p></div>
   <div>
-   <p class="ey" data-r>Work 02 · 서비스 기획 · 링커리어</p>
+   <p class="ey" data-r><b>Work 02<span class="dt">.</span></b><span class="mt">서비스 기획 · 링커리어</span></p>
    <h2 class="h2" data-r>신입/인턴 홈<small>공채 준비 시기별 합격 콘텐츠를 한 곳에 모은 채용홈</small></h2>
    <p class="rl" data-r>2024.04 — 06 · 기획 전담 · 리서치 · 화면설계서</p>
    <ul class="pidr" data-r="3">
@@ -847,7 +865,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  <div class="in">
   <div class="vis" data-r="2"><div class="card"><div class="shot"><img src="img/story/ringle-upgrade.jpg" alt="Upgrade 복습 화면 기획 장표"></div></div><p class="cap">핵심 기능 ‘Upgrade 복습’ 화면 기획</p></div>
   <div>
-   <p class="ey" data-r>Work 03 · 사용자 리서치 · 공모전</p>
+   <p class="ey" data-r><b>Work 03<span class="dt">.</span></b><span class="mt">사용자 리서치 · 공모전</span></p>
    <h2 class="h2" data-r>링글 AI 튜터 개선안<small>‘실력 정체 구간’을 넘게 하는 표현 학습 구조</small></h2>
    <p class="rl" data-r>2025.12 — 2026.03 · 2인 팀 · 리서치 · 문제 정의 · 서비스 기획</p>
    <ul class="pidr" data-r="3">
@@ -862,7 +880,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 </section>
 <section class="s gr more" id="more" data-nav="works">
  <div class="in">
-  <p class="ey" data-r>More projects</p>
+  <p class="ey" data-r>More projects<span class="dt">.</span></p>
   <h2 class="h2" data-r>그 밖의 프로젝트</h2>
   <div class="mp" data-r="2">
    <a href="./#project-linkareer-mentor" target="_blank" rel="noopener"><span class="yr">2024 · 링커리어</span><b>멘토 게시판 개선</b><p>CMS 데이터·정책 분석으로 신규 멘토가 활동하지 않는 원인을 찾아 온보딩 UX 개선</p><i>↗</i></a>
@@ -874,7 +892,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 </section>
 <section class="s gr grow" data-nav="about">
  <div class="in">
-  <p class="ey" data-r>Beyond work</p>
+  <p class="ey" data-r>Beyond work<span class="dt">.</span></p>
   <h2 class="h2" data-r>업무 밖에서도<br>계속 배웁니다</h2>
   <p class="d dsc" data-r>입사 후에도 데이터 분석 역량을 자격으로 증명했습니다.</p>
   <div class="gw g2" data-r="2">
@@ -885,7 +903,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 </section>
 <section class="s ct" id="contact" data-nav="contact">
  <div class="in">
-  <p class="ey" data-r>Contact</p>
+  <p class="ey" data-r>Contact<span class="dt">.</span></p>
   <h2 class="h2" data-r>함께 일할 기회를<br>기다리고 있습니다</h2>
   <p class="d" data-r="2">경력, 수상, 활동과 프로젝트별 상세 화면은 상세 포트폴리오에서 볼 수 있습니다.</p>
   <div class="acts" data-r="3"><a class="btn cp" href="mailto:hseon326@gmail.com" data-copy="hseon326@gmail.com">hseon326@gmail.com</a><a class="btn sec" href="https://www.linkedin.com/in/%ED%9D%AC%EC%84%A0-%EC%9D%B4-219141268" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn sec" href="./" target="_blank" rel="noopener">상세 포트폴리오 ↗</a></div>
