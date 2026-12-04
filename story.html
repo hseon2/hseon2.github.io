@@ -447,6 +447,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 /* big display labels */
 .ey,.chp .cn{display:block!important;height:auto!important;padding:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;font-size:clamp(34px,3vw,46px)!important;font-weight:800!important;letter-spacing:-.045em!important;line-height:1!important;color:var(--t1)!important}
 .chp .cn{color:#fff!important}
+.wk .ey{font-size:clamp(26px,2.2vw,32px)!important}
 .gr .ey,.wk .ey{background:none!important;box-shadow:none!important}
 .ey b,.cn b{font-weight:800}
 .ey .dt,.cn .dt{color:var(--p)}
@@ -454,6 +455,26 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 .chp .cn .mt{color:#ffffff8c}
 .ey+.h2,.ey+.h1,.cn+.ct2{margin-top:18px!important}
 .about .ey+.ph{margin-top:24px}
+.ov{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.ov a{position:relative;display:flex;flex-direction:column;background:#fff;border-radius:20px;padding:24px 24px 22px;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+.ov a:hover{transform:translateY(-2px);box-shadow:0 12px 30px -18px #191f2850}
+.ov .on{font-size:18px;font-weight:800;letter-spacing:-.04em;color:var(--t1)}
+.ov .om{margin-top:4px;font-size:12.5px;font-weight:600;color:var(--t3)}
+.ov b{display:block;margin-top:18px;font-size:17px;font-weight:700;color:var(--t1)}
+.ov p{margin-top:6px;font-size:14px;line-height:1.5;color:var(--t2)}
+.ov .or{margin-top:auto;padding-top:18px;font-size:13.5px;color:var(--t2);border-top:0}
+.ov .or b{display:inline;margin:0;font-size:inherit}
+.ov a>i{position:absolute;top:24px;right:22px;font-style:normal;color:var(--t4);font-size:16px}
+.ab3{display:grid;grid-template-columns:260px 1fr;gap:56px;align-items:center;margin-top:28px}
+.ab3 .pp{width:260px;height:260px;object-fit:cover;object-position:50% 15%;border-radius:28px}
+.nm{font-size:clamp(40px,3.6vw,54px);font-weight:800;letter-spacing:-.04em;line-height:1.05;color:var(--t1)}
+.nm span{font-size:.5em;font-weight:500;letter-spacing:-.02em;color:var(--t4);margin-left:6px}
+.tg3{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tg3 span{height:34px;display:inline-flex;align-items:center;padding:0 15px;border-radius:99px;background:var(--g2);font-size:14px;font-weight:500;color:var(--t2)}
+.st{margin-top:28px;font-size:clamp(24px,2vw,30px);font-weight:700;line-height:1.42;letter-spacing:-.035em;color:var(--t1)}
+.st mark{background:linear-gradient(transparent 58%,var(--y) 58%);color:inherit;padding:0 1px}
+.bx{margin-top:22px;padding:20px 24px;border-radius:18px;background:var(--g1);font-size:15.5px;line-height:1.8;color:var(--t2)}
+.bx b{color:var(--t1);font-weight:700}
 /* ================= MOBILE ================= */
 @media (max-width:760px){
  .s{padding:calc(76px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom))}
@@ -643,6 +664,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  .wk .vis:has(.met){display:none!important}
  .s .h2,.s.about .h2,.s.jn .h2,.s.chp .h2,.s.wk .h2{font-size:21px!important;line-height:1.48}
  .ey,.chp .cn{font-size:32px!important}
+ .wk .ey{font-size:24px!important}
  .ey .mt,.cn .mt{font-size:13px;margin-top:8px}
  .ey+.h2,.ey+.h1,.cn+.ct2{margin-top:14px!important}
  .wk .acts{top:4px!important;height:auto!important}
@@ -737,6 +759,22 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  .wk .pidr li.r em{color:#ffffff8c!important}
  .wk .pidr p{font-size:14px!important;line-height:1.45}
  .about .ph{margin-top:18px;margin-bottom:18px}
+ .ab3{display:block;margin-top:18px}
+ .ab3 .pp{width:120px;height:120px;border-radius:22px}
+ .nm{margin-top:18px;font-size:34px}
+ .tg3{margin-top:12px;gap:6px}
+ .tg3 span{height:30px;padding:0 12px;font-size:13px}
+ .st{margin-top:20px;font-size:21px!important}
+ .bx{margin-top:16px;padding:16px 18px;font-size:14px;line-height:1.7}
+ .ov{grid-template-columns:1fr;gap:10px;margin-top:20px}
+ .ov a{padding:16px 18px;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline}
+ .ov .on{font-size:16px}
+ .ov .om{margin:0;font-size:12px}
+ .ov b,.ov p,.ov .or{grid-column:1 / -1}
+ .ov b{margin-top:10px;font-size:15.5px}
+ .ov p{margin-top:3px;font-size:13px}
+ .ov .or{padding-top:8px;font-size:13px}
+ .ov a>i{top:16px;right:16px}
  .chp .in{display:block}
  .chp .jd{margin-top:26px}
  .jd li{padding:14px 0}
@@ -781,19 +819,16 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  </div>
  <div class="mf"><span>Service Planning · Data | Cheil Worldwide</span><span class="sc2">Scroll ↓</span></div>
 </section>
-<section class="s gr about" id="about" data-nav="about">
+<section class="s about" id="about" data-nav="about">
  <div class="in">
-  <div class="ab2">
-   <div>
-    <p class="ey" data-r>About<span class="dt">.</span></p>
-    <div class="ph" data-r><img src="photo.jpg" alt="이희선 프로필 사진"><div><b>이희선</b><span>Heeseon Lee</span></div></div>
-    <h2 class="h2" data-r>안녕하세요,<br>직접 변화를 만드는 기획자 이희선입니다</h2>
-   </div>
-   <div class="facts" data-r="3">
-    <div class="f now"><em>Now</em><b>제일기획 · Data Analyst</b><p>디지털플랫폼1팀 · Samsung.com A/B 테스트·개인화</p></div>
-    <div class="f"><em>Career</em><b>링커리어 · 서비스 기획</b><p>인턴 → 정규직 · 신입/인턴 홈 기획·출시</p></div>
-    <div class="f"><em>Education</em><b>서울대학교</b><p>교육학 · 연합전공 정보문화학(HCI)</p></div>
-    <div class="f"><em>Focus</em><div class="tg2"><span>A/B 테스트·분석</span><span>AX 프로덕트</span><span>서비스 기획</span></div></div>
+  <p class="ey" data-r>About<span class="dt">.</span></p>
+  <div class="ab3">
+   <img class="pp" data-r src="photo.jpg" alt="이희선 프로필 사진">
+   <div class="ab3t">
+    <h2 class="nm" data-r>이희선 <span>Heeseon Lee</span></h2>
+    <div class="tg3" data-r><span>A/B 테스트·분석</span><span>AX 프로덕트</span><span>글로벌 협업</span></div>
+    <p class="st" data-r="2">익숙한 문제도 다시 들여다보고,<br><mark>직접 변화를 만드는</mark> 기획자입니다.</p>
+    <p class="bx" data-r="3">제일기획에서 글로벌 Samsung.com의 <b>A/B 테스트·개인화</b>를 운영하면서, 반복되는 업무의 비효율을 <b>AX 프로덕트</b>로 개선하고 있습니다.</p>
    </div>
   </div>
  </div>
@@ -801,13 +836,13 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 <section class="s jn" id="journey" data-nav="about">
  <div class="in">
   <p class="ey" data-r>Journey<span class="dt">.</span></p>
-  <h2 class="h2" data-r>사람을 이해하는 공부에서<br>문제를 해결하는 기획으로</h2>
+  <h2 class="h2" data-r>사람을 이해하는 공부에서 시작해<br>기획으로 관심을 넓혀왔습니다</h2>
   <ol class="tm" data-r="2">
    <li><span class="yr">2021</span><div><b>교육 · HCI</b><p>교육학 · HCI 연합전공 · 교육 멘토링</p></div></li>
-   <li><span class="yr">2022</span><div><b>에듀테크 기획</b><p>에듀테크 콘텐츠 기획 인턴</p><em class="aw">IT 서비스 기획 교육 우수 활동자</em></div></li>
-   <li><span class="yr">2023</span><div><b>웹 서비스 기획</b><p>웹 서비스 기획 · 웹 개발 학습</p><em class="aw">F:Link 기획 · 공모전 대상</em></div></li>
-   <li><span class="yr">2024</span><div><b>채용 플랫폼 기획</b><p>링커리어 신입/인턴 홈 출시</p><em class="aw">현재까지 운영 중</em><a class="ln" href="./#project-linkareer-recruit-home" target="_blank" rel="noopener">프로젝트 보기 ↗</a></div></li>
-   <li class="hl"><span class="yr">2024.07</span><div><b>데이터 · AX</b><p>제일기획 · Samsung.com A/B 테스트 · 개인화</p><em class="aw">현재 재직 중</em></div></li>
+   <li><span class="yr">2022</span><div><b>에듀테크 기획</b><p>에듀테크 콘텐츠 기획 인턴</p></div></li>
+   <li><span class="yr">2023</span><div><b>웹 서비스 기획</b><p>웹 서비스 기획 · 웹 개발 학습</p></div></li>
+   <li><span class="yr">2024</span><div><b>채용 플랫폼 기획</b><p>링커리어 신입/인턴 홈 출시</p><a class="ln" href="./#project-linkareer-recruit-home" target="_blank" rel="noopener">프로젝트 보기 ↗</a></div></li>
+   <li class="hl"><span class="yr">2024.07</span><div><b>데이터 · AX</b><p>제일기획 · Samsung.com A/B 테스트 · 개인화</p></div></li>
   </ol>
  </div>
 </section>
@@ -822,7 +857,17 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
    <li><b>결과 분석</b><span>Analytics로 성과를 검증해 다음 기획에 반영</span></li>
    <li><b>AX</b><span>반복되는 운영 업무를 사내 서비스로</span></li>
   </ul>
-  <a class="nx" href="#optix" data-r="5">이 과정에서 만든 서비스 <i>→</i></a>
+ </div>
+</section>
+<section class="s gr ovw" id="works" data-nav="works">
+ <div class="in">
+  <p class="ey" data-r>Works<span class="dt">.</span></p>
+  <h2 class="h2" data-r>주요 프로젝트</h2>
+  <div class="ov" data-r="2">
+   <a href="#optix" data-to="optix"><span class="on">Work 01<span class="dt">.</span></span><span class="om">내부 서비스 기획 · 제일기획</span><b>A/B 테스트 E2E 운영 플랫폼</b><p>운영 담당자의 업무 흐름을 하나의 서비스로</p><span class="or">테스트 1건 <b>2명×2일 → 1명×1일 미만</b></span><i>→</i></a>
+   <a href="#recruit-home" data-to="recruit-home"><span class="on">Work 02<span class="dt">.</span></span><span class="om">서비스 기획 · 링커리어</span><b>신입/인턴 홈</b><p>공채 준비 시기별 합격 콘텐츠를 한 곳에 모은 채용홈</p><span class="or"><b>출시 후 현재까지 운영 중</b></span><i>→</i></a>
+   <a href="#ringle" data-to="ringle"><span class="on">Work 03<span class="dt">.</span></span><span class="om">사용자 리서치 · 공모전</span><b>링글 AI 튜터 개선안</b><p>‘실력 정체 구간’을 넘게 하는 표현 학습 구조</p><span class="or">181팀 중 <b>본선 14팀</b></span><i>→</i></a>
+  </div>
  </div>
 </section>
 <section class="s wk" id="optix" data-nav="works">
@@ -917,6 +962,7 @@ const DT=[...$('dots').children];DT.forEach((d,i)=>d.onclick=()=>go(i));
 const MN=[...document.querySelectorAll('#mn a')];
 const place=()=>S.forEach((s,k)=>{const d=k-cur;s.style.transform=`translateY(${d*100}%)`;s.style.visibility=Math.abs(d)>1?'hidden':''});
 const go=i=>{i=Math.max(0,Math.min(S.length-1,i));if(i===cur)return;cur=i;busy=Date.now();upd()};
+document.querySelectorAll('[data-to]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=$(a.dataset.to);if(t)go(S.indexOf(t))}));
 const upd=()=>{place();
  document.querySelectorAll('video[data-src]').forEach(v=>{const on=v.closest('.s')===S[cur];if(on){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else if(v.src)v.pause()});
  S.forEach((s,k)=>s.classList.toggle('on',k===cur));
