@@ -535,8 +535,12 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 .bio b{color:var(--t1);font-weight:700}
 .bio p+p{margin-top:20px!important}
 .abme .bio p{line-height:2!important}
-.abme .h2 mark{background:linear-gradient(transparent 58%,var(--y) 58%);color:inherit;padding:0 1px}
-.s.abme>.in{margin-top:6vh!important}
+.abme .h2 mark{background:linear-gradient(transparent 58%,var(--y) 58%);color:inherit;padding:0 1px;white-space:nowrap}
+.s.abme>.in{margin-top:auto!important}
+.abme .abx>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:72px;align-items:start}
+.abme .abx .h2{font-size:clamp(26px,2.3vw,34px)!important;line-height:1.45}
+.abme .abx .bio{margin-top:6px;padding-left:32px;border-left:1px solid var(--g3)}
+.abme .bio p{font-size:16px}
 /* ================= MOBILE ================= */
 @media (max-width:760px){
  .s{padding:calc(76px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom))}
@@ -851,7 +855,11 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  .abx .bio{margin-top:14px}
  .bio p{font-size:14.5px;line-height:1.75}
  .abme .bio p{line-height:1.95!important}
- .s.abme>.in{margin-top:3vh!important}
+ .s.abme>.in{margin-top:auto!important}
+ .abme .abx>div{display:block}
+ .abme .abx .h2{font-size:22px!important}
+ .abme .abx .bio{margin-top:22px;padding-left:0;border-left:0}
+ .abme .bio p{font-size:14.5px}
  .bio p+p{margin-top:12px}
  .ey,.chp .cn{font-size:24px!important}
  .wk .ey{font-size:21px!important}
