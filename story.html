@@ -534,12 +534,6 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 .bio{max-width:640px}
 .bio b{color:var(--t1);font-weight:700}
 .bio p+p{margin-top:20px!important}
-.gt{margin-top:26px;font-size:clamp(21px,1.75vw,26px);font-weight:700;line-height:1.45;letter-spacing:-.03em;color:var(--t1)}
-.bio.cb{margin-top:16px}
-.bio.cb p{font-size:15px;line-height:1.8}
-.bio.cb p+p{margin-top:12px!important}
-.gt mark{background:linear-gradient(transparent 58%,var(--y) 58%);color:inherit;padding:0 1px}
-.bio.cb p{color:var(--t3)!important}
 /* ================= MOBILE ================= */
 @media (max-width:760px){
  .s{padding:calc(76px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom))}
@@ -849,14 +843,6 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  .wk .pidr p{font-size:14px!important;line-height:1.45}
  .about .ph{margin-top:18px;margin-bottom:18px}
  .bio{margin-top:18px}
- .gt{margin-top:18px;font-size:19px}
- .about .ck2{margin-bottom:16px}
- .ab3 .pp{width:88px!important;height:88px!important;border-radius:18px!important}
- .nm{margin-top:14px!important;font-size:30px!important}
- .gt{margin-top:16px!important}
- .s.about{padding-bottom:calc(64px + env(safe-area-inset-bottom))!important}
- .bio.cb p{font-size:14px;line-height:1.7}
- .bio.cb p+p{margin-top:10px!important}
  .abx{display:block;margin-top:18px}
  .pp2{width:96px;height:96px;border-radius:20px;margin-bottom:18px}
  .abx .bio{margin-top:14px}
@@ -931,7 +917,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 <header class="top">
  <a class="logo" href="#intro">HEESEON<i>.</i></a>
  <nav><ul class="mn" id="mn">
-  <li><a href="#intro">Home</a></li><li><a href="#journey" data-n="about">About</a></li><li><a href="#works">Work</a></li><li><a href="#contact">Contact</a></li>
+  <li><a href="#intro">Home</a></li><li><a href="#about">About</a></li><li><a href="#works">Work</a></li><li><a href="#contact">Contact</a></li>
  </ul></nav>
  <button class="hup" id="hup" aria-label="맨 위로"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><button class="hb" id="hb" aria-label="메뉴"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
@@ -946,15 +932,27 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
    <img class="pp" data-r src="photo.jpg" alt="이희선 프로필 사진">
    <div class="ab3t">
     <h2 class="nm" data-r>이희선 <span>Heeseon Lee</span></h2>
-    <h2 class="gt" data-r="2">안녕하세요!<br>불편함을 지나치지 않고, <mark>개선으로 연결하는</mark> 기획자 이희선입니다.</h2>
-    <div class="bio cb" data-r="3">
-   <p>좋은 기획은 사람에 대한 관심에서 시작된다고 생각합니다. 사용자가 어떤 상황에서 불편함을 느끼는지, 무엇을 필요로 하는지 이해하는 것이 문제 해결의 출발점이라고 믿습니다.</p>
-   <p>익숙한 방식에 안주하기보다 더 나은 방법을 고민하고 직접 시도하는 것을 좋아합니다. 앞으로도 사람에 대한 관심을 바탕으로 문제를 발견하고, 데이터와 기술을 활용해 의미 있는 변화를 만들어가고 싶습니다.</p>
-  </div>
+    <div class="tg3" data-r><span>A/B 테스트·분석</span><span>AX 프로덕트</span><span>글로벌 협업</span></div>
+    <p class="st" data-r="2">익숙한 문제도 다시 들여다보고,<br><mark>직접 변화를 만드는</mark> 기획자입니다.</p>
+    <p class="bx" data-r="3">제일기획에서 글로벌 Samsung.com의 <b>A/B 테스트·개인화</b>를 운영하면서, 반복되는 업무의 비효율을 <b>AX 프로덕트</b>로 개선하고 있습니다.</p>
    </div>
   </div>
  </div>
  <div class="mf"><span>Service Planning · Data | Cheil Worldwide</span><span class="sc2">Scroll ↓</span></div>
+</section>
+<section class="s abme" id="about" data-nav="about">
+ <div class="in">
+  <p class="ey" data-r>ABOUT ME<span class="dt">.</span></p>
+  <div class="abx">
+  <div>
+  <h2 class="h2" data-r>안녕하세요!<br>불편함을 지나치지 않고, 개선으로 연결하는 기획자 이희선입니다.</h2>
+  <div class="bio" data-r="2">
+   <p>좋은 기획은 사람에 대한 관심에서 시작된다고 생각합니다. 사용자가 어떤 상황에서 불편함을 느끼는지, 무엇을 필요로 하는지 이해하는 것이 문제 해결의 출발점이라고 믿습니다.</p>
+   <p>익숙한 방식에 안주하기보다 더 나은 방법을 고민하고 직접 시도하는 것을 좋아합니다. 앞으로도 사람에 대한 관심을 바탕으로 문제를 발견하고, 데이터와 기술을 활용해 의미 있는 변화를 만들어가고 싶습니다.</p>
+  </div>
+  </div>
+  </div>
+ </div>
 </section>
 <section class="s jn" id="journey" data-nav="about">
  <div class="in">
