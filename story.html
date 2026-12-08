@@ -631,6 +631,16 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
 .pst .pmw .bf.full img{height:auto;aspect-ratio:var(--ar)}
 .pst .pmw .bf.full:not(.mo){width:min(74%,calc((var(--mh) - 62px) * var(--ar)))}
 .pst .pmw .bf.mo.full{width:calc((var(--mh) - 46px) * var(--ar) + 10px);border:5px solid #191f28;border-radius:16px}
+.pst .psl .lb{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pst .psl .lb .sb{font-size:11.5px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--t3)}
+.pst .sls{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.pst .sc{background:#191f280a;border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.pst .sc .sn{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--p)}
+.pst .sc>b{margin-top:6px;font-size:clamp(18px,1.6vw,23px);font-weight:800;letter-spacing:-.04em;line-height:1.25;color:var(--t1)}
+.pst .sc .sd{margin-top:6px;font-size:13.5px;line-height:1.5;color:var(--t2)}
+.pst .sc .sm{margin-top:auto;padding-top:12px;font-size:14px;font-weight:600;color:var(--t2);letter-spacing:-.02em}
+.pst .sc .sm em{font-style:normal;font-weight:800;color:var(--t1);background:linear-gradient(transparent 55%,var(--y) 55%)}
+.pst .sc .sk{margin-top:8px;padding-top:10px;border-top:1px solid #191f281a;font-size:12px;color:var(--t3);line-height:1.5}
 .pst .kt{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
 .pst .kt button{font:inherit;font-size:11.5px;font-weight:700;letter-spacing:0;text-transform:none;padding:4px 10px;border-radius:999px;border:1px solid #191f2833;background:transparent;color:var(--t2);cursor:pointer}
 .pst .kt button.on{background:var(--t1);border-color:var(--t1);color:#fff}
@@ -1088,6 +1098,14 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
  .pst .pfl:not(.pmd):has(.lb em) li:before{top:10px;right:8px;width:7px;height:7px}
  .pst .pfl:not(.pmd) li b{font-size:12.5px}
  .pst .pfl:not(.pmd) li span{font-size:10.5px;line-height:1.4;margin-top:2px}
+ .pst .psl .lb .sb{font-size:9.5px}
+ .pst .sls{gap:6px;margin-top:8px}
+ .pst .sc{padding:10px 11px;border-radius:9px}
+ .pst .sc .sn{font-size:9px}
+ .pst .sc>b{margin-top:3px;font-size:13.5px}
+ .pst .sc .sd{display:none}
+ .pst .sc .sm{padding-top:6px;font-size:11px;line-height:1.4}
+ .pst .sc .sk{margin-top:5px;padding-top:5px;font-size:9.5px;line-height:1.4}
  .pst .pfl:not(.pmd) li i{display:none}
  .pst .pfl:not(.pmd) li{justify-content:center}
  .pst .bf{--fh:calc(var(--mh) - 30px);border-radius:8px 8px 0 0}
@@ -1097,6 +1115,9 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
  .pst .kt{gap:3px}.pst .kt button{font-size:10px;padding:3px 7px}
 }
 </style>
+<style>@media (min-width:761px) and (max-height:820px){.pst .sc .sd{display:none}.pst .sc{padding:12px 18px}.pst .sc>b{font-size:17px;margin-top:3px}.pst .sc .sm{padding-top:4px;font-size:13px}.pst .sc .sk{margin-top:4px;padding-top:5px;font-size:11px}}
+@media (min-width:761px) and (max-height:740px){.pst .sc .sk{display:none}}
+@media (max-width:760px) and (min-height:720px){.pst .sc .sd{display:block;margin-top:5px;font-size:11px;line-height:1.45}.pst .sc{padding:13px 13px}.pst .sc>b{font-size:14.5px}.pst .sc .sm{font-size:11.5px}}</style>
 </head>
 <body>
 <header class="top">
@@ -1195,7 +1216,7 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
    <div><p class="lb">Concept</p><b>데이터를 먼저 잇고,<br>그 위에 AI</b><p class="ds">계산·매핑은 자동화,<br>판단은 사람이</p></div>
    <div class="rr"><p class="lb">Result</p><span class="fr">2명 × 약 2일</span><b class="big">1명 × 1일<br>미만</b><p class="ds">테스트 1건 분석·리포트</p></div>
   </div>
-  <div class="pfl" data-r="3" style="--n:3;--m:3"><p class="lb">Key Features </p><ol><li class="h"><i>01</i><b>A/B Test Ops</b><span>요청부터 리포트까지 8단계 통합</span></li><li class="h"><i>02</i><b>Governance</b><span>JIRA × Target 약 2.6만 개 자동 매핑</span></li><li class="h"><i>03</i><b>Secure AI Infra</b><span>사내망 · 로컬 LLM · 자동 배포</span></li></ol></div>
+  <div class="pfl psl" data-r="3"><p class="lb">Solutions <span class="sb">Base · 사내망 로컬 LLM 인프라</span></p><div class="sls"><div class="sc"><p class="sn">Solution 01</p><b>A/B 테스트 E2E 운영 플랫폼</b><span class="sd">요청부터 리포트까지, 흩어진 운영 업무를 하나의 흐름으로</span><div class="sm">2명×약 2일 → <em>1명×1일 미만</em></div><p class="sk">Sample Size · AI Scenario · Dev &amp; QA · Analysis</p></div><div class="sc"><p class="sn">Solution 02</p><b>A/B 테스트 거버넌스 플랫폼</b><span class="sd">해외 법인 테스트의 리뷰·관리·보고를 한 곳에서</span><div class="sm">JIRA↔Target <em>약 2.6만 개 자동 매핑</em></div><p class="sk">Daily Review · AT Activities · Weekly Monitoring · AI Q&amp;A</p></div></div></div>
   <div class="pft" data-r="4"><span>A/B Test Ops · Governance · AI Infra · Cheil Worldwide</span><a class="btn" href="./#project-ab-ops" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
  </div>
 </section>
