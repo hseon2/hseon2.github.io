@@ -625,7 +625,8 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
 .pst .pfl:not(.pmd) li:before{display:none}
 .pst .pfl:not(.pmd):has(.lb em) li:before{display:block;top:16px;left:auto;right:14px}
 .pst .pfl:not(.pmd) li i{margin-bottom:auto;font-size:clamp(18px,1.7vw,24px);font-weight:800;color:#191f2840;letter-spacing:-.03em}
-.pst .pfl:not(.pmd) li b{font-size:15px}
+.pst .pfl:not(.pmd) li b{font-size:clamp(15px,1.3vw,18px)}
+.pst .pfl:not(.pmd) li span{font-size:13px;line-height:1.45;margin-top:4px}
 .pst .pmw .bf.full{height:auto;border-bottom:1px solid #191f2824;border-radius:10px}
 .pst .pmw .bf.full img{height:auto;aspect-ratio:var(--ar)}
 .pst .pmw .bf.full:not(.mo){width:min(74%,calc((var(--mh) - 62px) * var(--ar)))}
@@ -1077,7 +1078,7 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
 </style>
 <style>
 @media (max-width:760px){
- .pst{--mh:clamp(136px,calc(var(--app-h,100svh) - 528px),250px)}
+ .pst{--mh:clamp(160px,calc(var(--app-h,100svh) - 504px),250px)}
  .pst .pmw{gap:8px;margin-top:8px}
  .pst .pfl:not(.pmd) ol{margin-top:8px;gap:5px!important;column-gap:5px!important}
  .pst .pfl:not(.pmd) li{padding:8px 8px 7px!important;border-radius:7px}
@@ -1085,7 +1086,10 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
  .pst .pmw .bf.full.full:not(.mo){width:min(72%,calc((var(--mh) - 50px) * var(--ar)))}
  .pst .pmw .bf.mo.full{width:calc((var(--mh) - 40px) * var(--ar) + 6px);border-width:3px;border-radius:10px}
  .pst .pfl:not(.pmd):has(.lb em) li:before{top:10px;right:8px;width:7px;height:7px}
- .pst .pfl:not(.pmd) li b{font-size:11.5px}
+ .pst .pfl:not(.pmd) li b{font-size:12.5px}
+ .pst .pfl:not(.pmd) li span{font-size:10.5px;line-height:1.4;margin-top:2px}
+ .pst .pfl:not(.pmd) li i{display:none}
+ .pst .pfl:not(.pmd) li{justify-content:center}
  .pst .bf{--fh:calc(var(--mh) - 30px);border-radius:8px 8px 0 0}
  .pst .bf>i{padding:5px 7px;gap:4px}.pst .bf>i b{width:5px;height:5px}
  .pst .bf.mo{border-width:3px;border-radius:12px 12px 0 0}
@@ -1192,7 +1196,7 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
    <div><p class="lb">Concept</p><b>Automate ·<br>Centralize · Focus</b><p class="ds">계산·문서는 자동화,<br>QA·세그먼트 판단은 사람이</p></div>
    <div class="rr"><p class="lb">Result</p><span class="fr">2명 × 약 2일</span><b class="big">1명 × 1일<br>미만</b><p class="ds">테스트 1건 분석·리포트</p></div>
   </div>
-  <div class="pfl" data-r="3" style="--n:8;--m:4"><p class="lb">Flow <span><em><i class="a"></i>자동화</em><em><i class="i"></i>AI 보조</em><em><i class="h"></i>사람 판단</em></span></p><ol><li class="h"><i>01</i><b>Request</b><span>요건 접수</span></li><li class="h"><i>02</i><b>Review</b><span>개발 가능성</span></li><li class="a"><i>03</i><b>Sample Size</b><span>기간 자동 계산</span></li><li class="i"><i>04</i><b>Scenario</b><span>AI 초안·PPTX</span></li><li class="h"><i>05</i><b>Dev</b><span>개발 카드</span></li><li class="a"><i>06</i><b>QA</b><span>QA URL 생성</span></li><li class="a"><i>07</i><b>Analysis</b><span>유의성 판정</span></li><li class="i"><i>08</i><b>Report</b><span>AI 리포트</span></li></ol></div>
+  <div class="pfl" data-r="3" style="--n:4;--m:2"><p class="lb">Key Features </p><ol><li class="h"><i>01</i><b>Sample Size</b><span>국가별 테스트 기간 자동 산출</span></li><li class="h"><i>02</i><b>AI Scenario</b><span>KPI 추천 · 영문 가설 · PPTX 생성</span></li><li class="h"><i>03</i><b>Dev &amp; QA</b><span>사이트별 개발 카드 · QA URL 자동 조립</span></li><li class="h"><i>04</i><b>Analysis</b><span>z-test 유의성 판정 · AI 인사이트 리포트</span></li></ol></div>
   <div class="pft" data-r="4"><span>A/B Test Ops Platform · Cheil Worldwide</span><a class="btn" href="./#project-ab-ops" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
  </div>
 </section>
@@ -1210,7 +1214,7 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
    <div><p class="lb">Concept</p><b>데이터 연결이<br>먼저</b><p class="ds">티켓↔액티비티를 연결하고,<br>로컬 LLM으로 내부에서 AI 처리</p></div>
    <div class="rr"><p class="lb">Result</p><b class="big">약 2.6만 개<br>자동 매핑</b><p class="ds">매일 JIRA·Target 자동 동기화</p></div>
   </div>
-  <div class="pfl" data-r="3" style="--n:7;--m:4"><p class="lb">Flow </p><ol><li class="h"><i>01</i><b>Data</b><span>JIRA · Target</span></li><li class="h"><i>02</i><b>Sync</b><span>매일 자동 동기화</span></li><li class="h"><i>03</i><b>Mapping</b><span>티켓↔액티비티</span></li><li class="h"><i>04</i><b>Daily Review</b><span>AI 코멘트 요약</span></li><li class="h"><i>05</i><b>Activities</b><span>성과 한 화면</span></li><li class="h"><i>06</i><b>Weekly</b><span>보고 자동 작성</span></li><li class="h"><i>07</i><b>AI Q&A</b><span>RAG 근거 답변</span></li></ol></div>
+  <div class="pfl" data-r="3" style="--n:4;--m:2"><p class="lb">Key Features </p><ol><li class="h"><i>01</i><b>Daily Review</b><span>코멘트 AI 요약 · 상태 불일치 확인</span></li><li class="h"><i>02</i><b>AT Activities</b><span>액티비티 · 티켓 · 성과를 한 화면에</span></li><li class="h"><i>03</i><b>Weekly Monitoring</b><span>Tableau 대체 · 보고 자동 작성</span></li><li class="h"><i>04</i><b>AI Q&amp;A</b><span>근거 티켓과 함께 답하는 RAG 검색</span></li></ol></div>
   <div class="pft" data-r="4"><span>JIRA × Adobe Target · Cheil Worldwide</span><a class="btn" href="./#project-ab-governance" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
  </div>
 </section>
