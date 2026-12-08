@@ -543,6 +543,44 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 .abme .bio p{font-size:16px}
 .s.abme>.in{position:relative;top:-48px}
 .abme .bio b{color:var(--t1);font-weight:700}
+/* ===== concept board ===== */
+.s.board{background:var(--g2)!important}
+.board .in{width:100%}
+.bd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,auto);gap:12px}
+.bd .t{background:#fff;border-radius:18px;padding:16px 18px;min-width:0}
+.bd .lb{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bd .ds{margin-top:6px;font-size:13px;line-height:1.5;color:var(--t2)}
+.bd .ti{grid-column:1 / 3;background:var(--t1);color:#fff;padding:22px 24px;display:flex;flex-direction:column}
+.bd .ti .k{font-size:12.5px;font-weight:800;color:#fff}.bd .ti .k span:not(.dt){font-weight:600;color:#ffffff8c;margin-left:6px}
+.bd .ti h2{margin-top:14px;font-size:clamp(28px,2.6vw,40px);font-weight:800;line-height:1.1;letter-spacing:-.045em}
+.bd .ti .sb{margin-top:10px;font-size:14.5px;color:#ffffffb3}
+.bd .ti .ft{margin-top:auto;padding-top:20px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:600;color:#ffffff8c}
+.bd .ti .btn{background:#fff!important;color:var(--t1)!important;height:40px!important;padding:0 16px!important;font-size:13.5px!important}
+.bd .im{grid-column:3 / 5;grid-row:1 / 3;padding:0;overflow:hidden;position:relative;background:#fff;display:flex;align-items:center}
+.bd .im img{width:100%;height:100%;object-fit:cover;object-position:right top}
+.bd .im .cp{position:absolute;left:12px;bottom:12px;padding:5px 10px;border-radius:99px;background:#191f28cc;color:#fff;font-size:11px;font-weight:600}
+.bd .rs{background:var(--y)}
+.bd .rs .lb{color:#191f2899}
+.bd .rs .fr{display:block;font-size:14px;font-weight:600;color:#191f2880;text-decoration:line-through}
+.bd .rs b{display:block;margin-top:2px;font-size:clamp(20px,1.8vw,26px);font-weight:800;letter-spacing:-.04em;color:var(--t1)}
+.bd .rs .ds{color:#191f28a6}
+.bd .tg b,.bd .cc b{display:block;font-size:16px;font-weight:800;letter-spacing:-.02em;color:var(--t1)}
+.bd .pb ul{list-style:none}
+.bd .pb li{font-size:13px;color:var(--t2);padding:5px 0;border-top:1px solid var(--g3)}.bd .pb li:first-child{border-top:0;padding-top:0}
+.bd .pb li b{color:var(--t1);margin-right:6px}
+.bd .cc{background:var(--p1)}
+.bd .cc .lb{color:var(--p)}
+.bd .fw{grid-column:3 / 5}
+.bd .fw .lb span{display:flex;gap:10px;font-size:10.5px;letter-spacing:.02em;text-transform:none;font-weight:600}
+.bd .fw .lb span i,.bd .fw li i{display:inline-block}
+.bd .fw .lb span i{width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.bd .fw ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.bd .fw li{border-radius:10px;padding:8px 9px;background:var(--g1);border-top:3px solid var(--t4)}
+.bd .fw li i{font-style:normal;font-size:10px;font-weight:800;color:var(--t3)}
+.bd .fw li b{display:block;font-size:12.5px;font-weight:800;color:var(--t1);margin-top:2px}
+.bd .fw li span{display:block;font-size:11px;color:var(--t3);margin-top:1px;line-height:1.35}
+.bd .a{background:var(--t1)}.bd .i{background:var(--p)}.bd .h{background:var(--t4)}
+.bd .fw li.a{border-top-color:var(--t1);background:var(--g1)}.bd .fw li.i{border-top-color:var(--p)}.bd .fw li.h{border-top-color:var(--t4)}
 /* ================= MOBILE ================= */
 @media (max-width:760px){
  .s{padding:calc(76px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom))}
@@ -851,6 +889,26 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  .wk .pidr li.r em{color:#ffffff8c!important}
  .wk .pidr p{font-size:14px!important;line-height:1.45}
  .about .ph{margin-top:18px;margin-bottom:18px}
+ .bd{grid-template-columns:1fr 1fr;gap:8px}
+ .bd .t{padding:14px 15px;border-radius:14px}
+ .bd .ti{grid-column:1 / 3;padding:18px}
+ .bd .ti h2{font-size:28px;margin-top:10px}
+ .bd .ti .sb{font-size:13px}
+ .bd .ti .ft{padding-top:14px;font-size:11.5px}
+ .bd .ti .btn{height:36px!important;padding:0 12px!important;font-size:12.5px!important}
+ .bd .im{grid-column:1 / 3;grid-row:auto;height:20vh}
+ .bd .rs b{font-size:18px}
+ .bd .tg b,.bd .cc b{font-size:14px}
+ .bd .ds{font-size:12px}
+ .bd .lb{font-size:10px;margin-bottom:6px}
+ .bd .pb{grid-column:1 / 3}
+ .bd .cc{grid-column:1 / 3}
+ .bd .fw{grid-column:1 / 3}
+ .bd .fw .lb{flex-wrap:wrap}
+ .bd .fw ol{gap:5px}
+ .bd .fw li{padding:6px 7px}
+ .bd .fw li b{font-size:11px}
+ .bd .fw li span{display:none}
  .bio{margin-top:18px}
  .abx{display:block;margin-top:18px}
  .pp2{width:96px;height:96px;border-radius:20px;margin-bottom:18px}
@@ -1011,20 +1069,21 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
   </div>
  </div>
 </section>
-<section class="s wk" id="optix" data-nav="works">
+<section class="s board" id="optix" data-nav="works">
  <div class="in">
-  <div class="vis" data-r="2"><div class="card"><div class="shot"><img src="img/story/optix-overview.jpg" alt="운영 플랫폼 Overview 화면 (샘플 데이터)"></div></div><p class="cap">Overview 화면 · 샘플 데이터</p></div>
-  <div>
-   <p class="ey" data-r><b>WORK 01<span class="dt">.</span></b><span class="mt">내부 서비스 기획 · 제일기획</span></p>
-   <h2 class="h2" data-r>A/B 테스트 E2E 운영 플랫폼<small>운영 담당자의 업무 흐름을 하나의 서비스로</small></h2>
-   <p class="rl" data-r>2025 — 2026 · 단독 기획·개발 · 프로세스 분석 · 분석 로직</p>
-   <ul class="pidr" data-r="3">
-    <li><em>Problem</em><p>테스트마다 데이터 재가공 · 정보는 메일·Excel·PPT에 흩어짐</p></li>
-    <li><em>Insight</em><p>시간 대부분이 분석이 아닌 <b>가공·문서 작업</b>에 쓰임</p></li>
-    <li><em>Decision</em><p>계산·문서는 자동화, QA·세그먼트는 <b>사람이 판단</b></p></li>
-    <li class="r"><em>Result</em><p>테스트 1건 <b>2명×2일 → 1명×1일 미만</b></p></li>
-   </ul>
-   <div class="acts" data-r="4"><a class="btn" href="./#project-ab-ops" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
+  <div class="bd">
+   <div class="t ti" data-r>
+    <p class="k">WORK 01<span class="dt">.</span> <span>내부 서비스 기획 · 제일기획</span></p>
+    <h2>A/B 테스트<br>E2E 운영 플랫폼</h2>
+    <p class="sb">요청부터 리포트까지, 흩어진 운영 업무를 하나의 흐름으로</p>
+    <div class="ft"><span>2025 — 2026 · 단독 기획·개발</span><a class="btn" href="./#project-ab-ops" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
+   </div>
+   <div class="t im" data-r="2"><img src="img/story/optix-overview.jpg" alt="Overview 화면 (샘플 데이터)"><span class="cp">Overview · 샘플 데이터</span></div>
+   <div class="t rs" data-r="2"><p class="lb">Result</p><span class="fr">2명 × 2일</span><b>→ 1명 × 1일 미만</b><p class="ds">테스트 1건 분석·리포트</p></div>
+   <div class="t tg" data-r="2"><p class="lb">Target</p><b>A/B 테스트 운영 담당자</b><p class="ds">본사 주도 테스트는 늘고, 리소스는 그대로</p></div>
+   <div class="t pb" data-r="3"><p class="lb">Problem</p><ul><li><b>반복 수작업</b> 매번 데이터 재가공</li><li><b>정보 분산</b> 메일·Excel·PPT</li><li><b>분석 시간 부족</b> 문서 작업에 밀림</li></ul></div>
+   <div class="t cc" data-r="3"><p class="lb">Concept</p><b>Automate · Centralize · Focus</b><p class="ds">계산·문서는 자동화하고,<br>QA·세그먼트 판단은 사람이</p></div>
+   <div class="t fw" data-r="3"><p class="lb">Flow <span><i class="a"></i>자동화 <i class="i"></i>AI 보조 <i class="h"></i>사람 판단</span></p><ol><li class="h"><i>01</i><b>Request</b><span>요건 접수</span></li><li class="h"><i>02</i><b>Review</b><span>개발 가능성</span></li><li class="a"><i>03</i><b>Sample Size</b><span>기간 자동 계산</span></li><li class="i"><i>04</i><b>Scenario</b><span>AI 초안 · PPTX</span></li><li class="h"><i>05</i><b>Dev</b><span>사이트별 개발 카드</span></li><li class="a"><i>06</i><b>QA</b><span>QA URL 자동 생성</span></li><li class="a"><i>07</i><b>Analysis</b><span>유의성 자동 판정</span></li><li class="i"><i>08</i><b>Report</b><span>AI 인사이트 리포트</span></li></ol></div>
   </div>
  </div>
 </section>
