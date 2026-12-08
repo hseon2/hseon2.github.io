@@ -534,7 +534,8 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 .bio{max-width:640px}
 .bio b{color:var(--t1);font-weight:700}
 .bio p+p{margin-top:20px!important}
-.abme .bio p{line-height:2!important}
+.abme .bio p{line-height:2.15!important}
+.abme .bio p+p{margin-top:22px!important}
 .abme .h2 mark{background:linear-gradient(transparent 58%,var(--y) 58%);color:inherit;padding:0 1px;white-space:nowrap}
 .s.abme>.in{margin-top:auto!important}
 .abme .abx>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:72px;align-items:start}
@@ -578,6 +579,11 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
 .pst .lb i.a{background:var(--t1)}.pst .lb i.i{background:var(--p)}.pst .lb i.h{background:var(--t4)}
 .pst .pft{display:flex;justify-content:space-between;align-items:center;margin-top:22px;font-size:12px;font-weight:700;color:#191f2899}
 .pst .pft .btn{background:var(--t1)!important;color:#fff!important}
+.s.pst>.in{margin-top:0!important;margin-bottom:0!important;height:100%;min-height:0}
+.pst .ph2 h2{min-height:1.96em;display:flex;align-items:flex-end}
+.pst .pg>div{min-height:178px}
+.pst .pfl{min-height:84px}
+.pst .pft{margin-top:auto!important;padding-top:18px}
 /* ================= MOBILE ================= */
 @media (max-width:760px){
  .s{padding:calc(76px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom))}
@@ -910,13 +916,18 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
  .pst .pfl li b{font-size:11.5px}
  .pst .pfl li span{font-size:9.5px}
  .pst .pft{margin-top:14px;font-size:10px}
+ .s.pst>.in{height:auto}
+ .pst .pg>div{min-height:136px}
+ .pst .pfl{min-height:138px}
+ .pst .pft{margin-top:14px!important;padding-top:0}
  .pst .pft .btn{height:36px!important;padding:0 14px!important;font-size:12.5px!important}
  .bio{margin-top:18px}
  .abx{display:block;margin-top:18px}
  .pp2{width:96px;height:96px;border-radius:20px;margin-bottom:18px}
  .abx .bio{margin-top:14px}
  .bio p{font-size:14.5px;line-height:1.75}
- .abme .bio p{line-height:1.95!important}
+ .abme .bio p{line-height:2.1!important}
+ .abme .bio p+p{margin-top:16px!important}
  .s.abme>.in{margin-top:auto!important}
  .s.abme>.in{top:-40px}
  .abme .abx>div{display:block}
@@ -1023,7 +1034,7 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
   <div>
   <h2 class="h2" data-r>안녕하세요!<br>불편함을 지나치지 않고,<br><mark>개선으로 연결하는</mark> 기획자 이희선입니다.</h2>
   <div class="bio" data-r="2">
-   <p>좋은 기획은 <b>사람에 대한 관심</b>에서 시작된다고 생각합니다.</p>
+   <p><b>좋은 기획은 사람에 대한 관심에서 시작된다고 생각합니다.</b></p>
    <p>사용자가 어떤 상황에서 불편함을 느끼는지, 무엇을 필요로 하는지 이해하는 것이 문제 해결의 출발점이라고 믿습니다.</p>
    <p>익숙한 방식에 안주하기보다 더 나은 방법을 고민하고 직접 시도하는 것을 좋아합니다.<br>앞으로도 사람에 대한 관심을 바탕으로 문제를 발견하고, 데이터와 기술을 활용해 의미 있는 변화를 만들어가고 싶습니다.</p>
   </div>
@@ -1080,10 +1091,10 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
   </div>
   <p class="psb" data-r>요청부터 리포트까지, 흩어진 운영 업무를 하나의 흐름으로</p>
   <div class="pg" data-r="2">
-   <div><p class="lb">Target</p><b>A/B 테스트<br>운영 담당자</b><p class="ds">본사 주도 테스트는 늘고,<br>리소스는 그대로</p></div>
+   <div><p class="lb">Target</p><b>A/B 테스트<br>운영 담당자</b><p class="ds">본사 주도 테스트는 늘고,<br>리소스는 줄어든 상황</p></div>
    <div><p class="lb">Problem</p><ul><li>반복 수작업 · 매번 데이터 재가공</li><li>정보 분산 · 메일·Excel·PPT</li><li>분석 시간 부족 · 문서 작업에 밀림</li></ul></div>
    <div><p class="lb">Concept</p><b>Automate ·<br>Centralize · Focus</b><p class="ds">계산·문서는 자동화,<br>QA·세그먼트 판단은 사람이</p></div>
-   <div class="rr"><p class="lb">Result</p><span class="fr">2명 × 2일</span><b class="big">1명 × 1일<br>미만</b><p class="ds">테스트 1건 분석·리포트</p></div>
+   <div class="rr"><p class="lb">Result</p><span class="fr">2명 × 약 2일</span><b class="big">1명 × 1일<br>미만</b><p class="ds">테스트 1건 분석·리포트</p></div>
   </div>
   <div class="pfl" data-r="3" style="--n:8;--m:4"><p class="lb">Flow <span><i class="a"></i>자동화 <i class="i"></i>AI 보조 <i class="h"></i>사람 판단</span></p><ol><li class="h"><i>01</i><b>Request</b><span>요건 접수</span></li><li class="h"><i>02</i><b>Review</b><span>개발 가능성</span></li><li class="a"><i>03</i><b>Sample Size</b><span>기간 자동 계산</span></li><li class="i"><i>04</i><b>Scenario</b><span>AI 초안·PPTX</span></li><li class="h"><i>05</i><b>Dev</b><span>개발 카드</span></li><li class="a"><i>06</i><b>QA</b><span>QA URL 생성</span></li><li class="a"><i>07</i><b>Analysis</b><span>유의성 판정</span></li><li class="i"><i>08</i><b>Report</b><span>AI 리포트</span></li></ol></div>
   <div class="pft" data-r="4"><span>A/B Test Ops Platform · Cheil Worldwide</span><a class="btn" href="./#project-ab-ops" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
@@ -1100,10 +1111,10 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
   <div class="pg" data-r="2">
    <div><p class="lb">Target</p><b>거버넌스<br>운영 담당자</b><p class="ds">티켓은 2년간 1.5배 늘었지만,<br>인력은 그대로</p></div>
    <div><p class="lb">Problem</p><ul><li>수작업 매핑 · 티켓↔액티비티 대조</li><li>낮은 자유도 · 고정된 Tableau 보고</li><li>보안 제약 · 외부 AI 사용 불가</li></ul></div>
-   <div><p class="lb">Concept</p><b>데이터 연결이<br>먼저</b><p class="ds">티켓↔액티비티를 매핑하고,<br>그 위에 AI를 얹음</p></div>
+   <div><p class="lb">Concept</p><b>데이터 연결이<br>먼저</b><p class="ds">티켓↔액티비티를 연결하고,<br>로컬 LLM으로 내부에서 AI 처리</p></div>
    <div class="rr"><p class="lb">Result</p><b class="big">약 2.6만 개<br>자동 매핑</b><p class="ds">매일 JIRA·Target 자동 동기화</p></div>
   </div>
-  <div class="pfl" data-r="3" style="--n:7;--m:4"><p class="lb">Flow <span><i class="a"></i>자동화 <i class="i"></i>AI 보조 <i class="h"></i>사람 판단</span></p><ol><li class="h"><i>01</i><b>Data</b><span>JIRA · Target</span></li><li class="a"><i>02</i><b>Sync</b><span>매일 자동 동기화</span></li><li class="a"><i>03</i><b>Mapping</b><span>티켓↔액티비티</span></li><li class="i"><i>04</i><b>Daily Review</b><span>AI 코멘트 요약</span></li><li class="a"><i>05</i><b>Activities</b><span>성과 한 화면</span></li><li class="a"><i>06</i><b>Weekly</b><span>보고 자동 작성</span></li><li class="i"><i>07</i><b>AI Q&A</b><span>RAG 근거 답변</span></li></ol></div>
+  <div class="pfl" data-r="3" style="--n:7;--m:4"><p class="lb">Flow </p><ol><li class="h"><i>01</i><b>Data</b><span>JIRA · Target</span></li><li class="h"><i>02</i><b>Sync</b><span>매일 자동 동기화</span></li><li class="h"><i>03</i><b>Mapping</b><span>티켓↔액티비티</span></li><li class="h"><i>04</i><b>Daily Review</b><span>AI 코멘트 요약</span></li><li class="h"><i>05</i><b>Activities</b><span>성과 한 화면</span></li><li class="h"><i>06</i><b>Weekly</b><span>보고 자동 작성</span></li><li class="h"><i>07</i><b>AI Q&A</b><span>RAG 근거 답변</span></li></ol></div>
   <div class="pft" data-r="4"><span>JIRA × Adobe Target · Cheil Worldwide</span><a class="btn" href="./#project-ab-governance" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
  </div>
 </section>
@@ -1116,7 +1127,7 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
   </div>
   <p class="psb" data-r>개발자 도구 없이, 클릭만으로 하는 A/B 테스트 QA</p>
   <div class="pg" data-r="2">
-   <div><p class="lb">Target</p><b>A/B 테스트<br>QA 담당자</b><p class="ds">개발 지식이 없으면<br>QA 자체가 어려운 구조</p></div>
+   <div><p class="lb">Target</p><b>개발 지식이 없는<br>QA 담당자</b><p class="ds">개발자 도구 없이는<br>QA 자체가 어려운 구조</p></div>
    <div><p class="lb">Problem</p><ul><li>디자인 검수 · DevTools 반복 탐색</li><li>태깅 확인 · 값을 하나씩 확인</li><li>액티비티 문의 · 건별 대응</li></ul></div>
    <div><p class="lb">Concept</p><b>사이드 패널<br>3개 탭</b><p class="ds">QA 모드 · 태깅 확인 ·<br>태깅 사전으로 통합</p></div>
    <div class="rr"><p class="lb">Result</p><b class="big">본선<br>10팀</b><p class="ds">사내 AX 공모전 93팀 중</p></div>
@@ -1135,7 +1146,7 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
   <p class="psb" data-r>공채 준비 시기별 합격 콘텐츠를 한 곳에 모은 채용홈</p>
   <div class="pg" data-r="2">
    <div><p class="lb">Target</p><b>대기업 공채를 준비하는<br>취준생</b><p class="ds">25세 이상 구직자<br>유입이 과제</p></div>
-   <div><p class="lb">Problem</p><ul><li>‘채용’ 검색에 공고 미노출</li><li>25세 이상 유입 저조</li><li>공고 양으로는 경쟁사 대비 열세</li></ul></div>
+   <div><p class="lb">Problem</p><ul><li>‘채용’ 검색에 공고 미노출</li><li>25세 이상 유입 저조</li><li>경쟁사 유저는 ‘채용’, 링커리어 유저는 ‘자소서’를 검색</li></ul></div>
    <div><p class="lb">Concept</p><b>공고 수 대신<br>합격 콘텐츠</b><p class="ds">공채 시기별로 필요한<br>콘텐츠를 전면에</p></div>
    <div class="rr"><p class="lb">Result</p><b class="big">출시 후<br>현재까지 운영 중</b><p class="ds">PC·MO·CMS 화면설계서 전담</p></div>
   </div>
