@@ -626,6 +626,10 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
 .pst .pfl:not(.pmd):has(.lb em) li:before{display:block;top:16px;left:auto;right:14px}
 .pst .pfl:not(.pmd) li i{margin-bottom:auto;font-size:clamp(18px,1.7vw,24px);font-weight:800;color:#191f2840;letter-spacing:-.03em}
 .pst .pfl:not(.pmd) li b{font-size:15px}
+.pst .pmw .bf.full{height:auto;border-bottom:1px solid #191f2824;border-radius:10px}
+.pst .pmw .bf.full img{height:auto;aspect-ratio:var(--ar)}
+.pst .pmw .bf.full:not(.mo){width:min(74%,calc((var(--mh) - 62px) * var(--ar)))}
+.pst .pmw .bf.mo.full{width:calc((var(--mh) - 46px) * var(--ar) + 10px);border:5px solid #191f28;border-radius:16px}
 .pst .kt{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
 .pst .kt button{font:inherit;font-size:11.5px;font-weight:700;letter-spacing:0;text-transform:none;padding:4px 10px;border-radius:999px;border:1px solid #191f2833;background:transparent;color:var(--t2);cursor:pointer}
 .pst .kt button.on{background:var(--t1);border-color:var(--t1);color:#fff}
@@ -1078,6 +1082,8 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
  .pst .pfl:not(.pmd) ol{margin-top:8px;gap:5px!important;column-gap:5px!important}
  .pst .pfl:not(.pmd) li{padding:8px 8px 7px!important;border-radius:7px}
  .pst .pfl:not(.pmd) li i{font-size:14px}
+ .pst .pmw .bf.full.full:not(.mo){width:min(72%,calc((var(--mh) - 50px) * var(--ar)))}
+ .pst .pmw .bf.mo.full{width:calc((var(--mh) - 40px) * var(--ar) + 6px);border-width:3px;border-radius:10px}
  .pst .pfl:not(.pmd):has(.lb em) li:before{top:10px;right:8px;width:7px;height:7px}
  .pst .pfl:not(.pmd) li b{font-size:11.5px}
  .pst .bf{--fh:calc(var(--mh) - 30px);border-radius:8px 8px 0 0}
@@ -1240,7 +1246,7 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
    <div><p class="lb">Concept</p><b>공고 수 대신<br>합격 콘텐츠</b><p class="ds">공채 시기별로 필요한<br>콘텐츠를 전면에</p></div>
    <div class="rr"><p class="lb">Result</p><b class="big">출시 후<br>현재까지 운영 중</b><p class="ds">PC·MO·CMS 화면설계서 전담</p></div>
   </div>
-  <div class="pfl pmd" data-r="3"><p class="lb">Screens </p><div class="pmw"><div class="bf" style="--ar:1.521985815602837"><i><b></b><b></b><b></b></i><a href="img/linkareer/live-top.jpg" target="_blank" rel="noopener"><img src="img/linkareer/live-top.jpg" alt="신입/인턴 홈 PC 화면" loading="lazy"></a></div><div class="bf mo" style="--ar:0.48375"><i><b></b><b></b><b></b></i><a href="img/story/linkareer-mo.jpg" target="_blank" rel="noopener"><img src="img/story/linkareer-mo.jpg" alt="신입/인턴 홈 모바일 화면" loading="lazy"></a></div></div></div>
+  <div class="pfl pmd" data-r="3"><p class="lb">Screens </p><div class="pmw"><div class="bf full" style="--ar:1.521985815602837"><i><b></b><b></b><b></b></i><a href="img/linkareer/live-top.jpg" target="_blank" rel="noopener"><img src="img/linkareer/live-top.jpg" alt="신입/인턴 홈 PC 화면" loading="lazy"></a></div><div class="bf mo full" style="--ar:0.48375"><i><b></b><b></b><b></b></i><a href="img/story/linkareer-mo.jpg" target="_blank" rel="noopener"><img src="img/story/linkareer-mo.jpg" alt="신입/인턴 홈 모바일 화면" loading="lazy"></a></div></div></div>
   <div class="pft" data-r="4"><span>Linkareer · 신입/인턴 채용홈</span><a class="btn" href="./#project-linkareer-recruit-home" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
  </div>
 </section>
