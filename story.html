@@ -615,13 +615,14 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
 .pst .bf>i b{width:7px;height:7px;border-radius:50%;background:#191f2829}
 .pst .bf a{display:block;flex:1;min-height:0}
 .pst .bf img,.pst .bf video{display:block;width:100%;height:100%;object-fit:cover;object-position:top;background:#f3f4f6}
-.pst .bf.sl>i,.pst .bf.ph>i{display:none}
+.pst .bf.sl>i,.pst .bf.mo>i{display:none}
 .pst .bf.sl{border-radius:10px;border-bottom:1px solid #191f2824;width:min(100%,calc(var(--fh) * var(--ar) * 1.15))}
-.pst .bf.ph{flex:none;width:calc((var(--mh) - 34px) * .62);border:5px solid #191f28;border-bottom:0;border-radius:18px 18px 0 0}
-.pst .pmw:has(.ph) .bf:not(.ph){width:min(76%,calc(var(--fh) * var(--ar) * 1.3))}
+.pst .bf.mo{flex:none;width:calc((var(--mh) - 34px) * .62);border:5px solid #191f28;border-bottom:0;border-radius:18px 18px 0 0}
+.pst .pmw:has(.mo) .bf:not(.mo){width:min(76%,calc(var(--fh) * var(--ar) * 1.3))}
 .pst .pfl:not(.pmd) ol{margin-top:10px;gap:8px!important;column-gap:8px!important;grid-auto-rows:1fr}
 .pst .pfl:not(.pmd) li{border-top:0!important;background:#191f280a;border-radius:10px;padding:14px 14px 13px!important}
 .pst .pfl:not(.pmd) li:before{display:none}
+.pst .pfl:not(.pmd):has(.lb em) li:before{display:block;top:16px;left:auto;right:14px}
 .pst .pfl:not(.pmd) li i{margin-bottom:auto;font-size:clamp(18px,1.7vw,24px);font-weight:800;color:#191f2840;letter-spacing:-.03em}
 .pst .pfl:not(.pmd) li b{font-size:15px}
 .pst .kt{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
@@ -1076,11 +1077,12 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
  .pst .pfl:not(.pmd) ol{margin-top:8px;gap:5px!important;column-gap:5px!important}
  .pst .pfl:not(.pmd) li{padding:8px 8px 7px!important;border-radius:7px}
  .pst .pfl:not(.pmd) li i{font-size:14px}
+ .pst .pfl:not(.pmd):has(.lb em) li:before{top:10px;right:8px;width:7px;height:7px}
  .pst .pfl:not(.pmd) li b{font-size:11.5px}
  .pst .bf{--fh:calc(var(--mh) - 30px);border-radius:8px 8px 0 0}
  .pst .bf>i{padding:5px 7px;gap:4px}.pst .bf>i b{width:5px;height:5px}
- .pst .bf.ph{border-width:3px;border-radius:12px 12px 0 0}
- .pst .pmw:has(.ph) .bf:not(.ph){width:min(70%,calc(var(--fh) * var(--ar) * 1.3))}
+ .pst .bf.mo{border-width:3px;border-radius:12px 12px 0 0}
+ .pst .pmw:has(.mo) .bf:not(.mo){width:min(70%,calc(var(--fh) * var(--ar) * 1.3))}
  .pst .kt{gap:3px}.pst .kt button{font-size:10px;padding:3px 7px}
 }
 </style>
@@ -1183,7 +1185,7 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
    <div><p class="lb">Concept</p><b>Automate ·<br>Centralize · Focus</b><p class="ds">계산·문서는 자동화,<br>QA·세그먼트 판단은 사람이</p></div>
    <div class="rr"><p class="lb">Result</p><span class="fr">2명 × 약 2일</span><b class="big">1명 × 1일<br>미만</b><p class="ds">테스트 1건 분석·리포트</p></div>
   </div>
-  <div class="pfl pmd" data-r="3"><p class="lb">Screens </p><div class="pmw"><div class="bf" style="--ar:2.1660649819494586"><i><b></b><b></b><b></b></i><a href="img/story/optix-overview.jpg" target="_blank" rel="noopener"><img src="img/story/optix-overview.jpg" alt="Overview · 전체 테스트 현황" loading="lazy"></a></div></div></div>
+  <div class="pfl" data-r="3" style="--n:8;--m:4"><p class="lb">Flow <span><em><i class="a"></i>자동화</em><em><i class="i"></i>AI 보조</em><em><i class="h"></i>사람 판단</em></span></p><ol><li class="h"><i>01</i><b>Request</b><span>요건 접수</span></li><li class="h"><i>02</i><b>Review</b><span>개발 가능성</span></li><li class="a"><i>03</i><b>Sample Size</b><span>기간 자동 계산</span></li><li class="i"><i>04</i><b>Scenario</b><span>AI 초안·PPTX</span></li><li class="h"><i>05</i><b>Dev</b><span>개발 카드</span></li><li class="a"><i>06</i><b>QA</b><span>QA URL 생성</span></li><li class="a"><i>07</i><b>Analysis</b><span>유의성 판정</span></li><li class="i"><i>08</i><b>Report</b><span>AI 리포트</span></li></ol></div>
   <div class="pft" data-r="4"><span>A/B Test Ops Platform · Cheil Worldwide</span><a class="btn" href="./#project-ab-ops" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
  </div>
 </section>
@@ -1223,7 +1225,7 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
   <div class="pft" data-r="4"><span>Chrome Extension · Local LLM</span><a class="btn" href="./#award-ax" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
  </div>
 </section>
-<section class="s pst" id="recruit-home" data-nav="works" style="--bg:#f4efe8">
+<section class="s pst" id="recruit-home" data-nav="works" style="--bg:#ffffff">
  <div class="in">
   <div class="ph1" data-r><span>WORK 04<span class="dt">.</span> &nbsp;서비스 기획 · 링커리어</span><span>2024.04 — 06 · 기획 전담</span></div>
   <div class="ph2" data-r>
@@ -1237,11 +1239,11 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
    <div><p class="lb">Concept</p><b>공고 수 대신<br>합격 콘텐츠</b><p class="ds">공채 시기별로 필요한<br>콘텐츠를 전면에</p></div>
    <div class="rr"><p class="lb">Result</p><b class="big">출시 후<br>현재까지 운영 중</b><p class="ds">PC·MO·CMS 화면설계서 전담</p></div>
   </div>
-  <div class="pfl pmd" data-r="3"><p class="lb">Screens </p><div class="pmw"><div class="bf" style="--ar:1.521985815602837"><i><b></b><b></b><b></b></i><a href="img/linkareer/live-top.jpg" target="_blank" rel="noopener"><img src="img/linkareer/live-top.jpg" alt="신입/인턴 홈 PC 화면" loading="lazy"></a></div><div class="bf ph" style="--ar:0.48375"><i><b></b><b></b><b></b></i><a href="img/story/linkareer-mo.jpg" target="_blank" rel="noopener"><img src="img/story/linkareer-mo.jpg" alt="신입/인턴 홈 모바일 화면" loading="lazy"></a></div></div></div>
+  <div class="pfl pmd" data-r="3"><p class="lb">Screens </p><div class="pmw"><div class="bf" style="--ar:1.521985815602837"><i><b></b><b></b><b></b></i><a href="img/linkareer/live-top.jpg" target="_blank" rel="noopener"><img src="img/linkareer/live-top.jpg" alt="신입/인턴 홈 PC 화면" loading="lazy"></a></div><div class="bf mo" style="--ar:0.48375"><i><b></b><b></b><b></b></i><a href="img/story/linkareer-mo.jpg" target="_blank" rel="noopener"><img src="img/story/linkareer-mo.jpg" alt="신입/인턴 홈 모바일 화면" loading="lazy"></a></div></div></div>
   <div class="pft" data-r="4"><span>Linkareer · 신입/인턴 채용홈</span><a class="btn" href="./#project-linkareer-recruit-home" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
  </div>
 </section>
-<section class="s pst" id="ringle" data-nav="works" style="--bg:#f4efe8">
+<section class="s pst" id="ringle" data-nav="works" style="--bg:#ffffff">
  <div class="in">
   <div class="ph1" data-r><span>WORK 05<span class="dt">.</span> &nbsp;사용자 리서치 · 공모전</span><span>2025.12 — 2026.03 · 2인 팀</span></div>
   <div class="ph2" data-r>
