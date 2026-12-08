@@ -616,7 +616,8 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
 .pst .bf a{display:block;flex:1;min-height:0}
 .pst .bf img,.pst .bf video{display:block;width:100%;height:100%;object-fit:cover;object-position:top;background:#f3f4f6}
 .pst .bf.sl>i,.pst .bf.mo>i{display:none}
-.pst .bf.sl{border-radius:10px;border-bottom:1px solid #191f2824;width:min(100%,calc(var(--fh) * var(--ar) * 1.15))}
+.pst .bf.sl{border-radius:10px;border-bottom:1px solid #191f2824;height:auto;max-height:100%;width:min(100%,calc((var(--mh) - 36px) * var(--ar)))}
+.pst .bf.sl img{height:auto;aspect-ratio:var(--ar);object-fit:contain}
 .pst .bf.mo{flex:none;width:calc((var(--mh) - 34px) * .62);border:5px solid #191f28;border-bottom:0;border-radius:18px 18px 0 0}
 .pst .pmw:has(.mo) .bf:not(.mo){width:min(76%,calc(var(--fh) * var(--ar) * 1.3))}
 .pst .pfl:not(.pmd) ol{margin-top:10px;gap:8px!important;column-gap:8px!important;grid-auto-rows:1fr}
