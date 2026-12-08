@@ -546,7 +546,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 /* ===== concept board ===== */
 .s.board{background:var(--g2)!important}
 .board .in{width:100%}
-.bd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,auto);gap:12px}
+.bd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,auto);gap:10px}
 .bd .t{background:#fff;border-radius:18px;padding:16px 18px;min-width:0}
 .bd .lb{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .bd .ds{margin-top:6px;font-size:13px;line-height:1.5;color:var(--t2)}
@@ -578,7 +578,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
 .bd .fw li{border-radius:10px;padding:8px 9px;background:var(--g1);border-top:3px solid var(--t4)}
 .bd .fw li i{font-style:normal;font-size:10px;font-weight:800;color:var(--t3)}
 .bd .fw li b{display:block;font-size:12.5px;font-weight:800;color:var(--t1);margin-top:2px}
-.bd .fw li span{display:block;font-size:11px;color:var(--t3);margin-top:1px;line-height:1.35}
+.bd .fw li span{display:block;font-size:10.5px;color:var(--t3);margin-top:1px;line-height:1.35}
 .bd .a{background:var(--t1)}.bd .i{background:var(--p)}.bd .h{background:var(--t4)}
 .bd .fw li.a{border-top-color:var(--t1);background:var(--g1)}.bd .fw li.i{border-top-color:var(--p)}.bd .fw li.h{border-top-color:var(--t4)}
 /* ================= MOBILE ================= */
@@ -889,25 +889,31 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  .wk .pidr li.r em{color:#ffffff8c!important}
  .wk .pidr p{font-size:14px!important;line-height:1.45}
  .about .ph{margin-top:18px;margin-bottom:18px}
- .bd{grid-template-columns:1fr 1fr;gap:8px}
- .bd .t{padding:14px 15px;border-radius:14px}
- .bd .ti{grid-column:1 / 3;padding:18px}
- .bd .ti h2{font-size:28px;margin-top:10px}
- .bd .ti .sb{font-size:13px}
- .bd .ti .ft{padding-top:14px;font-size:11.5px}
- .bd .ti .btn{height:36px!important;padding:0 12px!important;font-size:12.5px!important}
- .bd .im{grid-column:1 / 3;grid-row:auto;height:20vh}
- .bd .rs b{font-size:18px}
- .bd .tg b,.bd .cc b{font-size:14px}
- .bd .ds{font-size:12px}
- .bd .lb{font-size:10px;margin-bottom:6px}
- .bd .pb{grid-column:1 / 3}
- .bd .cc{grid-column:1 / 3}
+ .s.board{padding-top:calc(58px + env(safe-area-inset-top))!important;padding-bottom:14px!important}
+ .bd{grid-template-columns:1fr 1fr;gap:5px}
+ .bd .t{padding:11px 12px;border-radius:12px}
+ .bd .lb{font-size:9.5px;margin-bottom:4px}
+ .bd .ds{font-size:11px;margin-top:3px;line-height:1.4}
+ .bd .ti{grid-column:1 / 3;padding:12px 14px 10px}
+ .bd .ti .k{font-size:11px}
+ .bd .ti h2{font-size:21px;margin-top:5px}
+ .bd .ti .sb{font-size:11.5px;margin-top:5px}
+ .bd .ti .ft{padding-top:10px;font-size:10.5px}
+ .bd .ti .btn{height:30px!important;padding:0 10px!important;font-size:11.5px!important}
+ .bd .im{grid-column:1 / 3;grid-row:auto;height:10vh}
+ .bd .im img{object-position:right top}
+ .bd .im .cp{left:8px;bottom:8px;font-size:9.5px;padding:3px 8px}
+ .bd .rs .fr{font-size:11px}
+ .bd .rs b{font-size:15px}
+ .bd .tg b,.bd .cc b{font-size:12.5px}
+ .bd .pb li{font-size:11px;padding:2px 0;line-height:1.3}
+ .bd .pb li b{display:block;margin:0}
  .bd .fw{grid-column:1 / 3}
- .bd .fw .lb{flex-wrap:wrap}
- .bd .fw ol{gap:5px}
- .bd .fw li{padding:6px 7px}
- .bd .fw li b{font-size:11px}
+ .bd .fw .lb span{gap:6px;font-size:9px}
+ .bd .fw ol{gap:4px}
+ .bd .fw li{padding:4px 6px;border-radius:7px;border-top-width:2px}
+ .bd .fw li i{font-size:8.5px}
+ .bd .fw li b{font-size:10.5px;margin-top:0}
  .bd .fw li span{display:none}
  .bio{margin-top:18px}
  .abx{display:block;margin-top:18px}
@@ -980,7 +986,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
  .wk .acts{position:absolute;top:0;right:0;margin:0!important;height:27px;align-items:center}
  .wk .acts .btn{height:27px!important;padding:0 2px!important;box-shadow:none!important;background:none!important;font-size:13px!important;font-weight:600;color:var(--t2)!important;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--g3)}
 }
-@media (min-width:761px) and (max-height:780px){.wk .pidr li{padding:9px 16px!important}.wk .pidr{gap:6px!important}.pidr{margin-top:18px!important}.ac li{padding:6px 0}.ac{margin-top:22px}.ac>div{padding:18px}
+@media (min-width:761px) and (max-height:780px){.bd{gap:8px}.bd .t{padding:12px 15px}.bd .ti{padding:18px 20px}.bd .ti h2{font-size:32px;margin-top:8px}.bd .ti .sb{font-size:13px}.bd .ti .ft{padding-top:12px}.bd .fw li{padding:6px 8px}.bd .pb li{padding:3px 0}.wk .pidr li{padding:9px 16px!important}.wk .pidr{gap:6px!important}.pidr{margin-top:18px!important}.ac li{padding:6px 0}.ac{margin-top:22px}.ac>div{padding:18px}
 
 }
 
@@ -1076,7 +1082,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
     <p class="k">WORK 01<span class="dt">.</span> <span>내부 서비스 기획 · 제일기획</span></p>
     <h2>A/B 테스트<br>E2E 운영 플랫폼</h2>
     <p class="sb">요청부터 리포트까지, 흩어진 운영 업무를 하나의 흐름으로</p>
-    <div class="ft"><span>2025 — 2026 · 단독 기획·개발</span><a class="btn" href="./#project-ab-ops" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
+    <div class="ft"><span>2025 — 2026 · 기획·개발</span><a class="btn" href="./#project-ab-ops" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
    </div>
    <div class="t im" data-r="2"><img src="img/story/optix-overview.jpg" alt="Overview 화면 (샘플 데이터)"><span class="cp">Overview · 샘플 데이터</span></div>
    <div class="t rs" data-r="2"><p class="lb">Result</p><span class="fr">2명 × 2일</span><b>→ 1명 × 1일 미만</b><p class="ds">테스트 1건 분석·리포트</p></div>
@@ -1108,7 +1114,7 @@ body.dkp .totop{background:#fff}body.dkp .totop svg{stroke:var(--t1)}
   <div>
    <p class="ey" data-r><b>WORK 03<span class="dt">.</span></b><span class="mt">AX 공모전 · 제일기획</span></p>
    <h2 class="h2" data-r>S.COM QA Toolkit<small>개발자 도구 없이 클릭만으로 하는 A/B 테스트 QA</small></h2>
-   <p class="rl" data-r>2026 · 기획 · UX 설계 · 개발 · Chrome Extension</p>
+   <p class="rl" data-r>2026 · 단독 기획 · UX 설계 · 개발 · Chrome Extension</p>
    <ul class="pidr" data-r="3">
     <li><em>Problem</em><p>QA마다 개발자 도구를 오가며 요소·태깅을 찾는 수작업 반복</p></li>
     <li><em>Insight</em><p>개발 지식이 없으면 <b>QA 자체가 어려운 구조</b></p></li>
