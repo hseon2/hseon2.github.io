@@ -603,6 +603,26 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
 .pst .pfl ol{border-top:0!important;column-gap:0!important}
 .pst .pfl li{border-top:1px solid #191f2840}
 @media (max-width:760px){br.pcb{display:none}}
+/* ===== key visual pages ===== */
+.pkv{--kh:calc(var(--app-h,100svh) - 310px)}
+.pkv:has(.kt){--kh:calc(var(--app-h,100svh) - 370px)}
+.pkv .kh{margin-top:22px;font-size:clamp(26px,2.4vw,34px);font-weight:800;letter-spacing:-.04em;line-height:1.2;color:var(--t1);text-align:center}
+.pkv .bf a{display:block}
+.pkv .kvw{margin-top:22px;display:flex;justify-content:center;align-items:flex-end;gap:22px}
+.pkv .bf{flex:0 1 auto;width:min(100%,calc(var(--kh) * var(--ar)));background:#fff;border:1px solid #191f2824;border-radius:12px;overflow:hidden;box-shadow:0 26px 60px -30px #191f2866;display:flex;flex-direction:column;min-width:0}
+.pkv .bf>i{display:flex;gap:6px;padding:9px 12px;background:#f3f4f6;border-bottom:1px solid #191f2812;flex:none}
+.pkv .bf>i b{width:8px;height:8px;border-radius:50%;background:#191f2829}
+.pkv .bf img,.pkv .bf video{display:block;width:100%;height:auto;aspect-ratio:var(--ar);object-fit:cover;object-position:top;background:#f3f4f6}
+.pkv .bf.ph{flex:none;width:min(24%,calc(var(--kh) * var(--ar)));border-radius:22px;border:6px solid #191f28}
+.pkv .bf.ph>i{display:none}
+.pkv .bf.sl>i{display:none}
+.pkv .kvw:has(.ph) .bf:not(.ph){width:min(74%,calc(var(--kh) * var(--ar)))}
+.pkv .kt{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:22px}
+.pkv .kt button{font:inherit;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;border:1px solid #191f2833;background:transparent;color:var(--t2);cursor:pointer}
+.pkv .kt button.on{background:var(--t1);border-color:var(--t1);color:#fff}
+.pkv .kt+.kvw{margin-top:14px}
+.pkv .kc{font-style:normal}
+
 /* ================= MOBILE ================= */
 @media (max-width:760px){
  .s{padding:calc(76px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom))}
@@ -1044,6 +1064,21 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
 .pst .pg>div:not(.rr)>b{font-size:clamp(21px,1.9vw,28px)!important;line-height:1.2!important;letter-spacing:-.045em!important;font-weight:800!important}
 @media (max-width:760px){.pst .pg>div:not(.rr)>b{font-size:17px!important}}
 </style>
+<style>
+@media (max-width:760px){
+ .pkv{--kh:calc(var(--app-h,100svh) - 250px)}
+ .pkv .kh{margin-top:18px;font-size:22px}
+ .pkv:has(.kt){--kh:calc(var(--app-h,100svh) - 300px)}
+ .pkv .kvw{margin-top:18px;gap:10px}
+ .pkv .bf{border-radius:8px}
+ .pkv .bf>i{padding:6px 8px;gap:4px}.pkv .bf>i b{width:6px;height:6px}
+ .pkv .bf.ph{border-radius:14px;border-width:4px;width:min(27%,calc(var(--kh) * var(--ar)))}
+ .pkv .kvw:has(.ph) .bf:not(.ph){width:min(71%,calc(var(--kh) * var(--ar)))}
+ .pkv .kt{margin-top:16px;gap:5px}
+ .pkv .kt button{font-size:11.5px;padding:6px 10px}
+ .pkv .kt+.kvw{margin-top:10px}
+}
+</style>
 </head>
 <body>
 <header class="top">
@@ -1147,6 +1182,14 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
   <div class="pft" data-r="4"><span>A/B Test Ops Platform · Cheil Worldwide</span><a class="btn" href="./#project-ab-ops" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
  </div>
 </section>
+<section class="s pst pkv" id="optix-v" data-nav="works" style="--bg:#ffffff">
+ <div class="in">
+  <div class="ph1" data-r><span>WORK 01<span class="dt">.</span> &nbsp;Screens</span><span>내부 서비스 기획 · 제일기획</span></div>
+  <h3 class="kh" data-r>A/B 테스트 E2E 운영 플랫폼</h3>
+  <div class="kvw" data-r="2"><div class="bf" style="--ar:2.1660649819494586"><i><b></b><b></b><b></b></i><a href="img/story/optix-overview.jpg" target="_blank" rel="noopener"><img src="img/story/optix-overview.jpg" alt="Overview · 전체 테스트 현황" loading="lazy"></a></div></div>
+  <div class="pft" data-r="3"><span>Overview · 전체 테스트 현황 · 샘플 데이터</span><a class="btn" href="./#project-ab-ops" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
+ </div>
+</section>
 <section class="s pst" id="governance" data-nav="works" style="--bg:#ffffff">
  <div class="in">
   <div class="ph1" data-r><span>WORK 02<span class="dt">.</span> &nbsp;내부 서비스 기획 · 제일기획</span><span>2026 · 기획·설계·개발·운영</span></div>
@@ -1183,6 +1226,14 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
   <div class="pft" data-r="4"><span>Chrome Extension · Local LLM</span><a class="btn" href="./#award-ax" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
  </div>
 </section>
+<section class="s pst pkv" id="qa-toolkit-v" data-nav="works" style="--bg:#ffffff">
+ <div class="in">
+  <div class="ph1" data-r><span>WORK 03<span class="dt">.</span> &nbsp;Screens</span><span>AX 공모전 · 제일기획</span></div>
+  <h3 class="kh" data-r>S.COM QA Toolkit</h3>
+  <div class="kt" data-r="2"><button type="button" class="on" data-v="demo1" data-c="태깅 확인 › 콜 기록">태깅 확인</button><button type="button" data-v="demo2" data-c="QA 모드 › CSS 확인">CSS 확인</button><button type="button" data-v="demo5" data-c="QA 모드 › QA 링크 › 체크리스트">QA 체크리스트</button><button type="button" data-v="demo3" data-c="QA 모드 › Activity 확인">Activity 확인</button></div><div class="kvw" data-r="2"><div class="bf" style="--ar:1.6"><i><b></b><b></b><b></b></i><video data-src="ax/videos/demo1.mp4" poster="ax/videos/demo1.jpg" muted loop playsinline preload="none"></video></div></div>
+  <div class="pft" data-r="3"><span><em class="kc">태깅 확인 › 콜 기록</em> · 예시 데이터 시연</span><a class="btn" href="./#award-ax" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
+ </div>
+</section>
 <section class="s pst" id="recruit-home" data-nav="works" style="--bg:#f4efe8">
  <div class="in">
   <div class="ph1" data-r><span>WORK 04<span class="dt">.</span> &nbsp;서비스 기획 · 링커리어</span><span>2024.04 — 06 · 기획 전담</span></div>
@@ -1201,6 +1252,14 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
   <div class="pft" data-r="4"><span>Linkareer · 신입/인턴 채용홈</span><a class="btn" href="./#project-linkareer-recruit-home" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
  </div>
 </section>
+<section class="s pst pkv" id="recruit-home-v" data-nav="works" style="--bg:#f4efe8">
+ <div class="in">
+  <div class="ph1" data-r><span>WORK 04<span class="dt">.</span> &nbsp;Screens</span><span>서비스 기획 · 링커리어</span></div>
+  <h3 class="kh" data-r>신입/인턴 홈</h3>
+  <div class="kvw" data-r="2"><div class="bf" style="--ar:1.521985815602837"><i><b></b><b></b><b></b></i><a href="img/linkareer/live-top.jpg" target="_blank" rel="noopener"><img src="img/linkareer/live-top.jpg" alt="신입/인턴 홈 PC 화면" loading="lazy"></a></div><div class="bf ph" style="--ar:0.48375"><i><b></b><b></b><b></b></i><a href="img/story/linkareer-mo.jpg" target="_blank" rel="noopener"><img src="img/story/linkareer-mo.jpg" alt="신입/인턴 홈 모바일 화면" loading="lazy"></a></div></div>
+  <div class="pft" data-r="3"><span>신입/인턴 홈 · PC · MO 실제 서비스 화면</span><a class="btn" href="./#project-linkareer-recruit-home" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
+ </div>
+</section>
 <section class="s pst" id="ringle" data-nav="works" style="--bg:#f4efe8">
  <div class="in">
   <div class="ph1" data-r><span>WORK 05<span class="dt">.</span> &nbsp;사용자 리서치 · 공모전</span><span>2025.12 — 2026.03 · 2인 팀</span></div>
@@ -1217,6 +1276,14 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
   </div>
   <div class="pfl" data-r="3" style="--n:5;--m:3"><p class="lb">Key Features </p><ol><li class="h"><i>01</i><b>Listening</b><span>리스닝 기반 표현 학습</span></li><li class="h"><i>02</i><b>Course</b><span>맞춤 코스 생성</span></li><li class="h"><i>03</i><b>Suggest</b><span>대화 중 표현 추천</span></li><li class="h"><i>04</i><b>Upgrade</b><span>표현 복습</span></li><li class="h"><i>05</i><b>Report</b><span>표현 성장 리포트</span></li></ol></div>
   <div class="pft" data-r="4"><span>제5회 Ringle 서비스 기획 공모전</span><a class="btn" href="./#project-ringle" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
+ </div>
+</section>
+<section class="s pst pkv" id="ringle-v" data-nav="works" style="--bg:#f4efe8">
+ <div class="in">
+  <div class="ph1" data-r><span>WORK 05<span class="dt">.</span> &nbsp;Screens</span><span>사용자 리서치 · 공모전</span></div>
+  <h3 class="kh" data-r>링글 AI 튜터 개선안</h3>
+  <div class="kvw" data-r="2"><div class="bf sl" style="--ar:1.7777777777777777"><i><b></b><b></b><b></b></i><a href="img/ringle/concept.jpg" target="_blank" rel="noopener"><img src="img/ringle/concept.jpg" alt="Service Concept · 말하기를 넘어 실력을 Upgrade" loading="lazy"></a></div></div>
+  <div class="pft" data-r="3"><span>Service Concept · 공모전 제안 화면</span><a class="btn" href="./#project-ringle" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
  </div>
 </section>
 <section class="s pjl" data-nav="works">
@@ -1279,6 +1346,7 @@ $('hb').onclick=e=>{e.stopPropagation();document.body.classList.toggle('mo')};
 document.addEventListener('click',e=>{if(!e.target.closest('#mn,#hb'))document.body.classList.remove('mo')});
 document.querySelectorAll('a.cp').forEach(a=>a.addEventListener('click',e=>{if(!navigator.clipboard)return;e.preventDefault();const t0=a.textContent;navigator.clipboard.writeText(a.dataset.copy).then(()=>{a.classList.add('done');a.textContent='복사됐어요';setTimeout(()=>{a.classList.remove('done');a.textContent=t0},1600)}).catch(()=>{location.href=a.href})}));
 {const t=location.hash&&document.querySelector(location.hash),i=S.indexOf(t);if(i>0)cur=i;S.forEach(s=>s.style.transition='none');upd();requestAnimationFrame(()=>requestAnimationFrame(()=>S.forEach(s=>s.style.transition='')))}
+document.addEventListener('click',e=>{const b=e.target.closest('.pkv .kt button');if(!b)return;const w=b.closest('.pkv'),v=w.querySelector('video');w.querySelectorAll('.kt button').forEach(x=>x.classList.toggle('on',x===b));v.dataset.src='ax/videos/'+b.dataset.v+'.mp4';v.poster='ax/videos/'+b.dataset.v+'.jpg';v.src=v.dataset.src;v.play().catch(()=>{});const c=w.querySelector('.kc');if(c)c.textContent=b.dataset.c});
 </script>
 </body>
 </html>
