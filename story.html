@@ -17,6 +17,7 @@ b{font-weight:700}
 a{color:inherit;text-decoration:none}
 .deck{position:fixed;inset:0;overflow:hidden}
 @supports (height:100svh){.deck{bottom:auto;height:100svh}}
+.deck{bottom:auto;height:var(--app-h,100svh)}
 .s{position:absolute;inset:0;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center;padding:96px 8vw 64px;transition:transform .5s cubic-bezier(.3,0,.1,1)}
 .in{width:100%;max-width:1120px;max-height:100%}
 .gr{background:var(--g1)}
@@ -565,7 +566,7 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
 .pst .rr{background:var(--t1);color:#fff;margin:-2px 0;padding:18px 20px!important}
 .pst .rr .lb{color:var(--y)}
 .pst .rr .fr{font-size:14px;font-weight:600;color:#ffffff73;text-decoration:line-through}
-.pst .rr .big{margin-top:2px;font-size:clamp(26px,2.4vw,36px)!important;line-height:1.05!important;letter-spacing:-.045em!important;color:var(--y)}
+.pst .rr .big{margin-top:2px;font-size:clamp(21px,1.9vw,28px)!important;line-height:1.05!important;letter-spacing:-.045em!important;color:var(--y)}
 .pst .rr .ds{color:#ffffffa6}
 .pst .pfl{margin-top:20px}
 .pst .pfl .lb span{display:flex;gap:12px;font-size:10.5px;letter-spacing:.02em;text-transform:none;font-weight:700}
@@ -917,13 +918,13 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
  .wl .wt em{font-size:11.5px}
  .wl .wr{grid-column:2;grid-row:2;text-align:left;font-size:12.5px}
  .wl i{grid-column:3;grid-row:1 / span 2;font-size:15px}
- .s.pst{padding:calc(max(22px, 11.5vh - 52px) + env(safe-area-inset-top)) 20px 14px!important}
+ .s.pst{padding:calc(14px + env(safe-area-inset-top)) 20px 12px!important}
  .pst .ph1{font-size:10.5px;padding-bottom:8px}
- .pst .ph2{margin-top:14px}
- .pst .ph2 h2{font-size:34px}
+ .pst .ph2{margin-top:10px}
+ .pst .ph2 h2{font-size:30px}
  .pst .no{font-size:64px}
  .pst .psb{margin-top:10px;font-size:13px}
- .pst .pg{grid-template-columns:1fr 1fr;margin-top:16px}
+ .pst .pg{grid-template-columns:1fr 1fr;margin-top:12px}
  .pst .pg>div{padding:11px 12px 12px;border-left:1px solid #191f2840;border-top:1px solid #191f2840}
  .pst .pg>div:nth-child(odd){border-left:0;padding-left:0}
  .pst .pg>div:nth-child(-n+2){border-top:0}
@@ -932,19 +933,19 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
  .pst .pg li{font-size:11.5px;padding:2px 0}
  .pst .lb{font-size:9.5px;margin-bottom:6px}
  .pst .rr{margin:0;padding:12px 14px!important}
- .pst .rr .big{font-size:clamp(18px,5.4vw,22px)!important;word-break:keep-all}
+ .pst .rr .big{font-size:17px!important;line-height:1.2!important;word-break:keep-all}
  .pst .rr .fr{font-size:12px}
- .pst .pfl{margin-top:14px}
+ .pst .pfl{margin-top:12px}
  .pst .pfl .lb span{gap:8px;font-size:9px}
- .pst .pfl ol{grid-template-columns:repeat(var(--m,4),1fr);row-gap:10px}
+ .pst .pfl ol{grid-template-columns:repeat(var(--m,4),1fr);row-gap:6px}
  .pst .pfl li{padding:8px 6px 0 0}
  .pst .pfl li b{font-size:11.5px}
  .pst .pfl li span{font-size:9.5px}
  .pst .pft{margin-top:14px;font-size:10px}
  .s.pst>.in{height:auto}
  .pst .pg>div{min-height:136px}
- .pst .pfl{min-height:138px}
- .pst .pft{margin-top:14px!important;padding-top:0}
+ .pst .pfl{min-height:136px}
+ .pst .pft{margin-top:10px!important;padding-top:0}
  .pst .pft .btn{height:36px!important;padding:0 14px!important;font-size:12.5px!important}
  .bio{margin-top:18px}
  .abx{display:block;margin-top:18px}
@@ -1231,6 +1232,7 @@ $('dots').innerHTML=S.map((s,i)=>`<button aria-label="${i+1}번째 페이지"></
 const DT=[...$('dots').children];DT.forEach((d,i)=>d.onclick=()=>go(i));
 const MN=[...document.querySelectorAll('#mn a')];
 const place=()=>S.forEach((s,k)=>{const d=k-cur;s.style.transform=`translateY(${d*100}%)`;s.style.visibility=Math.abs(d)>1?'hidden':''});
+const setAH=()=>{const h=(window.visualViewport&&visualViewport.height)||innerHeight;document.documentElement.style.setProperty('--app-h',Math.round(Math.min(h,innerHeight))+'px')};setAH();addEventListener('resize',setAH);window.visualViewport&&visualViewport.addEventListener('resize',setAH);
 const go=i=>{i=Math.max(0,Math.min(S.length-1,i));if(i===cur)return;const t=S[i];t.scrollTop=i>cur?0:t.scrollHeight;cur=i;busy=Date.now();upd()};
 const cs=()=>{const c=S[cur];return{up:c.scrollTop>1,dn:c.scrollTop+c.clientHeight<c.scrollHeight-1}};
 document.querySelectorAll('[data-to]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=$(a.dataset.to);if(t)go(S.indexOf(t))}));
