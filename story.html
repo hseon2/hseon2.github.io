@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>/* phone landscape -> PC layout */(function(){var m=document.querySelector('meta[name=viewport]'),D='width=device-width,initial-scale=1,viewport-fit=cover',last='';function f(){var S=Math.min(screen.width,screen.height),coarse=matchMedia('(pointer:coarse)').matches,land=matchMedia('(orientation: landscape)').matches;var c=D;if(coarse&&S<540&&land){var r=Math.max(screen.width,screen.height)/Math.max(1,Math.min(screen.width,screen.height));var ratio=(innerWidth&&innerHeight)?Math.max(innerWidth,innerHeight)/Math.min(innerWidth,innerHeight):r;c='width='+Math.max(1280,Math.round(670*ratio))+',viewport-fit=cover'}if(c!==last){last=c;m.setAttribute('content',c)}}f();addEventListener('orientationchange',function(){m.setAttribute('content',D);last=D;setTimeout(f,250)});})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>/* phone landscape -> PC layout */(function(){var m=document.querySelector('meta[name=viewport]'),D='width=device-width,initial-scale=1,viewport-fit=cover',last='';function f(){var S=Math.min(screen.width,screen.height),coarse=matchMedia('(pointer:coarse)').matches,land=matchMedia('(orientation: landscape)').matches;var c=D;if(coarse&&S<540&&land){var r=Math.max(screen.width,screen.height)/Math.max(1,Math.min(screen.width,screen.height));var ratio=(innerWidth&&innerHeight)?Math.max(innerWidth,innerHeight)/Math.min(innerWidth,innerHeight):r;c='width='+Math.max(1280,Math.round(720*ratio))+',viewport-fit=cover'}if(c!==last){last=c;m.setAttribute('content',c)}}f();addEventListener('orientationchange',function(){m.setAttribute('content',D);last=D;setTimeout(f,250)});})();</script>
 <title>이희선 · Portfolio</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
@@ -1342,6 +1342,70 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
  .pst>.in{max-width:min(1000px,100%)!important}
 }
 </style>
+<style>
+/* ===== PC design system pass (type scale · width · rhythm) ===== */
+@media (min-width:761px){
+ /* one width + one top line for every page */
+ .s.about>.in,.s.abme>.in,.s.jn>.in,.s.chp>.in,.s.ovw>.in,.s.pjl>.in,.s.ct>.in{max-width:min(960px,100%)!important}
+ .s.about,.s.abme,.s.jn,.s.chp,.s.ovw,.s.pjl,.s.ct{padding-top:max(96px,calc((var(--app-h,100svh) - 620px) / 2))!important}
+ /* frame label */
+ .fh,.pst .ph1{font-size:12px!important;font-weight:700!important;padding-bottom:12px!important}
+ /* page titles: one size, one weight */
+ .s.abme .abx .h2,.s.jn .h2,.s.chp .h2,.s.ovw .h2,.s.pjl .h2{font-size:clamp(28px,2.25vw,32px)!important;font-weight:750!important;line-height:1.38!important;letter-spacing:-.045em!important;margin-top:clamp(26px,3.6vh,36px)!important}
+ .s.abme .abx .h2 .hi{font-size:15px!important;font-weight:600!important;color:var(--t3)!important;letter-spacing:-.02em!important;margin-bottom:10px!important}
+ .s.ct .h2{font-size:clamp(34px,2.9vw,42px)!important;font-weight:750!important;line-height:1.24!important;margin-top:clamp(26px,3.6vh,36px)!important}
+ /* body */
+ .s.about .bx,.s.abme .bio p,.s.chp .d,.s.ct .d{font-size:15px!important;line-height:1.75!important}
+ .s.abme .bio p:first-child b{font-size:19px!important;line-height:1.55!important}
+ .s.about .st{font-size:clamp(22px,1.8vw,26px)!important;line-height:1.42!important}
+ .s.about .nm{font-size:clamp(52px,4.4vw,64px)!important}
+ .s.about .nm span{font-size:17px!important;margin-top:10px!important}
+ .s.about .tg3 span{font-size:13px!important;height:32px!important}
+ /* list items: title 16 / meta 13 */
+ .s.chp .jd b,.s.jn .tm b{font-size:16px!important}
+ .s.chp .jd span,.s.jn .tm p{font-size:13px!important;line-height:1.55!important}
+ .s.jn .tm .yr{font-size:24px!important}
+ .s.jn .tm{margin-top:clamp(26px,3.6vh,36px)!important}
+ /* work list */
+ .s.ovw .wl{margin-top:clamp(22px,3vh,30px)!important}
+ .s.ovw .wl .wg{font-size:11.5px!important;letter-spacing:.06em}
+ .s.ovw .wl a{grid-template-columns:64px 1fr auto 24px!important;padding:17px 2px!important}
+ .s.ovw .wl .wn{font-size:26px!important}
+ .s.ovw .wl .wt b{font-size:17px!important}
+ .s.ovw .wl .wt em{font-size:13px!important}
+ .s.ovw .wl .wr,.s.ovw .wl .wr *{font-size:14px!important}
+ /* archive: projects left, awards + certificates stacked right */
+ .s.pjl .arc{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:auto 1fr;column-gap:48px!important;row-gap:0!important;margin-top:clamp(26px,3.6vh,36px)!important}
+ .s.pjl .arc>.arcg:nth-child(1){grid-row:1/3}
+ .s.pjl .arc>.arcg:nth-child(3){margin-top:28px}
+ .s.pjl .arc h3{font-size:11.5px!important;letter-spacing:.1em;padding-bottom:10px!important;border-bottom:1.5px solid var(--t1)!important}
+ .s.pjl .arc h3 span{font-size:11.5px!important}
+ .s.pjl .arc li>a,.s.pjl .arc li>div{grid-template-columns:72px minmax(0,1fr) 16px!important;padding:12px 0!important;align-items:baseline}
+ .s.pjl .arc .y{font-size:13px!important}
+ .s.pjl .arc .t b{font-size:15.5px!important;display:inline!important}
+ .s.pjl .arc .o{display:inline!important;margin-left:8px!important;font-size:13px!important}
+ .s.pjl .arc i{font-size:13px!important}
+}
+@media (min-width:1024px){
+ .pst>.in{max-width:min(960px,100%)!important}
+ body .s.pst.pst{align-items:flex-start!important;padding-top:max(96px,calc((var(--app-h,100svh) - 620px) / 2))!important;padding-bottom:32px!important;--mh:clamp(330px,calc(var(--app-h,100svh) - 270px),540px)}
+ body .s.pst.pst>.in{margin-top:0!important;margin-bottom:auto!important}
+ .pst .ph2 h2{font-size:clamp(32px,2.7vw,40px)!important}
+ .pst .psb{font-size:14.5px!important}
+ .pst .lb{font-size:11px!important}
+ .pst .pg b{font-size:16px!important;line-height:1.32!important}
+ .pst .pg li{font-size:13px!important}
+ .pst .ds{font-size:12.5px!important}
+ .pst .rr .big{font-size:22px!important}
+ .pst .sc>b{font-size:20px!important}
+ .pst .sls{grid-auto-rows:auto!important;align-content:start;gap:12px!important}
+ .pst .sc .sk{margin-top:16px!important}
+ .pst .sc .sd{font-size:13.5px!important}
+ .pst .pft{font-size:12px!important}
+ .pst .pft{gap:16px}
+ .pst .pft .btn{white-space:nowrap!important;flex:none;height:46px!important;font-size:14.5px!important;padding:0 22px!important;border-radius:14px!important}
+}
+</style>
 </head>
 <body>
 <header class="top">
@@ -1446,7 +1510,7 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
    <div class="rr"><p class="lb">Result</p><div class="rs"><p class="rk">운영 · 테스트 1건 분석·리포트</p><b class="big">공수 75% 이상 절감</b></div><div class="rs"><p class="rk">거버넌스 · 티켓 ↔ 액티비티</p><b class="big">약 2.6만 개 자동 매핑</b></div></div>
   </div>
   <div class="pfl psl" data-r="3"><p class="lb">Solutions <span class="sb">Base · 사내망 AI 개발·배포 환경</span></p><div class="sls"><div class="sc"><p class="sn">Solution 01</p><b>A/B 테스트 E2E 운영 플랫폼</b><span class="sd">요청부터 리포트까지, 흩어진 운영 업무를 하나의 흐름으로</span><p class="sk">Sample Size · AI Scenario · Dev &amp; QA · Analysis</p></div><div class="sc"><p class="sn">Solution 02</p><b>A/B 테스트 거버넌스 플랫폼</b><span class="sd">해외 법인 테스트의 리뷰·관리·보고를 한 곳에서</span><p class="sk">Daily Review · AT Activities · Weekly Monitoring · AI Q&amp;A</p></div></div></div>
-  <div class="pft" data-r="4"><span>A/B Test Ops · Governance · AI Infra · Cheil Worldwide</span><a class="btn" href="./#project-ab-ops" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
+  <div class="pft" data-r="4"><span>A/B Test Ops · Governance · AI Infra</span><a class="btn" href="./#project-ab-ops" target="_blank" rel="noopener">자세히 보기 ↗</a></div>
  </div>
 </section>
 <section class="s pst" id="qa-toolkit" data-nav="works" style="--bg:#ffffff">
