@@ -1087,19 +1087,21 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
 @media (max-width:760px) and (max-height:700px){.s:not(.mini){padding-top:calc(70px + env(safe-area-inset-top))}}
 @media (max-width:370px){.pst .ph2 h2{font-size:30px}.pst .no{font-size:54px}.pst .pg b{font-size:13px}.pst .pg li{font-size:11px}.pst .ds{font-size:11px}.pst .pfl li b{font-size:10.5px}.pst .pfl li span{font-size:9px}.s.pst{padding-left:16px!important;padding-right:16px!important}}
 
-/* about me pc: editorial */
+/* about me pc: poster frame */
 @media (min-width:761px){
+.s.abme>.in{max-width:1120px;top:0!important;margin-top:auto!important}
+.s.abme .ey{display:none!important}
+.abme .abx{margin-top:0}
 .abme .abx>div{display:block!important}
-.abme .abx .h2{font-size:clamp(28px,2.6vw,38px)!important;line-height:1.4}
-.abme .abx .bio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto auto;column-gap:72px;row-gap:18px;margin-top:44px!important;padding:40px 0 0!important;border-left:0!important;border-top:1px solid var(--g3);max-width:none}
-.abme .bio p{margin:0!important;font-size:16px!important;line-height:1.9!important;color:var(--t2)!important}
-.abme .bio p:first-child{grid-column:1;grid-row:1/3;position:relative;padding-top:34px}
-.abme .bio p:first-child:before{content:"\201C";position:absolute;top:-14px;left:-4px;font-size:64px;font-weight:800;line-height:1;color:var(--p)}
-.abme .bio p:first-child b{display:block;color:var(--t1)!important;font-size:clamp(22px,1.9vw,27px);font-weight:700;line-height:1.5;letter-spacing:-.035em}
+.abme .abx .h2{margin-top:clamp(24px,3.5vh,40px);font-size:clamp(34px,3.2vw,50px)!important;font-weight:800;line-height:1.3!important;letter-spacing:-.05em}
+.abme .abx .h2 .hi{font-size:.52em;font-weight:700;color:var(--t3);letter-spacing:-.03em;margin-bottom:.55em}
+.abme .abx .bio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(40px,5vw,80px);row-gap:16px;align-items:start;margin-top:clamp(36px,5.5vh,64px)!important;padding:0!important;border:0!important;max-width:none}
+.abme .bio p{margin:0!important;font-size:17px!important;line-height:1.85!important;color:var(--t2)!important}
+.abme .bio p:first-child{grid-column:1;grid-row:1/3;padding:0 0 0 22px;border-left:3px solid var(--p)}
+.abme .bio p:first-child b{display:block;color:var(--t1)!important;font-size:clamp(22px,1.9vw,28px);font-weight:700;line-height:1.5;letter-spacing:-.035em}
 .abme .bio p:nth-child(2),.abme .bio p:nth-child(3){grid-column:2}
 .abme .bio p br{display:none}
 .abme .abx .bio p,.abme .abx .bio p+p{margin:0!important}
-.s.abme>.in{top:0!important}
 }
 
 .abme .hi{display:block;margin-bottom:.5em}
@@ -1152,6 +1154,42 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
  .arc .o{display:inline;margin:0 0 0 5px;font-size:11px}
 }
 </style>
+<style>
+/* ===== PC poster frame: cover + journey (pilot) ===== */
+.fh{display:none}
+@media (min-width:761px){
+ .s.about>.in,.s.jn>.in{max-width:1120px}
+ .fh{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--t1);padding-bottom:12px;border-bottom:2px solid var(--t1)}
+ .fh span:first-child{text-transform:uppercase;letter-spacing:.08em}
+ /* cover */
+ .s.about .ck2,.s.about .mf{display:none!important}
+ .s.about .ab3{grid-template-columns:minmax(0,1fr) clamp(260px,24vw,340px);gap:clamp(40px,5vw,80px);align-items:stretch;margin-top:clamp(28px,4vh,48px)}
+ .s.about .ab3 .pp{order:2;width:100%;height:100%;min-height:340px;max-height:46vh;border-radius:24px}
+ .s.about .ab3t{display:flex;flex-direction:column}
+ .s.about .nm{font-size:clamp(64px,6.6vw,100px);line-height:.95;letter-spacing:-.055em}
+ .s.about .nm span{display:block;margin:14px 0 0;font-size:clamp(20px,1.7vw,26px);font-weight:600;letter-spacing:-.02em;color:var(--t4)}
+ .s.about .tg3{margin-top:22px}
+ .s.about .tg3 span{height:38px;padding:0 17px;font-size:15px}
+ .s.about .st{margin-top:auto;padding-top:36px;font-size:clamp(28px,2.6vw,40px);line-height:1.38;letter-spacing:-.045em}
+ .s.about .bx{margin-top:22px;padding:0;border-radius:0;background:none;font-size:16.5px;line-height:1.75}
+ /* journey */
+ .s.jn .ey{display:none!important}
+ .s.jn .tm:before,.s.jn .tm:after{display:none!important}
+ .s.jn .h2{margin-top:clamp(24px,3.5vh,40px);font-size:clamp(36px,3.5vw,54px)!important;font-weight:800;line-height:1.18!important;letter-spacing:-.05em}
+ .s.jn .tm{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:clamp(32px,5vh,56px)!important;border:0}
+ .s.jn .tm li{padding:22px 22px 24px!important;min-height:clamp(180px,22vh,230px);background:var(--g1);border-radius:16px;display:flex;flex-direction:column}
+
+ .s.jn .tm li:before{display:none}
+ .s.jn .tm .yr{position:static!important;display:block;background:none!important;padding:0!important;font-size:clamp(26px,2.2vw,34px);font-weight:800;letter-spacing:-.04em;color:#191f2840}
+ .s.jn .tm li>div{margin-top:auto}
+ .s.jn .tm b{font-size:clamp(17px,1.4vw,20px)!important;line-height:1.35;letter-spacing:-.03em}
+ .s.jn .tm p{font-size:14px!important;line-height:1.55!important;margin-top:6px!important;color:var(--t2)}
+ .s.jn .tm li.hl{background:var(--t1)}
+ .s.jn .tm li.hl .yr{color:var(--y)}
+ .s.jn .tm li.hl b{color:#fff}
+ .s.jn .tm li.hl p{color:#ffffffb3!important}
+}
+</style>
 </head>
 <body>
 <header class="top">
@@ -1168,6 +1206,7 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
 <section class="s about" id="intro" data-nav="intro">
  <div class="in">
   <p class="ck2" data-r>Portfolio 2026</p>
+  <div class="fh" data-r><span>Portfolio 2026</span><span>Service Planning · Data | Cheil Worldwide</span></div>
   <div class="ab3">
    <img class="pp" data-r src="photo.jpg" alt="이희선 프로필 사진">
    <div class="ab3t">
@@ -1183,6 +1222,7 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
 <section class="s abme" id="about" data-nav="about">
  <div class="in">
   <p class="ey" data-r>ABOUT ME<span class="dt">.</span></p>
+  <div class="fh" data-r><span>About me</span><span>이희선 · Heeseon Lee</span></div>
   <div class="abx">
   <div>
   <h2 class="h2" data-r><span class="hi">안녕하세요!</span>불편함을 지나치지 않고,<br><mark>개선으로 연결하는</mark> 기획자 이희선입니다.</h2>
@@ -1198,6 +1238,7 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
 <section class="s jn" id="journey" data-nav="about">
  <div class="in">
   <p class="ey" data-r>JOURNEY<span class="dt">.</span></p>
+  <div class="fh" data-r><span>Journey</span><span>2021 — Now</span></div>
   <h2 class="h2" data-r>사람을 이해하는 공부에서 시작해<br>기획으로 관심을 넓혀왔습니다</h2>
   <ol class="tm" data-r="2">
    <li><span class="yr">2021</span><div><b>교육 · HCI</b><p class="og">서울대학교 교육학 · HCI 연합전공</p></div></li>
