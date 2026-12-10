@@ -1682,6 +1682,46 @@ body .s.chp.chp .jd span{margin-top:3px!important}
 }
 @media (max-width:760px){body .s.pjl.pjl .arc>.arcg{grid-row:auto!important;margin-top:0!important}}
 </style>
+<style>
+/* optical centering: sit content above center */
+@media (min-width:761px){
+ body .s.about.about,body .s.abme.abme,body .s.jn.jn,body .s.chp.chp,body .s.ovw.ovw,body .s.pjl.pjl,body .s.ct.ct{padding-top:32px!important;padding-bottom:clamp(64px,14vh,160px)!important}
+}
+@media (min-width:1024px){
+ body .s.pst.pst{padding-top:28px!important;padding-bottom:clamp(48px,9vh,110px)!important}
+}
+</style>
+<style>
+@media (min-width:761px){
+ /* about: title left, quote + body right */
+ body .s.abme.abme>.in{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(48px,5vw,88px);align-items:center}
+ body .s.abme.abme .abx,body .s.abme.abme .abx>div{display:contents!important}
+ body .s.abme.abme .ey{grid-column:1;grid-row:1;align-self:end}
+ body .s.abme.abme .abx .h2{grid-column:1;grid-row:2;align-self:start}
+ body .s.abme.abme .abx .bio{grid-column:2;grid-row:1/3;display:block!important;margin:0!important;align-self:center}
+ body .s.abme.abme .bio p:first-child{padding:0!important;border:0!important;margin:0 0 18px!important}
+ body .s.abme.abme .bio p:first-child b{font-size:clamp(19px,1.6vw,22px)!important;line-height:1.5!important}
+ body .s.abme.abme .bio p+p{margin-top:12px!important}
+ body .s.abme.abme .bio p{font-size:16px!important;line-height:1.8!important}
+ /* journey text up a step */
+ body .s.jn.jn .tm .yr{font-size:16px!important}
+ body .s.jn.jn .tm b{font-size:18.5px!important}
+ body .s.jn.jn .tm p{font-size:15px!important}
+}
+@media (min-width:1024px){
+ /* poster: 자세히 보기 on the title line, right */
+ body .s.pst.pst .pft{grid-column:2!important;grid-row:2!important;justify-self:end!important;align-self:center!important;margin:clamp(24px,3.4vh,36px) 0 0!important;z-index:1;gap:14px}
+ body .s.pst.pst .pft>span{display:none}
+ body .s.pst.pst .pfl{grid-row:4/6!important}
+}
+</style>
+<style>
+@media (min-width:1024px){
+ body .s.pst.pst .psl{height:auto!important}
+ body .s.pst.pst .psl .sls{flex:none!important}
+ body .s.pst.pst .sc{overflow:visible!important;padding:18px 22px!important}
+}
+</style>
 </head>
 <body>
 <header class="top">
