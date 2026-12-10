@@ -878,10 +878,10 @@ const subp=(id,k='career')=>{const a=SUBP[id];if(!a)return'';return '<div class=
 const FOLD=(recent,old)=>recent.join('')+(old.length?`<div class="old" hidden>${old.join('')}</div><button type="button" class="more" aria-expanded="false" data-n="${old.length}">이전 기록 ${old.length}개 더 보기</button>`:'');
 document.addEventListener('click',e=>{const b=e.target.closest('button.more');if(!b)return;const o=b.previousElementSibling,open=o.hidden;o.hidden=!open;b.setAttribute('aria-expanded',open);b.textContent=open?'접기':`이전 기록 ${b.dataset.n}개 더 보기`});
 {const C=[
- ['award','ax','2026.11','Cheil AX Champion','Cheil Worldwide · <span class="mk">Top 10 / 93팀</span>','A/B 테스트 QA의 반복 수작업을 줄이는 Chrome Extension <b>S.COM QA Toolkit</b>으로 본선 진출, 본사 최종 발표'],
- ['project','ringle','2026.03','제5회 Ringle 서비스 기획 공모전','Ringle · <span class="mk">Top 14 / 181팀</span>','실전 목적 학습자의 ‘실력 정체 구간’에 주목한 <b>링글 AI 튜터 서비스 개선안</b> 기획 (2인 팀)'],
+ ['award','ax','2026.11','Cheil AX Champion','Cheil Worldwide · <span class="mk">Top 10</span> / 93팀','A/B 테스트 QA의 반복 수작업을 줄이는 Chrome Extension <b>S.COM QA Toolkit</b>으로 본선 진출, 본사 최종 발표'],
+ ['project','ringle','2026.03','제5회 Ringle 서비스 기획 공모전','Ringle · <span class="mk">Top 14</span> / 181팀','실전 목적 학습자의 ‘실력 정체 구간’에 주목한 <b>링글 AI 튜터 서비스 개선안</b> 기획 (2인 팀)'],
  ['award','flink','2023.07','모바일 앱 아이디어 공모전','영림원소프트랩 · <span class="mk">일반부문 대상</span>','조직 구성원 간 건설적인 피드백과 칭찬을 활성화하는 기업문화 앱 <b>F:Link</b> 기획'],
- ['award','elect','2022.10','전자랜드 캐릭터 공모전','전자랜드 · <span class="mk">최종 6팀 · 입선</span>','브랜드의 ‘전자’ 특징을 살린 전자랜드 대표 캐릭터 <b>깜이</b> 기획 및 디자인'],
+ ['award','elect','2022.10','전자랜드 캐릭터 공모전','전자랜드 · 최종 6팀 · <span class="mk">입선</span>','브랜드의 ‘전자’ 특징을 살린 전자랜드 대표 캐릭터 <b>깜이</b> 기획 및 디자인'],
  ['award','adobe-class','2020.06','이것이 Adobe 클라쓰','Adobe · <span class="mk">장려상</span>','Premiere Pro를 활용한 영상 <b>청춘의 공감대</b> 제작']];
  const ci=([k,id,d,t,r,ds])=>it(k,id,d,`<div class="tt">${t}</div><div class="rl">${r}</div><div class="ds">${ds}</div>`);
  $('#alist').innerHTML=FOLD(C.filter(c=>c[2]>='2023').map(ci),C.filter(c=>c[2]<'2023').map(ci))}
