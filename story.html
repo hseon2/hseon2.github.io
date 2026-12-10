@@ -1490,6 +1490,13 @@ body .s.chp.chp .nx,body .s.chp.chp .nx i{color:var(--t1)!important}
  body .s.ovw.ovw .wl i{grid-column:3;grid-row:1;align-self:start;font-size:15px!important;line-height:1.45;color:var(--t4)!important}
 }
 </style>
+<style>
+/* mobile: eyebrow → title gap, journey line ends at last dot */
+@media (max-width:760px){
+ body .s.jn.jn .h2,body .s.ovw.ovw .h2{margin-top:10px!important;line-height:1.42!important}
+ body .s.jn.jn .tm li:last-child:after{content:""!important;display:block!important;position:absolute;left:7px;top:19px;bottom:-12px;width:2px;background:#fff}
+}
+</style>
 </head>
 <body>
 <header class="top">
@@ -1552,8 +1559,8 @@ body .s.chp.chp .nx,body .s.chp.chp .nx i{color:var(--t1)!important}
 <section class="s chp" id="cheil" data-nav="works">
  <div class="in">
   <p class="cn" data-r><b>NOW<span class="dt">.</span></b></p>
-  <p class="ct2" data-r>2024.07 — · 제일기획 · 디지털플랫폼1팀 · Data Analyst</p>
-  <div class="fh" data-r><span>Now</span><span>2024.07 — · 제일기획 · 디지털플랫폼1팀 · Data Analyst</span></div>
+  
+  <div class="fh" data-r><span>Now</span><span>2024.07 — Now</span></div>
   <h2 class="h2" data-r="2">현재, 제일기획에서 글로벌 91개 커머스의<br>A/B 테스트를 설계·운영하고 있습니다</h2>
   <p class="d" data-r="3">테스트 기획, 운영 및 성과 분석을 진행하며,<br>반복 업무는 AX 프로덕트로 개선하고 있습니다.</p>
   <ul class="jd" data-r="4">
