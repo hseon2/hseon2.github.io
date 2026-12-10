@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script>/* phone landscape -> PC layout */(function(){var m=document.querySelector('meta[name=viewport]'),D='width=device-width,initial-scale=1,viewport-fit=cover',last='';function f(){var S=Math.min(screen.width,screen.height),coarse=matchMedia('(pointer:coarse)').matches,land=matchMedia('(orientation: landscape)').matches;var c=D;if(coarse&&S<540&&land){var r=Math.max(screen.width,screen.height)/Math.max(1,Math.min(screen.width,screen.height));var ratio=(innerWidth&&innerHeight)?Math.max(innerWidth,innerHeight)/Math.min(innerWidth,innerHeight):r;c='width='+Math.max(1280,Math.round(670*ratio))+',viewport-fit=cover'}if(c!==last){last=c;m.setAttribute('content',c)}}f();addEventListener('orientationchange',function(){m.setAttribute('content',D);last=D;setTimeout(f,250)});})();</script>
 <title>이희선 · Portfolio</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
@@ -1328,6 +1328,18 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
  .pst .sc .sd{margin-top:8px;font-size:14px;line-height:1.55}
  .pst .sc .sk{padding-top:12px;font-size:12.5px;line-height:1.5}
  .pst .sc>b{font-size:clamp(20px,1.7vw,26px)}
+}
+</style>
+<style>
+/* ===== PC width tighten ===== */
+@media (min-width:761px){
+ .s.about>.in,.s.abme>.in,.s.jn>.in,.s.chp>.in,.s.ovw>.in,.s.pjl>.in,.s.ct>.in{max-width:min(920px,100%)!important}
+ .s.chp>.in{column-gap:56px!important}
+ .s.jn .tm{gap:8px!important}
+ .s.pjl .arc{gap:24px!important}
+}
+@media (min-width:1024px){
+ .pst>.in{max-width:min(1000px,100%)!important}
 }
 </style>
 </head>
