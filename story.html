@@ -650,6 +650,19 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
 .pst .kt button{font:inherit;font-size:11.5px;font-weight:700;letter-spacing:0;text-transform:none;padding:4px 10px;border-radius:999px;border:1px solid #191f2833;background:transparent;color:var(--t2);cursor:pointer}
 .pst .kt button.on{background:var(--t1);border-color:var(--t1);color:#fff}
 
+/* ===== archive by type ===== */
+.arc{display:grid;grid-template-columns:1.2fr 1fr .9fr;gap:32px;margin-top:34px}
+.arc h3{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--t1);padding-bottom:10px;border-bottom:2px solid var(--t1)}
+.arc h3 span{font-size:12px;font-weight:700;color:var(--p);letter-spacing:0}
+.arc ul{list-style:none}
+.arc li>a,.arc li>div{display:grid;grid-template-columns:56px 1fr 14px;gap:8px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--g3);text-decoration:none;color:inherit}
+.arc .y{font-size:12.5px;font-weight:600;color:var(--t3);font-variant-numeric:tabular-nums}
+.arc .t b{display:block;font-size:15px;font-weight:700;color:var(--t1);letter-spacing:-.02em;line-height:1.35}
+.arc .o{display:block;margin-top:2px;font-size:12.5px;color:var(--t3)}
+.arc .o em{font-style:normal;font-weight:800;color:var(--t1)}
+.arc i{font-style:normal;font-size:12px;color:var(--t4)}
+.arc a:hover b{text-decoration:underline;text-underline-offset:3px}
+
 /* ================= MOBILE ================= */
 @media (max-width:760px){
  .s{padding:calc(76px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom))}
@@ -1127,6 +1140,16 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
 <style>@media (min-width:761px) and (max-height:820px){.pst .sc .sd{display:none}.pst .sc{padding:12px 18px}.pst .sc>b{font-size:17px;margin-top:3px}.pst .sc .sm{padding-top:4px;font-size:13px}.pst .sc .sk{margin-top:4px;padding-top:5px;font-size:11px}}
 @media (min-width:761px) and (max-height:740px){.pst .sc .sk{display:none}}
 @media (max-width:760px) and (min-height:720px){.pst .sc .sd{display:block;margin-top:5px;font-size:11px;line-height:1.45}.pst .sc{padding:13px 13px}.pst .sc>b{font-size:14.5px}.pst .sc .sm{font-size:11.5px}}</style>
+<style>
+@media (max-width:760px){
+ .arc{grid-template-columns:1fr;gap:12px;margin-top:12px}
+ .arc h3{font-size:11px;padding-bottom:5px;border-bottom-width:1.5px}
+ .arc li>a,.arc li>div{grid-template-columns:50px 1fr 12px;padding:6px 0}
+ .arc .y{font-size:11px}
+ .arc .t b{font-size:13.5px;display:inline}
+ .arc .o{display:inline;margin:0 0 0 5px;font-size:11px}
+}
+</style>
 </head>
 <body>
 <header class="top">
@@ -1287,14 +1310,7 @@ body.nohd .top{transform:translateY(-110%);opacity:0;pointer-events:none}
  <div class="in">
   <p class="ey" data-r>PROJECT<span class="dt">.</span></p>
   <h2 class="h2" data-r>그 밖의 프로젝트와 자격</h2>
-  <ul class="pl" data-r="2">
-   <li><a href="./#project-linkareer-mentor" target="_blank" rel="noopener"><span class="pt"><b>멘토 게시판 개선</b><span class="po">링커리어</span></span><span class="pg">#CMS데이터 #정책분석 #온보딩UX</span><span class="py">2024</span><i>↗</i></a></li>
-   <li><a href="./#award-flink" target="_blank" rel="noopener"><span class="pt"><b>F:Link</b><span class="po">서비스 기획 공모전 대상</span></span><span class="pg">#설문·인터뷰 #앱기획</span><span class="py">2023</span><i>↗</i></a></li>
-   <li><div><span class="pt"><b>치타</b><span class="po">멋쟁이사자처럼 11기</span></span><span class="pg">#일정관리웹앱 #기획 #프론트엔드</span><span class="py">2023</span></div></li>
-   <li><div><span class="pt"><b>동아리 홍보 웹사이트</b><span class="po">멋쟁이사자처럼 12기 운영진</span></span><span class="pg">#기획 #UX/UI디자인</span><span class="py">2024</span></div></li>
-   <li><div><span class="pt"><b>Adobe Analytics Business Practitioner Expert</b><span class="po">Adobe</span></span><span class="pg">#자격증</span><span class="py">2025</span></div></li>
-   <li><div><span class="pt"><b>ADsP 데이터분석 준전문가</b><span class="po">한국데이터산업진흥원</span></span><span class="pg">#자격증</span><span class="py">2026</span></div></li>
-  </ul>
+  <div class="arc"><div class="arcg" data-r="2"><h3>Projects<span>06</span></h3><ul><li><a href="./#project-governance-dashboard" target="_blank" rel="noopener"><span class="y">2024–25</span><span class="t"><b>AUX 거버넌스 대시보드</b><span class="o">Tableau · 데이터 모니터링</span></span><i>↗</i></a></li><li><a href="./#project-linkareer-mentor" target="_blank" rel="noopener"><span class="y">2024</span><span class="t"><b>멘토 게시판 개선</b><span class="o">링커리어</span></span><i>↗</i></a></li><li><a href="./#act-likelion12" target="_blank" rel="noopener"><span class="y">2024</span><span class="t"><b>동아리 홍보 웹사이트</b><span class="o">멋쟁이사자처럼 12기 운영진</span></span><i>↗</i></a></li><li><a href="./#award-flink" target="_blank" rel="noopener"><span class="y">2023</span><span class="t"><b>F:Link</b><span class="o">앱 서비스 기획</span></span><i>↗</i></a></li><li><a href="./#act-likelion11" target="_blank" rel="noopener"><span class="y">2023</span><span class="t"><b>치타</b><span class="o">일정관리 웹앱 · 멋쟁이사자처럼 11기</span></span><i>↗</i></a></li><li><a href="./#edu-ahnlab" target="_blank" rel="noopener"><span class="y">2022</span><span class="t"><b>시니어 내일</b><span class="o">안랩샘아카데미 15기</span></span><i>↗</i></a></li></ul></div><div class="arcg" data-r="3"><h3>Awards<span>04</span></h3><ul><li><a href="#qa-toolkit" data-to="qa-toolkit"><span class="y">2026</span><span class="t"><b>Cheil AX Champion</b><span class="o"><em>Top 10</em> / 93팀</span></span><i>→</i></a></li><li><a href="#ringle" data-to="ringle"><span class="y">2026</span><span class="t"><b>Ringle 서비스 기획 공모전</b><span class="o"><em>Top 14</em> / 181팀</span></span><i>→</i></a></li><li><a href="./#award-tableau" target="_blank" rel="noopener"><span class="y">2025</span><span class="t"><b>본부 Tableau 공유회</b><span class="o">발표</span></span><i>↗</i></a></li><li><a href="./#award-flink" target="_blank" rel="noopener"><span class="y">2023</span><span class="t"><b>모바일 앱 아이디어 공모전</b><span class="o"><em>대상</em> · F:Link</span></span><i>↗</i></a></li></ul></div><div class="arcg" data-r="4"><h3>Certificates<span>03</span></h3><ul><li><a href="./#cert-adsp" target="_blank" rel="noopener"><span class="y">2026</span><span class="t"><b>ADsP</b><span class="o">데이터분석 준전문가</span></span><i>↗</i></a></li><li><a href="./#cert-adobe-aa" target="_blank" rel="noopener"><span class="y">2025</span><span class="t"><b>Adobe Analytics BP Expert</b><span class="o">Adobe</span></span><i>↗</i></a></li><li><a href="./#cert-sqld" target="_blank" rel="noopener"><span class="y">2024</span><span class="t"><b>SQLD</b><span class="o">SQL 개발자</span></span><i>↗</i></a></li></ul></div></div>
  </div>
 </section>
 <section class="s ct" id="contact" data-nav="contact">
