@@ -1931,6 +1931,33 @@ html body .s.pst.pst .ph2 .no{order:-1;display:block!important;flex:none;margin:
 
 <style>html body .s.abme .h2 .hg{display:block;margin-bottom:10px}@media (max-width:760px){html body #optix.pst .ph2 h2 br{display:inline}}</style>
 <style>@media (max-width:760px){html body .s.abme.abme .bio p:first-child b{font-size:17px!important;line-height:1.5!important;letter-spacing:-.03em!important}}</style>
+<style>
+/* problem items: title + detail */
+html body .s.pst.pst .pg li .pa{font:inherit!important;color:inherit!important}
+html body .s.pst.pst .pg li .pb:before{content:" · "}
+@media (max-width:760px){
+ html body .s.pst.pst .pg>div{grid-template-columns:70px minmax(0,1fr)!important;column-gap:10px!important;padding:11px 0!important}
+ html body .s.pst.pst .pg .lb{font-size:10.5px!important}
+ html body .s.pst.pst .pg>div>b{font-size:15.5px!important;line-height:1.35!important}
+ html body .s.pst.pst .pg .ds{font-size:12.5px!important;line-height:1.5!important}
+ html body .s.pst.pst .pg ul{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:10px}
+ html body .s.pst.pst .pg li{padding:0!important;font-size:12.5px!important;line-height:1.35!important}
+ html body .s.pst.pst .pg li .pa{display:block;font-weight:700!important;font-size:13px!important;color:var(--t1)!important}
+ html body .s.pst.pst .pg li .pb{display:block;margin-top:3px;font-size:11.5px!important;font-weight:400!important;color:var(--t3)!important;line-height:1.4}
+ html body .s.pst.pst .pg li .pb:before{content:none}
+ html body .s.pst.pst .pg .rr .big{font-size:16px!important}
+ html body .s.pst.pst .pg .rr .rk{font-size:11px!important}
+ html body .s.pst.pst .ph2 h2{font-size:24px!important}
+ html body .s.pst.pst .ph2 .no{font-size:44px!important}
+ html body .s.pst.pst .psb{font-size:13px!important;margin-top:8px!important}
+ html body .s.pst.pst .sc{padding:13px 14px!important}
+ html body .s.pst.pst .sc>b{font-size:15px!important}
+ html body .s.pst.pst .sc .sd{font-size:12px!important;margin-top:6px!important}
+ html body .s.pst.pst .sc .sk{font-size:11px!important;margin-top:8px!important;padding-top:8px!important}
+ html body .s.pst.pst .pft{margin-top:14px!important}
+}
+</style>
+<style>html body .s.abme.abme .bio p:first-child b{font-size:inherit!important;font-weight:inherit!important;line-height:inherit!important;letter-spacing:inherit!important;color:inherit!important}html body .s.abme.abme .bio p:first-child{margin-bottom:12px!important}</style>
 </head>
 <body>
 <header class="top">
@@ -2030,7 +2057,7 @@ html body .s.pst.pst .ph2 .no{order:-1;display:block!important;flex:none;margin:
   <p class="psb" data-r>운영·거버넌스 솔루션 2종과 사내망 AI 인프라</p>
   <div class="pg" data-r="2">
    <div><p class="lb">Target</p><b>A/B 테스트 <br>분석·운영 담당자</b><p class="ds">테스트·티켓은 늘고, <br>리소스는 줄어든 상황</p></div>
-   <div><p class="lb">Problem</p><ul><li>반복 수작업 · 매번 데이터 재가공</li><li>정보 분산 · JIRA·Target·Excel</li><li>보안 제약 · 외부 AI 사용 불가</li></ul></div>
+   <div><p class="lb">Problem</p><ul><li><b class="pa">반복 수작업</b><span class="pb">매번 데이터 재가공</span></li><li><b class="pa">정보 분산</b><span class="pb">JIRA·Target·Excel</span></li><li><b class="pa">보안 제약</b><span class="pb">외부 AI 사용 불가</span></li></ul></div>
    <div><p class="lb">Concept</p><b>흩어진 운영을 <br>하나의 시스템으로</b><p class="ds">요청부터 리포트, 법인 <br>테스트 관리까지 한 곳에서</p></div>
    <div class="rr"><p class="lb">Result</p><div class="rs"><p class="rk">운영 · 테스트 1건 분석·리포트</p><b class="big">공수 75% 이상 절감</b></div><div class="rs"><p class="rk">거버넌스 · 티켓 ↔ 액티비티</p><b class="big">약 2.6만 개 자동 매핑</b></div></div>
   </div>
@@ -2048,7 +2075,7 @@ html body .s.pst.pst .ph2 .no{order:-1;display:block!important;flex:none;margin:
   <p class="psb" data-r>개발자 도구 없이, 클릭만으로 하는 A/B 테스트 QA</p>
   <div class="pg" data-r="2">
    <div><p class="lb">Target</p><b>개발 지식이 없는 <br>QA 담당자</b><p class="ds">개발자 도구 없이는 <br>QA 자체가 어려운 구조</p></div>
-   <div><p class="lb">Problem</p><ul><li>디자인 검수 · DevTools 반복 탐색</li><li>태깅 확인 · 값을 하나씩 확인</li><li>액티비티 문의 · 건별 대응</li></ul></div>
+   <div><p class="lb">Problem</p><ul><li><b class="pa">디자인 검수</b><span class="pb">DevTools 반복 탐색</span></li><li><b class="pa">태깅 확인</b><span class="pb">값을 하나씩 확인</span></li><li><b class="pa">액티비티 문의</b><span class="pb">건별 대응</span></li></ul></div>
    <div><p class="lb">Concept</p><b>사이드 패널 <br>3개 탭</b><p class="ds">QA 모드 · 태깅 확인 · <br>태깅 사전으로 통합</p></div>
    <div class="rr"><p class="lb">Result</p><b class="big">Top 10 <br>/ 93팀</b><p class="ds">사내 AX 공모전 본선 · <br>해외 법인 영문 버전 배포</p></div>
   </div>
