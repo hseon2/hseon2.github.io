@@ -1977,6 +1977,17 @@ html body .s.pst.pst .pg li .pb:before{content:" · "}
  html body .s.abme.abme>.in,html body .s.jn.jn>.in,html body .s.chp.chp>.in,html body .s.ovw.ovw>.in,html body .s.pjl.pjl>.in,html body .s.ct.ct>.in{position:relative!important;top:-28px!important}
 }
 </style>
+<style>
+/* mobile problem: label on top, 3 equal columns full width */
+@media (max-width:760px){
+ html body .s.pst.pst .pg>div:has(>ul){display:block!important}
+ html body .s.pst.pst .pg>div:has(>ul)>.lb{margin:0 0 8px!important}
+ html body .s.pst.pst .pg>div>ul{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:0!important}
+ html body .s.pst.pst .pg>div>ul>li{padding:0 10px 0 0!important;margin:0!important}
+ html body .s.pst.pst .pg>div>ul>li+li{padding-left:10px!important;border-left:1px solid #191f281f}
+ html body .s.pst.pst .pg>div>ul>li .pb{word-break:keep-all}
+}
+</style>
 </head>
 <body>
 <header class="top">
