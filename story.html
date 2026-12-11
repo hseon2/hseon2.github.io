@@ -1769,6 +1769,134 @@ body .s.pst.pst .kt button{font-size:11px!important}
 <style>body .s.pst.pst .sc .sn{font-size:11px!important}@media (min-width:1024px){body .s.pst.pst .sc .sn{font-size:12px!important}}</style>
 <style>@media (max-width:760px){body .s.pst.pst .kt{gap:4px!important;flex-wrap:nowrap!important}body .s.pst.pst .kt button{padding:0 8px!important;font-size:10.5px!important;white-space:nowrap}}</style>
 <style>@media (max-width:760px){body #qa-toolkit.pst .pfl>.lb{font-size:0!important;gap:0!important;letter-spacing:0!important;justify-content:flex-start!important}body #qa-toolkit.pst .pfl>.lb .kt{width:100%;margin:0!important;justify-content:space-between!important;gap:4px!important}body #qa-toolkit.pst .kt button{flex:1 1 auto;padding:0 6px!important;font-size:11px!important}}</style>
+<style id="pdfcanvas">
+/* ===== PC: fixed 1280x720 PDF canvas, scaled to fill ===== */
+@media (min-width:1024px){
+ html body{background:#fff!important}
+ html body .dots,html body .totop,html body .s .mf{display:none!important}
+ html body .s.s.s.s{counter-increment:pg;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;background:#fff!important;overflow:hidden!important}
+ html body .s.s.s.s>.in{flex:none!important;box-sizing:border-box!important;width:1280px!important;height:720px!important;min-height:720px!important;max-height:720px!important;max-width:none!important;margin:0!important;padding:60px 88px 76px!important;zoom:var(--k,1);position:relative!important;top:auto!important;transform:none!important}
+ html body .s.s>.in:after{content:"이희선 · Portfolio 2026";position:absolute;left:88px;bottom:30px;font-size:12px;font-weight:600;letter-spacing:.02em;color:#b0b8c1}
+ html body .s.s>.in:before{content:counter(pg,decimal-leading-zero) " / 11";position:absolute;right:88px;bottom:30px;font-size:12px;font-weight:700;color:#b0b8c1}
+ /* shared type */
+ html body .s.s .fh,html body .s.s .ph1{font-size:13px!important;padding-bottom:12px!important}
+ html body .s.s .ey,html body .s.chp.chp .cn{display:block!important;margin:0!important;font-size:46px!important;line-height:1!important;letter-spacing:-.045em!important;font-weight:800!important}
+ html body .s.s .h2{margin-top:18px!important;font-size:24px!important;line-height:1.45!important;font-weight:600!important;letter-spacing:-.035em!important}
+ /* 01 cover */
+ html body .s.about.about>.in{padding-top:60px!important}
+ html body .s.about.about .ab3{display:grid!important;grid-template-columns:1fr 300px!important;column-gap:72px!important;margin-top:36px!important;align-items:start!important}
+ html body .s.about.about .pp{grid-column:2;grid-row:1;width:300px!important;height:380px!important;min-height:0!important;max-height:none!important;object-fit:cover;border-radius:16px}
+ html body .s.about.about .ab3t{grid-column:1;grid-row:1}
+ html body .s.about.about .nm{font-size:72px!important;line-height:1!important}
+ html body .s.about.about .nm span{font-size:20px!important;margin-top:12px!important}
+ html body .s.about.about .tg3{margin-top:22px!important}
+ html body .s.about.about .tg3 span{font-size:14px!important;height:34px!important;padding:0 15px!important}
+ html body .s.about.about .st{padding-top:56px!important;font-size:30px!important;line-height:1.42!important}
+ html body .s.about.about .bx{margin-top:18px!important;font-size:16px!important;line-height:1.75!important}
+ /* 02 about */
+ html body .s.abme.abme>.in{padding-bottom:110px!important;display:grid!important;grid-template-columns:1fr 1fr!important;column-gap:80px!important;grid-template-rows:auto auto!important;align-content:center!important;align-items:start!important;padding-top:60px!important}
+ html body .s.abme.abme .abx .h2{font-size:28px!important;line-height:1.45!important}
+ html body .s.abme.abme .bio p{font-size:16px!important;line-height:1.85!important}
+ html body .s.abme.abme .bio p:first-child b{font-size:21px!important}
+ /* 03 journey */
+ html body .s.jn.jn>.in{display:flex!important;flex-direction:column!important;justify-content:center!important}
+ html body .s.jn.jn .tm{margin-top:56px!important}
+ html body .s.jn.jn .tm .yr{font-size:15px!important}
+ html body .s.jn.jn .tm b{font-size:18px!important}
+ html body .s.jn.jn .tm p{font-size:14px!important}
+ /* 04 now */
+ html body .s.chp.chp>.in{display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-rows:1fr auto auto auto 1fr!important;column-gap:80px!important;align-content:stretch!important}
+ html body .s.chp.chp .cn{grid-column:1!important;grid-row:2!important}
+ html body .s.chp.chp .h2{grid-column:1!important;grid-row:3!important}
+ html body .s.chp.chp .d{grid-column:1!important;grid-row:4!important}
+ html body .s.chp.chp .jd{grid-column:2!important;grid-row:1/6!important;align-self:center!important}
+ html body .s.chp.chp .h2{font-size:26px!important}
+ html body .s.chp.chp .d{font-size:16px!important;margin-top:20px!important}
+ html body .s.chp.chp .jd b{font-size:17px!important}
+ html body .s.chp.chp .jd span{font-size:13.5px!important}
+ /* 05 work list */
+ html body .s.ovw.ovw>.in{display:flex!important;flex-direction:column!important;justify-content:center!important}
+ html body .s.ovw.ovw .wl{margin-top:36px!important}
+ html body .s.ovw.ovw .wl .wt b{font-size:18px!important}
+ html body .s.ovw.ovw .wl .wt em{font-size:13.5px!important}
+ html body .s.ovw.ovw .wl .wr,html body .s.ovw.ovw .wl .wr *{font-size:15px!important}
+ html body .s.ovw.ovw .wl .wn{font-size:24px!important}
+ html body .s.ovw.ovw .wl .wg{font-size:12.5px!important}
+ html body .s.ovw.ovw .wl a{padding:14px 2px!important}
+ html body .s.ovw.ovw .wl{margin-top:28px!important}
+ /* posters */
+ html body .s.pst.pst{--mh:400px!important}
+ html body .s.pst.pst>.in{padding-top:52px!important}
+ html body .s.pst.pst .ph2{margin-top:24px!important}
+ html body .s.pst.pst .ph2 h2{font-size:40px!important;line-height:1.15!important}
+ html body .s.pst.pst .pft{margin-top:24px!important}
+ html body .s.pst.pst .psb{font-size:16px!important;margin-top:10px!important}
+ html body .s.pst.pst .pg,html body .s.pst.pst .pfl{margin-top:32px!important}
+ html body .s.pst.pst .lb{font-size:12px!important}
+ html body .s.pst.pst .pg b{font-size:17px!important}
+ html body .s.pst.pst .pg li{font-size:13.5px!important}
+ html body .s.pst.pst .ds{font-size:13px!important}
+ html body .s.pst.pst .rr .big{font-size:23px!important}
+ html body .s.pst.pst .sc>b{font-size:19px!important}
+ html body .s.pst.pst .sc .sd{font-size:14px!important}
+ html body .s.pst.pst .sc .sk{font-size:12.5px!important}
+ html body .s.pst.pst .pmd .bf{width:min(100%,calc(330px * var(--ar)))!important}
+ html body #qa-toolkit.pst .pmd .bf{width:min(100%,calc(350px * var(--ar)))!important}
+ html body .s.pst.pst .pmw .bf.mo.full{width:calc(300px * var(--ar) * .62)!important}
+ /* beyond work */
+ html body .s.pjl.pjl>.in{display:flex!important;flex-direction:column!important;justify-content:center!important}
+ html body .s.pjl.pjl .arc{margin-top:32px!important}
+ html body .s.pjl.pjl .arc .t b{font-size:15.5px!important}
+ html body .s.pjl.pjl .arc .o,html body .s.pjl.pjl .arc .y{font-size:13px!important}
+ html body .s.pjl.pjl .arc li>a,html body .s.pjl.pjl .arc li>div{padding:12px 0!important}
+ /* contact */
+ html body .s.ct.ct>.in{display:flex!important;flex-direction:column!important;justify-content:center!important}
+ html body .s.ct.ct .h2{margin-top:0!important;font-size:56px!important;font-weight:800!important;letter-spacing:-.045em!important;line-height:1.1!important}
+ html body .s.ct.ct .d{font-size:17px!important;max-width:none!important}
+}
+
+@media (min-width:1024px){
+ /* posters: more air */
+ html body .s.pst.pst>.in{padding-top:48px!important;padding-bottom:84px!important}
+ html body .s.pst.pst .ph2{margin-top:28px!important}
+ html body .s.pst.pst .psb{margin-top:12px!important}
+ html body .s.pst.pst .pg,html body .s.pst.pst .pfl{margin-top:48px!important}
+ html body .s.pst.pst .pft{margin-top:28px!important}
+ html body .s.pst.pst .pg>div{padding:18px 20px 20px 0!important}
+ html body .s.pst.pst .pg>div:nth-child(2n){padding-left:20px!important}
+ html body .s.pst.pst .rr{padding:18px 20px 20px!important}
+ html body .s.pst.pst .pg b{margin-top:2px;line-height:1.38!important}
+ html body .s.pst.pst .pg .lb{margin-bottom:10px!important}
+ html body .s.pst.pst .ds{margin-top:10px!important;line-height:1.6!important}
+ html body .s.pst.pst .pg li{padding:4px 0!important}
+ html body .s.pst.pst .pmd .bf{width:min(100%,calc(290px * var(--ar)))!important}
+ html body #qa-toolkit.pst .pmd .bf{width:min(100%,calc(300px * var(--ar)))!important}
+ html body .s.pst.pst .pmw .bf.mo.full{width:calc(270px * var(--ar) * .62)!important}
+ html body .s.pst.pst .sls{gap:12px!important}
+ html body .s.pst.pst .sc{padding:18px 22px!important}
+ html body .s.pst.pst .sc .sk{display:none!important}
+ /* beyond work: 3 airy columns */
+ html body .s.pjl.pjl .h2{margin-top:18px!important}
+ html body .s.pjl.pjl .arc{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:auto!important;column-gap:48px!important;row-gap:0!important;margin-top:56px!important}
+ html body .s.pjl.pjl .arc>.arcg:nth-child(1){grid-column:1!important;grid-row:1!important;margin:0!important}
+ html body .s.pjl.pjl .arc>.arcg:nth-child(2){grid-column:2!important;grid-row:1!important;margin:0!important}
+ html body .s.pjl.pjl .arc>.arcg:nth-child(3){grid-column:3!important;grid-row:1!important;margin:0!important}
+ html body .s.pjl.pjl .arc h3{padding-bottom:12px!important;margin-bottom:4px!important}
+ html body .s.pjl.pjl .arc li>a,html body .s.pjl.pjl .arc li>div{display:grid!important;grid-template-columns:52px minmax(0,1fr) 14px!important;align-items:start!important;padding:16px 0!important}
+ html body .s.pjl.pjl .arc .t b{display:block!important;font-size:16px!important;line-height:1.4!important}
+ html body .s.pjl.pjl .arc .o{display:block!important;margin:4px 0 0!important;font-size:13px!important;line-height:1.45!important}
+ html body .s.pjl.pjl .arc .y{padding-top:2px}
+}
+
+@media (min-width:1024px){
+ html body .s.pjl.pjl .h2 br{display:none}
+ html body #optix.pst .pg{align-self:stretch!important}
+ html body #optix.pst .pfl{grid-row:4!important;align-self:stretch!important;display:flex!important;flex-direction:column!important}
+ html body #optix.pst .sls{flex:1 1 auto!important;display:grid!important;grid-template-rows:1fr 1fr!important;grid-auto-rows:1fr!important;align-content:stretch!important}
+ html body #optix.pst .sc{display:flex!important;flex-direction:column!important;justify-content:center!important;height:auto!important}
+}
+</style>
+<script>(function(){function k(){var w=innerWidth,h=(window.visualViewport?visualViewport.height:innerHeight);document.documentElement.style.setProperty('--k',Math.min(w/1280,h/720))}k();addEventListener('resize',k);if(window.visualViewport)visualViewport.addEventListener('resize',k)})();</script>
 </head>
 <body>
 <header class="top">
@@ -1934,7 +2062,7 @@ body .s.pst.pst .kt button{font-size:11px!important}
  <div class="in">
   <p class="ey" data-r>BEYOND WORK<span class="dt">.</span></p>
   <div class="fh" data-r><span>Beyond Work</span><span>2022 — 2026</span></div>
-  <h2 class="h2" data-r>업무 밖에서도,<br>꾸준히 성장하고 있습니다</h2>
+  <h2 class="h2" data-r>업무 밖에서도, <br>꾸준히 성장하고 있습니다</h2>
   <div class="arc"><div class="arcg" data-r="3"><h3>Certificates<span>03</span></h3><ul><li><a href="./#cert-adsp" target="_blank" rel="noopener"><span class="y">2026</span><span class="t"><b>ADsP</b><span class="o">데이터분석 준전문가</span></span><i>↗</i></a></li><li><a href="./#cert-adobe-aa" target="_blank" rel="noopener"><span class="y">2025</span><span class="t"><b>Adobe Analytics BP Expert</b><span class="o">Adobe</span></span><i>↗</i></a></li><li><a href="./#cert-sqld" target="_blank" rel="noopener"><span class="y">2024</span><span class="t"><b>SQLD</b><span class="o">SQL 개발자</span></span><i>↗</i></a></li></ul></div><div class="arcg" data-r="4"><h3>Awards<span>03</span></h3><ul><li><a href="#qa-toolkit" data-to="qa-toolkit"><span class="y">2026</span><span class="t"><b>Cheil AX Champion</b><span class="o"><em>Top 10</em> / 93팀</span></span><i>→</i></a></li><li><a href="#ringle" data-to="ringle"><span class="y">2026</span><span class="t"><b>Ringle 서비스 기획 공모전</b><span class="o"><em>Top 14</em> / 181팀</span></span><i>→</i></a></li><li><a href="./#award-flink" target="_blank" rel="noopener"><span class="y">2023</span><span class="t"><b>모바일 앱 아이디어 공모전</b><span class="o"><em>대상</em> · F:Link</span></span><i>↗</i></a></li></ul></div><div class="arcg" data-r="2"><h3>Projects<span>04</span></h3><ul><li><a href="./#act-likelion12" target="_blank" rel="noopener"><span class="y">2024</span><span class="t"><b>동아리 홍보 웹사이트</b><span class="o">멋쟁이사자처럼 12기 운영진</span></span><i>↗</i></a></li><li><a href="./#award-flink" target="_blank" rel="noopener"><span class="y">2023</span><span class="t"><b>F:Link</b><span class="o">앱 서비스 기획</span></span><i>↗</i></a></li><li><a href="./#act-likelion11" target="_blank" rel="noopener"><span class="y">2023</span><span class="t"><b>치타</b><span class="o">일정관리 웹앱 · 기획·디자인·프론트엔드</span></span><i>↗</i></a></li><li><a href="./#edu-ahnlab" target="_blank" rel="noopener"><span class="y">2022</span><span class="t"><b>시니어 내일</b><span class="o">안랩샘아카데미 15기</span></span><i>↗</i></a></li></ul></div></div>
  </div>
 </section>
