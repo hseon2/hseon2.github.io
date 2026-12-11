@@ -2018,6 +2018,29 @@ html body .s.pst.pst .pg li .pb:before{content:" · "}
  html body .s.pst.pst .pg>div>ul>li+li{margin-top:4px!important}
 }
 </style>
+<style>
+@media (max-width:760px){
+ /* result rows like problem rows: number + value + grey label, one line */
+ html body .s.pst.pst .pg .rr{counter-reset:ri}
+ html body .s.pst.pst .pg .rr .rs{counter-increment:ri;display:flex!important;align-items:baseline;gap:6px;white-space:nowrap;margin:0!important;padding:0!important;border:0!important}
+ html body .s.pst.pst .pg .rr .rs+.rs{margin-top:4px!important}
+ html body .s.pst.pst .pg .rr .rs:before{content:counter(ri);display:inline-block;width:16px;flex:none;font-size:13px;font-weight:800;color:var(--p)}
+ html body .s.pst.pst .pg .rr .rs .big{order:1;margin:0!important}
+ html body .s.pst.pst .pg .rr .rs .rk{order:2;margin:0!important;font-size:12.5px!important;font-weight:400!important;color:var(--t3)!important;overflow:hidden;text-overflow:ellipsis}
+ /* lighter, slightly smaller body titles (not the project title) */
+ html body .s.pst.pst .pg>div>b,html body .s.pst.pst .pg .rr .big,html body .s.pst.pst .pg>div>ul>li,html body .s.pst.pst .pg>div>ul>li .pa,html body .s.pst.pst .sc>b{font-size:14.5px!important;font-weight:700!important}
+ html body .s.pst.pst .pg>div>ul>li .pb{font-weight:400!important}
+}
+</style>
+<style>
+@media (max-width:760px){
+ html body .s.pst.pst .pg .rr .rs{display:grid!important;grid-template-columns:16px minmax(0,1fr);column-gap:0;white-space:normal!important}
+ html body .s.pst.pst .pg .rr .rs:before{grid-column:1;grid-row:1}
+ html body .s.pst.pst .pg .rr .rs .big{grid-column:2;grid-row:1}
+ html body .s.pst.pst .pg .rr .rs .rk{grid-column:2;grid-row:2;margin-top:1px!important;white-space:normal}
+ html body .s.pst.pst .pg .rr .rs+.rs{margin-top:7px!important}
+}
+</style>
 </head>
 <body>
 <header class="top">
