@@ -2001,6 +2001,14 @@ html body .s.pst.pst .pg li .pb:before{content:" · "}
 }
 </style>
 <style>@media (max-width:760px) and (max-height:700px){html body .s.pst.pst .pg>div{padding-top:9px!important;padding-bottom:9px!important}}</style>
+<style>
+@media (max-width:760px){
+ html body .s.pst.pst .pg>div>ul{counter-reset:pi}
+ html body .s.pst.pst .pg>div>ul>li{counter-increment:pi;font-size:13px!important}
+ html body .s.pst.pst .pg>div>ul>li:before{content:counter(pi);display:inline-block;width:15px;font-size:12px;font-weight:800;color:var(--p)}
+ html body .s.pst.pst .pg>div>ul>li .pa,html body .s.pst.pst .pg>div>ul>li .pb{font-size:13px!important}
+}
+</style>
 </head>
 <body>
 <header class="top">
