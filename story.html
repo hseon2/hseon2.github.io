@@ -1988,6 +1988,19 @@ html body .s.pst.pst .pg li .pb:before{content:" · "}
  html body .s.pst.pst .pg>div>ul>li .pb{word-break:keep-all}
 }
 </style>
+<style>
+/* mobile problem: one line per item, title + grey detail inline */
+@media (max-width:760px){
+ html body .s.pst.pst .pg>div:has(>ul){display:grid!important}
+ html body .s.pst.pst .pg>div:has(>ul)>.lb{margin:2px 0 0!important}
+ html body .s.pst.pst .pg>div>ul{display:block!important}
+ html body .s.pst.pst .pg>div>ul>li,html body .s.pst.pst .pg>div>ul>li+li{display:block!important;padding:0!important;border:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ html body .s.pst.pst .pg>div>ul>li+li{margin-top:5px!important}
+ html body .s.pst.pst .pg>div>ul>li .pa{display:inline!important}
+ html body .s.pst.pst .pg>div>ul>li .pb{display:inline!important;margin:0 0 0 6px!important}
+}
+</style>
+<style>@media (max-width:760px) and (max-height:700px){html body .s.pst.pst .pg>div{padding-top:9px!important;padding-bottom:9px!important}}</style>
 </head>
 <body>
 <header class="top">
