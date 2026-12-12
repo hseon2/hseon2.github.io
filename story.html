@@ -2054,6 +2054,32 @@ html body .s.pst.pst .pg li .pb:before{content:" · "}
 </style>
 <style>html body .s.chp.chp .jd li:last-child,html body .s.ovw.ovw .wl a:last-child,html body .s.pjl.pjl .arc li:last-child>a,html body .s.pjl.pjl .arc li:last-child>div,html body .s.pjl.pjl .arc li:last-child{border-bottom:0!important}</style>
 <style>@media (min-width:1024px){html body .s.pst.pst .pg li .pa{display:block!important;font-weight:700!important}html body .s.pst.pst .pg li .pb{display:block!important;font-size:12.5px!important;font-weight:400!important;color:var(--t3)!important;margin-top:1px}html body .s.pst.pst .pg li .pb:before{content:none!important}}</style>
+<style>
+/* PC posters: same content system as mobile (type scale, numbering, light result) */
+@media (min-width:1024px){
+ html body .s.pst.pst .pg>div>b,html body .s.pst.pst .sc>b{font-size:17px!important;font-weight:700!important;line-height:1.38!important}
+ html body .s.pst.pst .pg .ds,html body .s.pst.pst .sc .sd{font-size:13px!important;font-weight:400!important;line-height:1.55!important;color:var(--t3)!important}
+ html body .s.pst.pst .pg>div>ul{counter-reset:pi;margin-top:2px}
+ html body .s.pst.pst .pg>div>ul>li{counter-increment:pi;position:relative;padding:0 0 0 20px!important;font-size:15px!important;font-weight:700!important;line-height:1.4!important;color:var(--t1)!important}
+ html body .s.pst.pst .pg>div>ul>li+li{margin-top:9px!important}
+ html body .s.pst.pst .pg>div>ul>li:before{content:counter(pi);position:absolute;left:0;top:1px;font-size:13px;font-weight:800;color:var(--p)}
+ html body .s.pst.pst .pg>div>ul>li .pa{font-size:15px!important;font-weight:700!important}
+ html body .s.pst.pst .pg>div>ul>li .pb{font-size:13px!important}
+ /* result: light like other cells */
+ html body .s.pst.pst .pg .rr{background:#fff!important;color:var(--t1)!important;border-left:1px solid #191f2833!important}
+ html body .s.pst.pst .pg .rr .lb{color:var(--p)!important}
+ html body .s.pst.pst .pg .rr{counter-reset:ri}
+ html body .s.pst.pst .pg .rr .rs{counter-increment:ri;position:relative;padding:0 0 0 20px!important;margin:0!important;border:0!important;display:flex!important;flex-direction:column}
+ html body .s.pst.pst .pg .rr .rs+.rs{margin-top:10px!important}
+ html body .s.pst.pst .pg .rr .rs:before{content:counter(ri);position:absolute;left:0;top:2px;font-size:13px;font-weight:800;color:var(--p)}
+ html body .s.pst.pst .pg .rr .rs .big{order:1;font-size:18px!important;font-weight:700!important;color:var(--t1)!important;line-height:1.35!important}
+ html body .s.pst.pst .pg .rr .rs .rk{order:2;margin:2px 0 0!important;font-size:13px!important;font-weight:400!important;color:var(--t3)!important}
+ html body .s.pst.pst .pg .rr>.big{font-size:20px!important;font-weight:700!important;color:var(--t1)!important}
+ html body .s.pst.pst .pg .rr .ds{color:var(--t3)!important}
+}
+</style>
+<style>@media (min-width:1024px){html body .s.pst.pst .pg br{display:none}}</style>
+<style>@media (min-width:1024px){html body .s.abme.abme .abx .h2,html body .s.jn.jn .h2,html body .s.chp.chp .h2,html body .s.ovw.ovw .h2,html body .s.pjl.pjl .h2{font-size:28px!important;font-weight:600!important;line-height:1.45!important;letter-spacing:-.035em!important}}</style>
 </head>
 <body>
 <header class="top">
