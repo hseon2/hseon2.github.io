@@ -835,7 +835,7 @@ const pr=id=>PROJECTS.find(p=>p.id===id);
 {const ax=AWARDS.find(a=>a.id==='ax'),q=pr('qa-toolkit');if(ax&&q&&q.m){
   ax.kv=[...ax.kv,...(q.m.kv||[]).filter(([k])=>!ax.kv.some(([a])=>a===k))];
   if(q.m.impact)ax.impact=q.m.impact;
-  ax.sub='출품작 · S.COM QA Toolkit — '+(q.m.sub||q.desc||'');
+  ax.sub='출품작 · S.COM QA Toolkit: '+(q.m.sub||q.desc||'');
   const DEMO=[['intro','솔루션 소개','삼성닷컴 옆에 사이드 패널을 열어 쓰는 모습',1],['demo1','태깅 확인','클릭 시 콜 자동 기록 · 표 복사'],['demo2','디자인 검수','클릭한 요소의 CSS 값 확인'],['demo3','액티비티 모니터링','적용 액티비티 자동 검출 · AI 요약'],['demo5','체크리스트 영문 변환','AI로 개발팀 전달용 영문 정리']];
   const demo='<div class="vtab"><div class="dev-t" role="tablist">'+DEMO.map(([f,t,d],i)=>`<button type="button"${i?'':' class="on"'} data-v="${f}" data-c="${d}">${t}</button>`).join('')+`</div><figure><video src="ax/videos/${DEMO[0][0]}.mp4" poster="ax/videos/${DEMO[0][0]}.jpg" controls muted playsinline preload="none"></video><figcaption>${DEMO[0][2]}</figcaption></figure></div>`+'<p class="vnote">기능 시연 영상은 예시 데이터를 사용했고, 소개 영상의 액티비티 정보는 가렸어요.</p>';
   ax.blocks=[['DEMO',demo],...(q.m.blocks||[]).filter(([k,v])=>!(v&&v.links))];}}
